@@ -1,0 +1,8 @@
+node_modules/
+dist/
+outputs/
+.qa/
+*.log
+.qa-orca-schema.json
+reference-preview.jpg
+tot nghiep FPT9425.jpg
