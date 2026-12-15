@@ -1,8 +1,18 @@
 node_modules/
 dist/
+.data/
+.vercel/
+.env*
+!.env.example
+exports/
 outputs/
 .qa/
 *.log
+rsvps-export.*
+responses-export.*
+*.rsvps.csv
+*.rsvps.json
 .qa-orca-schema.json
 reference-preview.jpg
 tot nghiep FPT9425.jpg
+Thiep-Ngang-Tuan-Kiet-Mau-7.zip

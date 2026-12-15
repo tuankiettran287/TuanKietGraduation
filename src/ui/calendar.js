@@ -42,9 +42,25 @@ function buildEventLocation(state) {
 }
 
 function buildEventDescription(state, pageUrl) {
-  const parts = ['Một chương mới. Có bạn, trọn vẹn hơn.'];
+  const parts = [
+    state.name
+      ? `Thiệp mời lễ tốt nghiệp của ${state.name}.`
+      : `Thiệp mời lễ tốt nghiệp · Khóa ${state.year}.`,
+  ];
   if (state.school || state.major) {
-    parts.push([state.major, state.school].filter(Boolean).join(' — '));
+    parts.push(`Tân cử nhân — ${[state.major, state.school].filter(Boolean).join(', ')}`);
+  }
+  if (state.officialTimeRange && state.dateParts) {
+    const hostLabel = state.name ? ` của ${state.name}` : '';
+    const checkInPart = state.officialCheckInRange
+      ? ` (Check-in: ${state.officialCheckInRange})`
+      : '';
+    parts.push(
+      `Giờ hẹn khách${hostLabel}: ${state.dateParts.timeRange} (${state.dateParts.timeZoneLabel}).`
+    );
+    parts.push(
+      `Chương trình lễ chính thức của trường: ${state.officialTimeRange}${checkInPart}.`
+    );
   }
   if (!state.endDate) {
     parts.push(
@@ -52,7 +68,7 @@ function buildEventDescription(state, pageUrl) {
     );
   }
   if (state.mapsUrl) {
-    parts.push(`Bản đồ: ${state.mapsUrl}`);
+    parts.push(`Bản đồ chỉ đường: ${state.mapsUrl}`);
   }
   if (pageUrl) {
     parts.push(`Thiệp mời: ${pageUrl}`);
@@ -70,12 +86,12 @@ export function buildIcsContent(state, pageUrl = '') {
   const summary = buildEventSummary(state);
   const location = buildEventLocation(state);
   const description = buildEventDescription(state, pageUrl);
-  const uid = `graduation-${state.year}-${start.getTime()}@mot-chuong-moi`;
+  const uid = `graduation-${state.year}-${start.getTime()}@tran-tuan-kiet`;
 
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Mot Chuong Moi//Graduation Invitation//VI',
+    'PRODID:-//Tran Tuan Kiet//Graduation Invitation//VI',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',

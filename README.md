@@ -1,44 +1,57 @@
-# Một chương mới — Thiệp mời tốt nghiệp
+# Thiệp mời lễ tốt nghiệp 2026 — Trần Tuấn Kiệt
 
-Thiệp mời tiếng Việt với figure cử nhân 3D cách điệu dựa trên ảnh chân dung được cung cấp. Giao diện do Antigravity triển khai, figure do worker Codex thực hiện, Codex điều phối và tích hợp.
+Thiệp mời lễ tốt nghiệp cá nhân tiếng Việt dành cho **Trần Tuấn Kiệt** (Tân cử nhân Trí tuệ nhân tạo — Đại học FPT Quy Nhơn), theo chủ đề đồng bộ thiệp mời chính thức Đại học FPT: **cam cháy / hổ phách / vàng sáng sân khấu công nghệ** (`#E0530A` · `#A63005` · `#FFBE3B`) cùng nền kem ấm (`#FFF7EE`), kiểu chữ tiếng Việt hiện đại (`Be Vietnam Pro`) kết hợp chữ số kỹ thuật (`Orbitron`), bố cục hai khung bo tròn viền hổ phách gồm lời mời + ảnh chân dung tốt nghiệp (`/images/graduate-hero-v5-sash-layout.jpg`), khung **Nội dung chương trình** chính thức song song **Lịch hẹn cá nhân & đồng hồ đếm ngược 4 đơn vị theo từng giây**, bản đồ Google Maps nhúng, tải lịch `.ics` / Google Calendar, chia sẻ liên kết thông thường và lời nhắn cá nhân.
+
+> **Trạng thái giao diện hiện tại:** Giao diện thiệp mời hiện là **trang web tĩnh tinh gọn** — không còn trình *Tạo thiệp riêng* (xuất ảnh PNG/SVG) và không còn biểu mẫu *RSVP / gửi lời chúc* phía giao diện. Trang hiển thị không gọi API backend và không yêu cầu Supabase khi chạy hay triển khai. Các tệp API/lưu trữ cũ (`api/`, `server/`, `supabase/`), dữ liệu `.data/` (nếu có) và tệp gốc của người dùng vẫn được giữ nguyên vẹn dưới dạng tùy chọn.
+
+## Thông tin buổi lễ & khung giờ
+
+Cấu hình tại `src/config.js`:
+
+- **Tân cử nhân**: Trần Tuấn Kiệt
+- **Trường & Chuyên ngành**: Đại học FPT Quy Nhơn — Trí tuệ nhân tạo (Khóa 2026)
+- **Ngày tổ chức**: Chủ Nhật, 20/12/2026 (Giờ Việt Nam GMT+7)
+- **Giờ hẹn khách (cá nhân của Kiệt)**: `09:30 – 11:30` (`2026-12-20T09:30:00+07:00` đến `2026-12-20T11:30:00+07:00`) — giữ nguyên mốc hẹn `09:30` cho đếm ngược & lịch hẹn cá nhân, kết thúc theo giờ kết thúc chính thức `11:30`.
+- **Chương trình lễ chính thức của trường** (`08:00 – 11:30`, theo thiệp mời chính thức Đại học FPT Cơ sở Quy Nhơn):
+  - `06:30 – 07:30`: Check-in quý phụ huynh & tân cử nhân
+  - `08:00 – 09:20`: Phiên lễ chính thức & tri ân
+  - `09:20 – 11:20`: Nghi thức trao bằng tốt nghiệp
+  - `11:20 – 11:30`: Nghi thức tung mũ cử nhân & chụp hình lưu niệm
+- **Địa điểm**: Trung tâm Hội nghị tỉnh Gia Lai — 01 Nguyễn Tất Thành, phường Quy Nhơn, tỉnh Gia Lai, tích hợp bản đồ Google Maps nhúng trực tiếp kèm cơ chế dự phòng khi ngoại tuyến và liên kết chỉ đường ngoài.
+
+## Cá nhân hóa văn bản qua liên kết URL & Chia sẻ
+
+- Liên kết có tham số truy vấn sẵn như `?to=Nguyễn%20An&template=formal&message=...` vẫn được hỗ trợ an toàn (chỉ gán qua `textContent`, lọc danh sách mẫu `formal` / `friends` / `family`, giới hạn độ dài ký tự) để hiển thị lời chào và lời mời phù hợp cho từng khách. Khi không có tham số `?to=`, trang hiển thị tự nhiên với lời chào *Bạn thân mến*.
+- Khách có thể dùng nút **Chia sẻ thiệp** (Web Share API hoặc hộp thoại sao chép liên kết / tóm tắt lời mời), **Lưu lịch (.ics)**, **Google Calendar**, **Chỉ đường Google Maps** và **Sao chép địa chỉ**.
 
 ## Chạy trên máy
 
-Yêu cầu Node.js 20.19+ hoặc 22.12+.
+Yêu cầu Node.js 22.12+ (khớp `engines.node: "22.x"` trong `package.json`).
 
 ```sh
 npm install
-npm run dev
 ```
 
-Tạo bản phát hành: `npm run build`. Thư mục `dist/` có thể triển khai trên hosting tĩnh. `npm run preview` để xem bản build. Chạy `npm test` để kiểm tra các luồng định dạng thời gian, lịch và lời hồi âm.
+- **Chế độ phát triển**:
+  - Chạy `npm run dev` (mặc định trên cổng `5173`; có thể dùng `npm run dev -- --port 5173 --strictPort`).
+- **Bản build sản phẩm**:
+  - Tạo bản build tĩnh vào `dist/`: `npm run build`
+  - Xem trước bản build tĩnh: `npm run preview` (hoặc chạy `npm start` nếu muốn dùng máy chủ Node cục bộ phục vụ `dist/` kèm các route API tùy chọn).
+- **Chạy kiểm thử tự động**:
+  - `npm test`
 
-## Cá nhân hóa
+## Triển khai lên Vercel (Tĩnh, không bắt buộc Supabase)
 
-Thông tin buổi lễ đã xác nhận hiện được cấu hình trong `src/config.js`:
+- Giao diện thiệp mời hiện tại hoàn toàn là **frontend tĩnh (Vite → `dist/`)**, triển khai trực tiếp lên Vercel mà **không cần cấu hình biến môi trường Supabase** hay cơ sở dữ liệu nào.
+- Các tệp API tùy chọn từ phiên bản trước (`api/health.js`, `api/rsvp.js`, `server/`, `supabase/schema.sql`) và các tệp gốc của người dùng (`tot nghiep FPT9425.jpg`, `public/images/graduate.jpg`, `Thiep-Ngang-Tuan-Kiet-Mau-7.zip`, `reference-preview.jpg`) được giữ nguyên trên máy; `.vercelignore` tự động loại trừ các tệp gốc/dữ liệu cục bộ khi đóng gói triển khai.
 
-- Trường & chuyên ngành: Đại học FPT Quy Nhơn — Trí tuệ nhân tạo (Khóa 2026).
-- Thời gian bắt đầu: 09:30 Chủ Nhật, 20/12/2026 (`2026-12-20T09:30:00+07:00`, múi giờ Việt Nam GMT+7). Giờ kết thúc (`endDate`) để trống vì chưa có lịch kết thúc chính thức; giao diện chỉ hiển thị giờ bắt đầu (`Từ 09:30`), còn tệp lịch `.ics` và Google Calendar dùng khung giữ lịch tạm 2h30 kèm ghi chú rõ trong phần mô tả sự kiện.
-- Địa điểm: Trung tâm Hội nghị tỉnh Gia Lai — 01 Nguyễn Tất Thành, phường Quy Nhơn, tỉnh Gia Lai, kèm liên kết chỉ đường Google Maps.
+Xem chi tiết tại [docs/deploy-vercel.md](docs/deploy-vercel.md).
 
-Hiện chỉ còn tên tân cử nhân (`name`) và kênh liên hệ/xác nhận (`email`, `rsvpUrl`) — cùng `endDate` nếu có sau này — đang để trống chờ người dùng cung cấp. Khi chưa cấu hình `email` hoặc `rsvpUrl`, hộp thoại phản hồi hoạt động hoàn toàn cục bộ (soạn, sao chép hoặc tải tệp `.txt` trên thiết bị khách, không gửi dữ liệu lên máy chủ). Không có cơ sở dữ liệu khách mời trong bản tĩnh.
+## Cấu trúc tệp chính
 
-Ảnh web nằm ở `public/images/graduate.jpg`, đã được tối ưu dung lượng từ ảnh gốc. Ảnh gốc vẫn giữ nguyên trên máy và được loại khỏi Git để tránh tải lên thêm bản ảnh có độ phân giải cao.
-
-## Figure 3D
-
-Mô hình được dựng từ hình khối 3D thực, gồm khuôn mặt, tóc, kính, mũ tua vàng và áo choàng đen cổ cam viền xanh. Đây là figure nghệ thuật cách điệu, không phải bản quét 3D hay tái tạo khuôn mặt chính xác. Những phần không nhìn thấy trong ảnh được dựng phỏng theo.
-
-Kéo ngang để xoay; các nút bên cạnh figure cho phép đặt lại góc nhìn, ăn mừng và tải mô hình GLB. Khi chọn khung figure bằng bàn phím, dùng phím trái/phải để xoay và Home để đặt lại. Thiết bị không hỗ trợ WebGL hiển thị ảnh thay thế.
-
-Tệp mô hình có sẵn tại `public/models/graduate-figure.glb`. Sau khi thay đổi hình học hoặc vật liệu, chạy `node scripts/export-model.mjs` để tạo lại bản GLB tĩnh.
-
-## Các tệp chính
-
-- `src/main.js`, `src/style.css`: giao diện và tương tác.
-- `src/ui/`: xử lý định dạng, lưu lịch và lời nhắn.
-- `src/figure.js`: mô hình và sân khấu Three.js.
-- `src/config.js`: thông tin cá nhân và buổi lễ.
-- `PLAN.md`: kế hoạch và ranh giới triển khai giữa các worker.
-
-Trang mẫu chỉ được dùng để tham khảo mục đích thiệp mời; không dùng tên, địa chỉ, khách mời hoặc nội dung cá nhân từ trang mẫu.
+- `index.html`, `src/main.js`, `src/style.css`: giao diện thiệp mời tĩnh chủ đề cam – hổ phách FPT (không dùng 3D, không còn trình tạo thiệp hay biểu mẫu RSVP), chân dung `/images/graduate-hero-v5-sash-layout.jpg`, khung **Nội dung chương trình** chính thức song song vé lịch hẹn & đồng hồ đếm ngược 4 đơn vị theo từng giây, bản đồ Google Maps nhúng, lời nhắn cá nhân và hộp thoại chia sẻ `<dialog>`.
+- `src/config.js`: thông tin buổi lễ, đường dẫn chân dung `/images/graduate-hero-v5-sash-layout.jpg`, giờ hẹn khách (`09:30–11:30`) và khung chương trình chính thức (`08:00–11:30`, check-in `06:30–07:30`).
+- `src/ui/format.js`, `src/ui/calendar.js`, `src/ui/reply.js`, `src/ui/templates.js`: định dạng giờ Việt Nam, xuất lịch `.ics`/Google Calendar, tiện ích sao chép/hộp thoại `<dialog>` và phân tích tham số URL cá nhân hóa.
+- `api/`, `server/`, `supabase/`: mã API/lưu trữ RSVP cũ được giữ lại dưới dạng tùy chọn (giao diện hiện tại không gọi các endpoint này).
+- `vercel.json`, `.vercelignore`, `.env.example`, `docs/deploy-vercel.md`: cấu hình và tài liệu triển khai Vercel.
+- `tests/`: kiểm thử tự động cho giao diện/lịch/cá nhân hóa URL/đếm ngược/xác minh gỡ bỏ composer & RSVP (`invitation.test.js`), cũng như bộ kiểm thử API/Vercel tùy chọn được bảo toàn (`backend.test.js`, `vercel.test.js`).

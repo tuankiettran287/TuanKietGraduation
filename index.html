@@ -3,512 +3,566 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Một chương mới · Thiệp mời lễ tốt nghiệp 2026</title>
+    <title>Trần Tuấn Kiệt · Thiệp mời lễ tốt nghiệp 2026</title>
     <meta
       name="description"
-      content="Thiệp mời lễ tốt nghiệp trực tuyến — Một chương mới. Có bạn, trọn vẹn hơn."
+      content="Thiệp mời lễ tốt nghiệp của Trần Tuấn Kiệt — Tân cử nhân Trí tuệ nhân tạo, Đại học FPT Quy Nhơn. Ngày 20/12/2026 tại Trung tâm Hội nghị tỉnh Gia Lai (lễ chính thức 08:00–11:30, giờ hẹn riêng 09:30)."
     />
-    <meta name="theme-color" content="#12372A" />
+    <meta name="theme-color" content="#6E2207" />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312372A'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%23E8A449' stroke-opacity='0.55' stroke-width='1.5'/%3E%3Cpath d='M32 18L12 28l20 10 20-10-20-10z' fill='%23F7F3EA'/%3E%3Cpath d='M21 34.5V43c0 3 5 6 11 6s11-3 11-6v-8.5L32 40l-11-5.5z' fill='%23D95D1E'/%3E%3Cpath d='M48 30v12' stroke='%23F39A27' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='48' cy='43.5' r='2.5' fill='%23F39A27'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23D9510B'/%3E%3Cstop offset='100%25' stop-color='%234A1504'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='none' stroke='%23FFBE3B' stroke-opacity='0.82' stroke-width='1.8'/%3E%3Cpath d='M32 17L12 27l20 10 20-10-20-10z' fill='%23FFFDF8'/%3E%3Cpath d='M21 33.5V42c0 3 5 6 11 6s11-3 11-6v-8.5L32 39l-11-5.5z' fill='%23FFBE3B'/%3E%3Cpath d='M48 29v12' stroke='%23FFD670' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='48' cy='42.5' r='2.4' fill='%23FFD670'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Orbitron:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body>
+  <body data-template="friends">
     <a class="skip-link" href="#main-content">Bỏ qua tới nội dung chính</a>
-
-    <div class="paper-grain" aria-hidden="true"></div>
 
     <header class="masthead" id="top">
       <div class="container masthead-inner">
-        <a class="brand" href="#hero" aria-label="Về đầu thiệp mời lễ tốt nghiệp">
-          <span class="brand-seal" aria-hidden="true" id="brand-monogram">26</span>
-          <span class="brand-text">
-            <span class="brand-kicker">Thiệp mời lễ tốt nghiệp</span>
-            <span class="brand-edition" id="brand-edition">Khóa 2026</span>
-          </span>
+        <a class="brand" href="#hero" aria-label="Về đầu thiệp mời của Trần Tuấn Kiệt">
+          <span class="brand-accent" aria-hidden="true"></span>
+          <span class="brand-name" id="brand-name">Trần Tuấn Kiệt</span>
+          <span class="brand-sep" aria-hidden="true">/</span>
+          <span class="brand-year" id="brand-year">2026</span>
         </a>
 
-        <nav class="masthead-nav" aria-label="Điều hướng nội dung thiệp">
-          <a href="#figure-stage">Tượng 3D</a>
-          <a href="#details">Lịch lễ</a>
-          <a href="#letter">Thư ngỏ</a>
-          <a href="#rsvp">Phản hồi</a>
+        <nav class="masthead-nav" aria-label="Điều hướng thiệp mời">
+          <a href="#ceremony">Chương trình</a>
+          <a href="#venue">Địa điểm</a>
+          <a href="#note">Lời nhắn</a>
         </nav>
 
         <div class="masthead-actions">
-          <button
-            type="button"
-            class="btn btn-ghost btn-compact"
-            id="nav-share-btn"
-            aria-label="Sao chép liên kết thiệp mời"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path
-                d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11.4 4.5"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <path
-                d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 1 0 7.07 7.07L12.6 19.5"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-            <span class="btn-label-desktop">Sao chép link</span>
-          </button>
-          <button type="button" class="btn btn-primary btn-compact" data-open-reply>
-            Gửi phản hồi
-          </button>
+          <a href="#venue" class="btn btn-amber btn-sm" id="nav-venue-link">
+            <span class="label-full">Xem bản đồ</span>
+            <span class="label-short">Bản đồ</span>
+          </a>
         </div>
       </div>
     </header>
 
     <main id="main-content">
-      <!-- HERO: Generous Editorial Split -->
+      <!-- SECTION 1: FPT ORANGE / AMBER TECHNOLOGY-STAGE HERO (TWO-PANEL MOTIF) -->
       <section class="hero" id="hero" aria-labelledby="hero-heading">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <div class="eyebrow-row">
-              <span class="eyebrow-tag" id="hero-edition-tag">Ấn phẩm kỷ niệm · Khóa 2026</span>
-              <span class="eyebrow-meta" id="hero-academic-tag">Thông tin trường &amp; ngành đang cập nhật</span>
-            </div>
+        <div class="stage-grid-backdrop" aria-hidden="true"></div>
+        <div class="stage-light-trails" aria-hidden="true"></div>
 
-            <h1 class="hero-title" id="hero-heading">
-              Một chương mới.
-              <span class="hero-title-accent">Có bạn, trọn vẹn hơn.</span>
-            </h1>
+        <div class="container">
+          <article
+            class="hero-layout"
+            id="guest-invitation-card"
+            data-template="friends"
+            aria-label="Thiệp mời lễ tốt nghiệp gửi tới bạn"
+          >
+            <!-- Left Stage Panel: Invitation Greeting, Event Lockup, Graduate Identity & CTAs -->
+            <div class="stage-panel hero-invite-panel">
+              <header class="hero-greeting">
+                <p class="eyebrow" id="hero-eyebrow">
+                  <span class="eyebrow-bar" aria-hidden="true"></span>
+                  <span id="hero-kicker-text">Thiệp mời lễ tốt nghiệp · Khóa 2026</span>
+                </p>
+                <p class="invite-salutation">
+                  <span class="salutation-prefix" id="invite-salutation-prefix">Thân gửi</span>
+                  <strong class="salutation-recipient" id="invite-recipient-name">Bạn thân mến</strong>
+                </p>
+              </header>
 
-            <p class="hero-lead" id="hero-lead">
-              Mình sắp tốt nghiệp rồi! Mời bạn đến chung vui, chụp vài tấm hình và cùng mình
-              lưu lại một kỷ niệm thật đẹp.
-            </p>
-
-            <dl class="hero-ledger" aria-label="Tóm tắt thông tin lễ tốt nghiệp">
-              <div class="ledger-item">
-                <dt>Tân cử nhân</dt>
-                <dd id="hero-name" class="is-pending">Đang cập nhật</dd>
-              </div>
-              <div class="ledger-item">
-                <dt>Thời gian</dt>
-                <dd id="hero-date" class="is-pending">Đang cập nhật</dd>
-              </div>
-              <div class="ledger-item">
-                <dt>Địa điểm</dt>
-                <dd id="hero-venue" class="is-pending">Đang cập nhật</dd>
-              </div>
-            </dl>
-
-            <div class="hero-actions">
-              <button type="button" class="btn btn-primary" data-open-reply>
-                Phản hồi &amp; Gửi lời chúc
-              </button>
-              <button type="button" class="btn btn-secondary" id="hero-share-btn">
-                Chia sẻ thiệp
-              </button>
-              <button
-                type="button"
-                class="btn btn-outline"
-                id="hero-calendar-btn"
-                aria-describedby="hero-calendar-hint"
-              >
-                Lưu vào lịch (.ics)
-              </button>
-            </div>
-            <p class="field-hint" id="hero-calendar-hint">
-              Lịch hẹn sẽ sẵn sàng tải xuống ngay khi ngày giờ buổi lễ được xác nhận.
-            </p>
-          </div>
-
-          <!-- FOCAL POINT: Interactive 3D Figure Vitrine -->
-          <div class="hero-stage-column" id="figure-stage">
-            <figure class="vitrine-card" aria-labelledby="vitrine-caption">
-              <div class="vitrine-header">
-                <div class="vitrine-label-group">
-                  <span class="vitrine-kicker">Tượng kỷ niệm 3D</span>
-                  <span class="vitrine-status" id="figure-status" aria-live="polite">
-                    Đang chuẩn bị mô hình…
+              <!-- Reference-Aligned Event Banner Lockup -->
+              <div class="hero-ceremony-lockup" aria-label="Lễ tốt nghiệp năm 2026 - Graduation Ceremony">
+                <div class="lockup-top-row">
+                  <span class="lockup-pill">Tham dự</span>
+                  <span class="lockup-vi-title">LỄ TỐT NGHIỆP NĂM 2026</span>
+                </div>
+                <p class="lockup-en-display" aria-hidden="true">
+                  <span>GRADUATION</span>
+                  <span class="lockup-en-line2">
+                    <span>CEREMONY</span>
+                    <span class="lockup-year-chip">2026</span>
                   </span>
-                </div>
-                <span class="vitrine-year" id="vitrine-year">2026</span>
+                </p>
+                <p class="lockup-tagline">RISING TOGETHER WITH THE NATION</p>
               </div>
 
-              <div class="vitrine-viewport-shell">
-                <span class="corner-mark corner-tl" aria-hidden="true"></span>
-                <span class="corner-mark corner-tr" aria-hidden="true"></span>
-                <span class="corner-mark corner-bl" aria-hidden="true"></span>
-                <span class="corner-mark corner-br" aria-hidden="true"></span>
+              <!-- Graduate Identity -->
+              <div class="hero-identity">
+                <p class="host-kicker">Tân cử nhân</p>
+                <h1 class="hero-name" id="hero-heading">Trần Tuấn Kiệt</h1>
+                <p class="hero-academic" id="hero-academic">
+                  Trí tuệ nhân tạo — Đại học FPT Quy Nhơn
+                </p>
+              </div>
 
-                <div
-                  class="vitrine-canvas-host"
-                  id="graduate-canvas-host"
-                  tabindex="0"
-                  role="region"
-                  aria-label="Khung hiển thị mô hình 3D tân cử nhân. Kéo ngang bằng chuột hoặc ngón tay để xoay 360 độ."
-                ></div>
+              <!-- Personal Message, Key Facts & CTAs -->
+              <div class="hero-content">
+                <p class="hero-invitation" id="hero-invitation">
+                  Mình trân trọng mời bạn đến chung vui trong ngày lễ tốt nghiệp — cùng gặp gỡ,
+                  chụp vài tấm hình kỷ niệm và khép lại chặng đường đại học thật trọn vẹn.
+                </p>
 
-                <div class="vitrine-drag-pill" id="figure-drag-hint" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="M4 12h16M4 12l4-4M4 12l4 4M20 12l-4-4M20 12l-4 4"
-                      stroke="currentColor"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                  <span>Kéo trực tiếp để xoay 360°</span>
+                <!-- First-Screen Ceremony & Venue Orientation (Distinguishing Personal 09:30 vs Official 08:00–11:30) -->
+                <div class="hero-quick-meta" id="hero-quick-meta" aria-label="Tóm tắt thời gian và địa điểm">
+                  <div class="quick-meta-item">
+                    <span class="quick-meta-label">Giờ hẹn khách</span>
+                    <span class="quick-meta-value">
+                      <span id="hero-quick-time">09:30 · Chủ Nhật, 20/12/2026</span>
+                      <span class="quick-meta-tz">(GMT+7)</span>
+                    </span>
+                    <span class="quick-meta-sub">Lễ chính thức: 08:00 – 11:30</span>
+                  </div>
+                  <span class="quick-meta-divider" aria-hidden="true"></span>
+                  <div class="quick-meta-item">
+                    <span class="quick-meta-label">Địa điểm</span>
+                    <span class="quick-meta-value" id="hero-quick-venue">
+                      Trung tâm Hội nghị tỉnh Gia Lai
+                    </span>
+                    <span class="quick-meta-sub">01 Nguyễn Tất Thành, P. Quy Nhơn</span>
+                  </div>
                 </div>
 
-                <!-- Graceful fallback when WebGL is unavailable or scene cannot initialize -->
-                <div class="vitrine-fallback" id="figure-fallback" hidden>
-                  <div class="fallback-portrait-wrap">
-                    <img
-                      id="fallback-portrait-img"
-                      src="/images/graduate.jpg"
-                      alt="Chân dung tân cử nhân trong lễ phục tốt nghiệp"
-                      loading="eager"
-                    />
+                <div class="hero-actions-wrap">
+                  <div class="hero-actions">
+                    <a href="#ceremony" class="btn btn-amber" id="hero-programme-btn">
+                      Xem chương trình
+                    </a>
+                    <button type="button" class="btn btn-outline-stage" id="hero-calendar-btn">
+                      Lưu lịch (.ics)
+                    </button>
                   </div>
-                  <p class="fallback-title">Chế độ xem ảnh kỷ niệm</p>
-                  <p class="fallback-note" id="figure-fallback-note">
-                    Thiết bị hoặc trình duyệt hiện chưa hỗ trợ WebGL 3D. Bạn vẫn có thể xem toàn bộ
-                    thiệp mời và gửi lời chúc bên dưới.
+
+                  <div class="hero-utility-strip" aria-label="Tiện ích thiệp mời">
+                    <a href="#venue" class="utility-control" id="hero-venue-btn">
+                      <svg class="utility-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                          d="M12 21s7-6.2 7-11.2A7 7 0 0 0 5 9.8C5 14.8 12 21 12 21Z"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linejoin="round"
+                        />
+                        <circle cx="12" cy="9.8" r="2.3" stroke="currentColor" stroke-width="1.8" />
+                      </svg>
+                      <span>Xem bản đồ</span>
+                    </a>
+                    <span class="utility-sep" aria-hidden="true"></span>
+                    <button type="button" class="utility-control" id="hero-share-btn">
+                      <svg class="utility-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="1.8" />
+                        <circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="1.8" />
+                        <circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="1.8" />
+                        <path d="M8.7 10.7l6.6-4.1M8.7 13.3l6.6 4.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                      </svg>
+                      <span>Chia sẻ thiệp</span>
+                    </button>
+                  </div>
+
+                  <p class="inline-note inline-note-dark" id="hero-calendar-hint" hidden>
+                    Lịch hẹn sẽ sẵn sàng tải xuống ngay khi ngày giờ buổi lễ được xác nhận.
                   </p>
                 </div>
               </div>
+            </div>
 
-              <div class="vitrine-controls" role="toolbar" aria-label="Điều khiển mô hình 3D">
-                <button
-                  type="button"
-                  class="stage-btn"
-                  id="btn-figure-reset"
-                  disabled
-                  title="Đưa mô hình về góc nhìn chính diện"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path
-                      d="M3 12a9 9 0 1 0 3-6.7L3 8"
-                      stroke="currentColor"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                    <path
-                      d="M3 3v5h5"
-                      stroke="currentColor"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                  <span>Đặt lại góc</span>
-                </button>
-
-                <button
-                  type="button"
-                  class="stage-btn stage-btn-accent"
-                  id="btn-figure-celebrate"
-                  disabled
-                  title="Kích hoạt khoảnh khắc chúc mừng tốt nghiệp"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path
-                      d="M12 3l1.9 4.5L18.5 9l-4.6 1.5L12 15l-1.9-4.5L5.5 9l4.6-1.5L12 3z"
-                      stroke="currentColor"
-                      stroke-width="1.8"
-                      stroke-linejoin="round"
-                    />
-                    <path
-                      d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"
-                      stroke="currentColor"
-                      stroke-width="1.6"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                  <span>Chúc mừng</span>
-                </button>
-
-                <button
-                  type="button"
-                  class="stage-btn"
-                  id="btn-figure-download"
-                  disabled
-                  title="Tải tệp mô hình 3D định dạng GLB"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path
-                      d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"
-                      stroke="currentColor"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                  <span>Tải mẫu 3D</span>
-                </button>
+            <!-- Right Stage Panel: Graduate Portrait in Tech-Stage Frame (no CSS filters) -->
+            <figure class="stage-panel hero-portrait-panel">
+              <div class="portrait-panel-header">
+                <span class="portrait-tag-pill">TÂN CỬ NHÂN 2026</span>
+                <span class="portrait-school-tag">FPT QUY NHƠN · AI</span>
               </div>
 
-              <figcaption class="vitrine-caption" id="vitrine-caption">
-                Kéo trên khung hình để xoay 360°, đặt lại góc chính diện hoặc tải tệp <code>.glb</code> lưu làm kỷ niệm.
+              <div class="portrait-stage-frame">
+                <span class="frame-corner frame-corner-tl" aria-hidden="true"></span>
+                <span class="frame-corner frame-corner-tr" aria-hidden="true"></span>
+                <span class="frame-corner frame-corner-bl" aria-hidden="true"></span>
+                <span class="frame-corner frame-corner-br" aria-hidden="true"></span>
+                <div class="portrait-frame">
+                  <img
+                    class="hero-portrait-img"
+                    id="hero-portrait-img"
+                    src="/images/graduate-hero-v5-sash-layout.jpg"
+                    alt="Chân dung tốt nghiệp của Trần Tuấn Kiệt trong lễ phục cử nhân Đại học FPT Quy Nhơn"
+                    width="1024"
+                    height="1536"
+                    loading="eager"
+                    fetchpriority="high"
+                  />
+                </div>
+              </div>
+
+              <figcaption class="portrait-caption">
+                <strong id="hero-portrait-caption">Trần Tuấn Kiệt · Khóa 2026</strong>
+                <span class="portrait-caption-sub">Trường Đại học FPT Cơ sở Quy Nhơn</span>
               </figcaption>
             </figure>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 2: CEREMONY DETAILS & SCHEDULE -->
-      <section class="section section-details" id="details" aria-labelledby="details-heading">
-        <div class="container">
-          <div class="section-header">
-            <p class="section-kicker">Thông tin buổi lễ</p>
-            <h2 class="section-title" id="details-heading">Thời gian, địa điểm &amp; lịch hẹn</h2>
-            <p class="section-subtitle">
-              Mời bạn xem lịch trình, địa điểm tổ chức và lưu lịch hẹn để thuận tiện sắp xếp thời
-              gian đến chung vui.
-            </p>
-          </div>
-
-          <div class="details-layout">
-            <!-- Left Folio Card: Date + Countdown + Calendar -->
-            <article class="date-folio" aria-labelledby="date-folio-heading">
-              <div class="date-folio-top">
-                <span class="folio-pill" id="date-status-pill">Đang cập nhật lịch</span>
-                <span class="folio-index" id="folio-tz-label">Giờ Việt Nam (GMT+7)</span>
-              </div>
-
-              <h3 class="date-folio-display" id="date-folio-heading">Ngày &amp; giờ đang cập nhật</h3>
-              <p class="date-folio-sub" id="date-folio-sub">
-                Ngay khi có thông báo chính thức, ngày giờ buổi lễ và đếm ngược sẽ xuất hiện tại
-                đây.
-              </p>
-
-              <div class="countdown-grid" id="countdown-grid" aria-live="off">
-                <div class="countdown-cell">
-                  <span class="countdown-value" id="cd-days">--</span>
-                  <span class="countdown-label">Ngày</span>
-                </div>
-                <div class="countdown-cell">
-                  <span class="countdown-value" id="cd-hours">--</span>
-                  <span class="countdown-label">Giờ</span>
-                </div>
-                <div class="countdown-cell">
-                  <span class="countdown-value" id="cd-minutes">--</span>
-                  <span class="countdown-label">Phút</span>
-                </div>
-              </div>
-              <p class="countdown-note" id="countdown-note">
-                Đếm ngược sẽ bắt đầu khi ngày giờ buổi lễ được xác nhận.
-              </p>
-
-              <div class="date-folio-actions">
-                <button type="button" class="btn btn-primary" id="details-ics-btn" disabled>
-                  Tải tệp lịch (.ics)
-                </button>
-                <a
-                  class="btn btn-secondary is-disabled"
-                  id="details-gcal-link"
-                  href="#details"
-                  aria-disabled="true"
-                  tabindex="-1"
-                >
-                  Thêm vào Google Calendar
-                </a>
-              </div>
-            </article>
-
-            <!-- Right Particulars Ledger -->
-            <div class="particulars-grid">
-              <article class="detail-card">
-                <p class="detail-label">Tân cử nhân &amp; Học vị</p>
-                <h3 class="detail-value is-pending" id="detail-name">Đang cập nhật</h3>
-                <p class="detail-meta" id="detail-academic">
-                  Trường và chuyên ngành đang được cập nhật · Khóa 2026
-                </p>
-              </article>
-
-              <article class="detail-card">
-                <p class="detail-label">Địa điểm tổ chức</p>
-                <h3 class="detail-value is-pending" id="detail-venue">Đang cập nhật</h3>
-                <p class="detail-meta" id="detail-address">
-                  Địa chỉ chi tiết sẽ được thông báo sớm nhất.
-                </p>
-                <div class="detail-action-row" id="detail-map-wrap">
-                  <span class="pending-inline-note" id="detail-map-pending">
-                    Liên kết bản đồ chỉ đường sẽ xuất hiện khi có địa điểm chính thức.
-                  </span>
-                  <a
-                    class="text-link"
-                    id="detail-map-link"
-                    href="#details"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    hidden
-                  >
-                    Mở bản đồ chỉ đường
-                    
-                  </a>
-                </div>
-              </article>
-
-              <article class="detail-card">
-                <p class="detail-label">Gợi ý khi tham dự</p>
-                <h3 class="detail-value">Trang phục lịch sự &amp; thoải mái</h3>
-                <p class="detail-meta">
-                  Khuyến khích đến sớm khoảng 15 phút trước giờ lễ để chúng ta có thêm thời gian
-                  gặp gỡ, trò chuyện và chụp những bức ảnh kỷ niệm thật tự nhiên.
-                </p>
-              </article>
-
-              <article class="detail-card">
-                <p class="detail-label">Kênh liên hệ &amp; Xác nhận</p>
-                <h3 class="detail-value" id="detail-contact-title">Thiệp hồi âm cá nhân</h3>
-                <p class="detail-meta" id="detail-contact-meta">
-                  Bạn có thể soạn lời chúc, sao chép nội dung để gửi qua tin nhắn hoặc tải về tệp
-                  thiệp hồi âm kỷ niệm.
-                </p>
-                <div class="detail-action-row">
-                  <button type="button" class="text-link-btn" data-open-reply>
-                    Mở hộp thoại phản hồi
-                    
-                  </button>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 3: WARM PERSONAL LETTER & PORTRAIT -->
-      <section class="section section-letter" id="letter" aria-labelledby="letter-heading">
-        <div class="container letter-spread">
-          <figure class="portrait-frame">
-            <div class="portrait-mat">
-              <img
-                id="letter-portrait-img"
-                src="/images/graduate.jpg"
-                alt="Chân dung tân cử nhân trong lễ phục tốt nghiệp màu đen, khăn choàng cam viền xanh lá và mũ tua vàng"
-                loading="lazy"
-              />
-            </div>
-            <figcaption class="portrait-caption">
-              <span class="portrait-caption-title" id="portrait-caption-title">
-                Chân dung kỷ niệm · Khóa 2026
-              </span>
-              <span class="portrait-caption-note">Lưu giữ khoảnh khắc trưởng thành</span>
-            </figcaption>
-          </figure>
-
-          <article class="letter-sheet">
-            <div class="letter-sheet-head">
-              <p class="section-kicker">Thư ngỏ</p>
-              <span class="letter-folio-mark" aria-hidden="true">✦</span>
-            </div>
-
-            <h2 class="letter-title" id="letter-heading">
-              Gửi những người đã đồng hành cùng mình
-            </h2>
-
-            <div class="letter-body">
-              <p>
-                Thật khó tin rằng chặng đường đại học cuối cùng cũng đã đi đến những ngày khép lại.
-                Nhìn lại khoảng thời gian vừa qua, điều ở lại lâu nhất không chỉ là sách vở hay
-                những đêm chạy kịp tiến độ, mà là sự động viên lặng lẽ từ gia đình, sự tận tâm của
-                thầy cô và tiếng cười sẻ chia cùng bạn bè.
-              </p>
-              <p>
-                Mình làm tấm thiệp nhỏ này như một lời mời chân thành — mong được đón bạn trong
-                ngày lễ tốt nghiệp để cùng nhau lưu lại một tấm ảnh chung, gửi nhau vài lời hỏi
-                thăm và đánh dấu cột mốc khép lại một hành trình đẹp.
-              </p>
-              <p>
-                Dù bạn có thể sắp xếp đến chung vui trực tiếp hay chỉ kịp gửi một lời chúc từ phương
-                xa, tấm lòng của bạn cũng đủ khiến chương mới phía trước bắt đầu thật ấm áp và trọn
-                vẹn.
-              </p>
-            </div>
-
-            <footer class="letter-signature">
-              <div class="signature-block">
-                <span class="signature-closing">Trân trọng và hẹn gặp lại,</span>
-                <span class="signature-name" id="letter-signature-name">Tân cử nhân Khóa 2026</span>
-                <span class="signature-sub" id="letter-signature-sub">Khóa tốt nghiệp 2026</span>
-              </div>
-              <div class="wax-seal" aria-hidden="true">
-                <span id="seal-monogram">26</span>
-              </div>
-            </footer>
           </article>
         </div>
       </section>
 
-      <!-- SECTION 4: FOREST-GREEN RESPONSE & SHARE BAND -->
-      <section class="section section-rsvp" id="rsvp" aria-labelledby="rsvp-heading">
+      <!-- SECTION 2: OFFICIAL PROGRAMME & PERSONAL APPOINTMENT + LIVE 4-UNIT COUNTDOWN (TWO-PANEL REFERENCE COMPOSITION) -->
+      <section class="section-ceremony" id="ceremony" aria-labelledby="programme-heading">
         <div class="container">
-          <div class="rsvp-card">
-            <div class="rsvp-copy">
-              <p class="section-kicker section-kicker-light">Hồi âm &amp; Chia sẻ</p>
-              <h2 class="rsvp-title" id="rsvp-heading">Gửi một lời nhắn cho ngày đặc biệt</h2>
-              <p class="rsvp-description" id="rsvp-description">
-                Dù đến chung vui trực tiếp hay gửi lời chúc từ xa, bạn đều có thể soạn một tấm
-                thiệp hồi âm nhỏ tại đây để lưu lại hoặc gửi ngay cho tân cử nhân.
+          <div class="ceremony-two-panel">
+            <!-- Panel A: Official Ceremony Programme (Exact Reference Image Content Only) -->
+            <article class="stage-panel programme-panel" aria-labelledby="programme-heading">
+              <div class="programme-header">
+                <div>
+                  <p class="programme-kicker">Lễ tốt nghiệp năm 2026 · Đại học FPT Cơ sở Quy Nhơn</p>
+                  <h2 class="programme-heading" id="programme-heading">NỘI DUNG CHƯƠNG TRÌNH</h2>
+                </div>
+                <span class="programme-session-badge">Lễ chính thức: 08:00 – 11:30</span>
+              </div>
+
+              <ol class="programme-timeline">
+                <li class="programme-slot">
+                  <div class="programme-time-bar">
+                    <span class="programme-time">06:30 – 07:30</span>
+                    <span class="programme-time-line" aria-hidden="true"></span>
+                  </div>
+                  <h3 class="programme-slot-title">CHECK-IN QUÝ PHỤ HUYNH &amp; TÂN CỬ NHÂN</h3>
+                </li>
+
+                <li class="programme-slot">
+                  <div class="programme-time-bar">
+                    <span class="programme-time">08:00 – 09:20</span>
+                    <span class="programme-time-line" aria-hidden="true"></span>
+                  </div>
+                  <h3 class="programme-slot-title">PHIÊN LỄ CHÍNH THỨC &amp; TRI ÂN</h3>
+                  <ul class="programme-sublist">
+                    <li>Đón đại biểu và văn nghệ chào mừng</li>
+                    <li>Phát biểu từ đại diện Ban Giám hiệu &amp; công bố quyết định tốt nghiệp</li>
+                    <li>Khen thưởng Thủ khoa, Top sinh viên học tập và phong trào xuất sắc</li>
+                    <li>Trao học bổng Thạc sĩ cho Thủ khoa &amp; Top sinh viên xuất sắc</li>
+                    <li>Phát biểu từ đại diện Doanh nghiệp, Phụ huynh và Tân cử nhân</li>
+                    <li>Nghi thức Tri ân Thầy Cô và Gia đình</li>
+                  </ul>
+                </li>
+
+                <li class="programme-slot">
+                  <div class="programme-time-bar">
+                    <span class="programme-time">09:20 – 11:20</span>
+                    <span class="programme-time-line" aria-hidden="true"></span>
+                  </div>
+                  <h3 class="programme-slot-title">NGHI THỨC TRAO BẰNG TỐT NGHIỆP</h3>
+                  <ul class="programme-sublist">
+                    <li>Văn nghệ và Video hành trình của các Tân cử nhân</li>
+                    <li>Nghi thức Trao bằng tốt nghiệp cho các Tân cử nhân</li>
+                    <li>Nghi thức kết nối Cựu Sinh viên – Tân cử nhân và văn nghệ kết màn</li>
+                  </ul>
+                </li>
+
+                <li class="programme-slot">
+                  <div class="programme-time-bar">
+                    <span class="programme-time">11:20 – 11:30</span>
+                    <span class="programme-time-line" aria-hidden="true"></span>
+                  </div>
+                  <h3 class="programme-slot-title">NGHI THỨC TUNG MŨ CỬ NHÂN &amp; CHỤP HÌNH LƯU NIỆM</h3>
+                </li>
+              </ol>
+
+              <p class="programme-source-note">
+                Lịch trình theo thiệp mời chính thức Lễ tốt nghiệp năm 2026 — Trường Đại học FPT Cơ sở Quy Nhơn.
               </p>
-              <p class="rsvp-honest-pill" id="rsvp-channel-pill">
-                Soạn &amp; tải thiệp hồi âm trực tiếp trên thiết bị của bạn
+            </article>
+
+            <!-- Panel B: Personal Appointment Ticket & Live 4-Unit Countdown -->
+            <aside class="ceremony-ticket" aria-label="Thông tin lịch hẹn và đếm ngược">
+              <div class="ticket-main">
+                <div class="ticket-header-bar">
+                  <span class="ticket-tag">Lịch hẹn cá nhân · Khóa 2026</span>
+                  <span class="ticket-loc-code">Quy Nhơn · Gia Lai</span>
+                </div>
+
+                <div class="ticket-facts-grid">
+                  <div class="ticket-fact-block">
+                    <span class="ticket-label">Ngày tổ chức</span>
+                    <h2 class="ticket-figure" id="ceremony-heading">20.12.2026</h2>
+                    <span class="ticket-sub" id="hero-date">Chủ Nhật, 20/12/2026</span>
+                  </div>
+
+                  <div class="ticket-fact-block ticket-fact-time">
+                    <span class="ticket-label">Giờ hẹn khách</span>
+                    <strong class="ticket-figure ticket-figure-accent" id="hero-date-time">09:30</strong>
+                    <span class="ticket-sub" id="hero-date-sub">Giờ Việt Nam (GMT+7)</span>
+                  </div>
+                </div>
+
+                <div class="ticket-official-note">
+                  <span class="official-note-badge">Lưu ý khung giờ</span>
+                  <p>
+                    Chương trình lễ chính thức diễn ra <strong>08:00 – 11:30</strong> (check-in
+                    <strong>06:30 – 07:30</strong>). Mốc <strong>09:30</strong> là giờ hẹn riêng
+                    của Kiệt để đón khách tới chung vui và chụp hình kỷ niệm.
+                  </p>
+                </div>
+
+                <div class="ticket-venue-row">
+                  <span class="ticket-label">Địa điểm</span>
+                  <p class="ticket-venue-line">
+                    <strong>Trung tâm Hội nghị tỉnh Gia Lai</strong> · 01 Nguyễn Tất Thành, phường Quy Nhơn, tỉnh Gia Lai
+                  </p>
+                </div>
+
+                <div class="ticket-calendar-bar">
+                  <div class="ticket-calendar-group">
+                    <span class="ticket-cal-label">Lưu lịch hẹn (09:30 – 11:30)</span>
+                    <div class="ticket-calendar-links">
+                      <a
+                        class="inline-link"
+                        id="details-gcal-link"
+                        href="#ceremony"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Google Calendar ↗
+                      </a>
+                      <button type="button" class="utility-link" id="details-ics-btn">
+                        Tải .ics
+                      </button>
+                    </div>
+                  </div>
+                  <p class="ticket-footnote" id="calendar-footnote">
+                    Khung lịch hẹn: 09:30 – 11:30 (lễ chính thức 08:00 – 11:30).
+                  </p>
+                </div>
+              </div>
+
+              <div class="ticket-stub ribbon-countdown">
+                <span class="ticket-stub-kicker" id="countdown-note">Đếm ngược tới giờ hẹn 09:30</span>
+                <div class="countdown-inline" id="countdown-grid" aria-live="off">
+                  <div class="countdown-unit">
+                    <span class="countdown-num" id="cd-days">--</span>
+                    <span class="countdown-label">Ngày</span>
+                  </div>
+                  <span class="countdown-colon" aria-hidden="true">:</span>
+                  <div class="countdown-unit">
+                    <span class="countdown-num" id="cd-hours">--</span>
+                    <span class="countdown-label">Giờ</span>
+                  </div>
+                  <span class="countdown-colon" aria-hidden="true">:</span>
+                  <div class="countdown-unit">
+                    <span class="countdown-num" id="cd-minutes">--</span>
+                    <span class="countdown-label">Phút</span>
+                  </div>
+                  <span class="countdown-colon" aria-hidden="true">:</span>
+                  <div class="countdown-unit countdown-unit-seconds">
+                    <span class="countdown-num countdown-num-seconds" id="cd-seconds">--</span>
+                    <span class="countdown-label">Giây</span>
+                  </div>
+                </div>
+                <p class="ticket-stub-note">Giờ Việt Nam (GMT+7) · 20/12/2026</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: VENUE SHOWCASE & EMBEDDED GOOGLE MAP (SUNLIT APRICOT-CREAM CANVAS) -->
+      <section class="section section-venue" id="venue" aria-labelledby="detail-venue">
+        <div class="container">
+          <header class="section-header-editorial">
+            <p class="section-kicker">
+              <span class="kicker-bar" aria-hidden="true"></span>
+              <span>Địa điểm tổ chức</span>
+              <span class="kicker-bar" aria-hidden="true"></span>
+            </p>
+            <h2 class="venue-name" id="detail-venue">Trung tâm Hội nghị tỉnh Gia Lai</h2>
+            <p class="venue-address" id="detail-address">
+              01 Nguyễn Tất Thành, phường Quy Nhơn, tỉnh Gia Lai
+            </p>
+          </header>
+
+          <div class="venue-stage">
+            <div class="venue-map-col">
+              <div class="map-shell" id="venue-map-shell">
+                <div class="map-loading" id="venue-map-loading" aria-live="polite">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M12 21s7-6.2 7-11.2A7 7 0 0 0 5 9.8C5 14.8 12 21 12 21Z"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linejoin="round"
+                    />
+                    <circle cx="12" cy="9.8" r="2.4" stroke="currentColor" stroke-width="1.7" />
+                  </svg>
+                  <p class="map-loading-title">Đang tải bản đồ Google Maps…</p>
+                  <p class="map-loading-sub">Trung tâm Hội nghị tỉnh Gia Lai · 01 Nguyễn Tất Thành</p>
+                </div>
+                <iframe
+                  id="venue-map-frame"
+                  class="venue-map-frame"
+                  title="Bản đồ vị trí Trung tâm Hội nghị tỉnh Gia Lai"
+                  loading="eager"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen
+                ></iframe>
+                <div class="map-fallback" id="venue-map-fallback" hidden>
+                  <p class="map-fallback-title" id="map-fallback-venue">
+                    Trung tâm Hội nghị tỉnh Gia Lai
+                  </p>
+                  <p class="map-fallback-address" id="map-fallback-address">
+                    01 Nguyễn Tất Thành, phường Quy Nhơn, tỉnh Gia Lai
+                  </p>
+                  <p class="map-fallback-note" id="map-fallback-note">
+                    Không thể tải khung bản đồ nhúng ngay lúc này. Bạn có thể mở trực tiếp Google
+                    Maps để xem vị trí và chỉ đường.
+                  </p>
+                  <a
+                    class="btn btn-primary"
+                    id="map-fallback-link"
+                    href="#venue"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Mở bản đồ chỉ đường
+                  </a>
+                </div>
+              </div>
+
+              <div class="map-footer">
+                <span class="map-footer-text" id="map-footer-text">
+                  Google Maps · Trung tâm Hội nghị tỉnh Gia Lai
+                </span>
+                <a
+                  class="inline-link"
+                  id="map-external-inline"
+                  href="#venue"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Mở toàn màn hình ↗
+                </a>
+              </div>
+            </div>
+
+            <aside class="stage-panel venue-dossier" aria-label="Hướng dẫn di chuyển và thông tin địa điểm">
+              <div>
+                <p class="dossier-kicker">Chỉ dẫn tham dự</p>
+                <h3 class="dossier-title">Đón bạn tại sảnh hội nghị</h3>
+                <span class="dossier-rule" aria-hidden="true"></span>
+                <p class="venue-guidance">
+                  Mời bạn ghé sảnh hội nghị quanh khung giờ hẹn 09:30 để kịp gặp gỡ, trò chuyện và
+                  chụp hình kỷ niệm cùng Kiệt (chương trình lễ chính thức diễn ra từ 08:00 – 11:30,
+                  đón khách check-in từ 06:30).
+                </p>
+
+                <dl class="dossier-meta">
+                  <div class="dossier-meta-row">
+                    <dt>Giờ hẹn khách</dt>
+                    <dd>09:30 – 11:30 · Chủ Nhật, 20/12/2026 (GMT+7)</dd>
+                  </div>
+                  <div class="dossier-meta-row">
+                    <dt>Lễ chính thức</dt>
+                    <dd>08:00 – 11:30 (Check-in 06:30 – 07:30)</dd>
+                  </div>
+                  <div class="dossier-meta-row">
+                    <dt>Địa chỉ</dt>
+                    <dd>01 Nguyễn Tất Thành, phường Quy Nhơn, tỉnh Gia Lai</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="venue-actions">
+                <a
+                  class="btn btn-amber"
+                  id="detail-map-link"
+                  href="#venue"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Chỉ đường Google Maps</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M7 17L17 7M17 7H9M17 7v8"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+                <button type="button" class="btn btn-outline-stage" id="btn-copy-address">
+                  Sao chép địa chỉ
+                </button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: BURNT-ORANGE STAGE PERSONAL NOTE INTERLUDE -->
+      <section class="section section-note" id="note" aria-labelledby="note-heading">
+        <div class="container">
+          <article class="stage-panel note-folio">
+            <div class="note-accent-bar" aria-hidden="true">
+              <span class="accent-line"></span>
+              <span class="accent-node"></span>
+              <span class="accent-line"></span>
+            </div>
+
+            <p class="note-kicker">Lời nhắn từ Kiệt</p>
+            <h2 class="note-title" id="note-heading">
+              Cảm ơn bạn đã đồng hành trên chặng đường này
+            </h2>
+
+            <div class="note-paragraphs">
+              <p>
+                Khép lại những năm tháng tại Đại học FPT Quy Nhơn, điều mình trân quý nhất không
+                chỉ là bài học hay những đêm làm đồ án, mà là sự yêu thương của gia đình, sự dẫn
+                dắt của thầy cô và tình bạn bền chặt suốt thời gian qua.
+              </p>
+              <p>
+                Dù bạn có thể đến chung vui trực tiếp hay gửi một lời chúc từ xa, tình cảm của bạn
+                luôn là món quà ý nghĩa nhất trong ngày đánh dấu cột mốc này.
               </p>
             </div>
 
-            <div class="rsvp-actions">
-              <button type="button" class="btn btn-ivory" data-open-reply id="rsvp-open-btn">
-                Soạn phản hồi &amp; Lời chúc
-              </button>
-              <button type="button" class="btn btn-outline-light" id="rsvp-copy-link-btn">
-                Sao chép liên kết thiệp
-              </button>
-            </div>
-          </div>
+            <footer class="note-signature">
+              <span class="signature-rule" aria-hidden="true"></span>
+              <span class="signature-closing" id="note-signature-closing">Hẹn gặp bạn trong ngày vui,</span>
+              <span class="signature-name" id="letter-signature-name">Trần Tuấn Kiệt</span>
+              <span class="signature-meta" id="letter-signature-sub">
+                Tân cử nhân · Trí tuệ nhân tạo · Đại học FPT Quy Nhơn
+              </span>
+            </footer>
+          </article>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <div class="footer-colophon">
-          <p class="footer-title" id="footer-title">Một chương mới · Thiệp mời lễ tốt nghiệp 2026</p>
-          <p class="footer-note">
-            Một chương mới. Có bạn, trọn vẹn hơn.
-          </p>
-        </div>
+        <p class="footer-colophon" id="footer-title">
+          Trần Tuấn Kiệt · Lễ tốt nghiệp 2026 · Đại học FPT Quy Nhơn
+        </p>
         <div class="footer-links">
+          <a href="#ceremony" class="footer-link">Chương trình</a>
+          <a href="#venue" class="footer-link">Bản đồ</a>
+          <button type="button" class="footer-link-btn" id="footer-copy-link-btn">
+            Sao chép liên kết
+          </button>
           <a href="#top" class="footer-link">Lên đầu trang ↑</a>
         </div>
       </div>
     </footer>
 
-    <!-- NATIVE DIALOG: RESPONSE & KEEPSAKE REPLY COMPOSER -->
-    <dialog class="reply-dialog" id="reply-dialog" aria-labelledby="reply-dialog-title">
+    <!-- NATIVE DIALOG: SHARE INVITATION SHEET -->
+    <dialog class="modal-dialog" id="share-dialog" aria-labelledby="share-dialog-title">
       <div class="dialog-surface">
         <header class="dialog-header">
           <div>
-            <p class="dialog-kicker" id="reply-mode-badge">Soạn &amp; lưu cục bộ · Không gửi tự động</p>
-            <h2 class="dialog-title" id="reply-dialog-title">Phản hồi &amp; Gửi lời chúc</h2>
+            <p class="dialog-kicker">Chia sẻ thiệp mời</p>
+            <h2 class="dialog-title" id="share-dialog-title">Gửi thiệp mời cho bạn bè</h2>
           </div>
           <button
             type="button"
             class="dialog-close"
             data-close-dialog
-            aria-label="Đóng hộp thoại phản hồi"
+            aria-label="Đóng hộp thoại chia sẻ"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
@@ -521,85 +575,34 @@
           </button>
         </header>
 
-        <div class="dialog-notice" role="note">
-          <p id="reply-mode-notice">
-            Chưa có địa chỉ email hoặc cổng RSVP nào được cấu hình, nên trang này không gửi phản
-            hồi lên máy chủ. Hãy soạn lời nhắn rồi sao chép để gửi trực tiếp cho tân cử nhân, hoặc
-            tải xuống tệp thiệp hồi âm (.txt).
-          </p>
+        <div class="dialog-scroll-body">
+          <div class="dialog-body">
+            <label class="dialog-field-label" for="share-url-input">Liên kết thiệp mời</label>
+            <div class="share-url-row">
+              <input id="share-url-input" type="text" readonly />
+              <button type="button" class="btn btn-primary" id="share-dialog-copy-url">
+                Sao chép link
+              </button>
+            </div>
+            <p class="share-localhost-hint" id="share-localhost-hint" hidden>
+              Liên kết đang trỏ tới <code>localhost</code> (chỉ mở được trên máy này). Khi trang đã
+              có tên miền công khai, bạn có thể sao chép liên kết hoặc tóm tắt lời mời để gửi bạn bè.
+            </p>
+
+            <p class="dialog-field-label">Tóm tắt lời mời</p>
+            <pre class="dialog-preview-box" id="share-summary-preview"></pre>
+          </div>
         </div>
 
-        <form class="reply-form" id="reply-form" novalidate>
-          <div class="form-field">
-            <label for="guest-name">Tên của bạn <span aria-hidden="true">*</span></label>
-            <input
-              id="guest-name"
-              name="guestName"
-              type="text"
-              autocomplete="name"
-              placeholder="Ví dụ: Minh Anh, Gia đình bác Hùng..."
-              required
-            />
-          </div>
-
-          <fieldset class="form-fieldset">
-            <legend>Dự kiến tham dự</legend>
-            <div class="choice-list">
-              <label class="choice-option">
-                <input type="radio" name="attendance" value="attending" checked />
-                <span>Mình sẽ đến chung vui cùng bạn</span>
-              </label>
-              <label class="choice-option">
-                <input type="radio" name="attendance" value="wishes" />
-                <span>Mình gửi lời chúc từ xa</span>
-              </label>
-              <label class="choice-option">
-                <input type="radio" name="attendance" value="tentative" />
-                <span>Mình sẽ xác nhận lại lịch sớm</span>
-              </label>
-            </div>
-          </fieldset>
-
-          <div class="form-field" id="guests-count-wrap">
-            <label for="guests-count">Số lượng người đi cùng (bao gồm bạn)</label>
-            <select id="guests-count" name="guestsCount">
-              <option value="1">1 người (chỉ mình)</option>
-              <option value="2">2 người</option>
-              <option value="3">3 người</option>
-              <option value="4+">Từ 4 người trở lên</option>
-            </select>
-          </div>
-
-          <div class="form-field">
-            <label for="guest-message">Lời chúc gửi tân cử nhân</label>
-            <textarea
-              id="guest-message"
-              name="message"
-              rows="4"
-              placeholder="Viết vài dòng nhắn nhủ hoặc lời hẹn chụp ảnh kỷ niệm..."
-            ></textarea>
-          </div>
-
-          <details class="reply-preview-disclosure">
-            <summary>Xem trước nội dung thiệp hồi âm</summary>
-            <pre class="reply-preview-box" id="reply-preview-text"></pre>
-          </details>
-
-          <p class="reply-inline-status" id="reply-inline-status" aria-live="polite"></p>
-
-          <div class="dialog-actions">
-            <button type="submit" class="btn btn-primary" id="reply-primary-action" hidden>
-              Gửi phản hồi
-            </button>
-            <button type="button" class="btn btn-primary" id="reply-download-btn">
-              Tải thiệp hồi âm (.txt)
-            </button>
-            <button type="button" class="btn btn-secondary" id="reply-copy-btn">
-              Sao chép lời nhắn
+        <footer class="dialog-actions dialog-actions-stacked">
+          <p class="dialog-inline-status dialog-footer-status" id="share-dialog-status" aria-live="polite" hidden></p>
+          <div class="dialog-actions-row">
+            <button type="button" class="btn btn-secondary" id="share-dialog-copy-summary">
+              Sao chép lời mời
             </button>
             <button type="button" class="btn btn-ghost" data-close-dialog>Đóng</button>
           </div>
-        </form>
+        </footer>
       </div>
     </dialog>
 

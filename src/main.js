@@ -4,13 +4,20 @@ import {
   CEREMONY_TIME_ZONE_LABEL,
   buildShareSummary,
   getCountdownParts,
+  getNextCountdownDelayMs,
   resolveInvitationState,
 } from './ui/format.js';
 import { buildGoogleCalendarUrl, downloadCalendarFile } from './ui/calendar.js';
-import { copyToClipboard, initReplyDialog } from './ui/reply.js';
+import { copyToClipboard, createDialogController } from './ui/reply.js';
+import {
+  getCardModel,
+  isLocalhostUrl,
+  parseInvitationPersonalization,
+} from './ui/templates.js';
 
 const state = resolveInvitationState(invitation);
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+const personalization = parseInvitationPersonalization(window.location.search);
 
 /* ==========================================================================
    Toast Notifications (aria-live="polite")
@@ -26,12 +33,8 @@ function notify(message) {
   window.clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => {
     toastEl.hidden = true;
-  }, 3600);
+  }, 3800);
 }
-
-/* ==========================================================================
-   DOM Hydration from src/config.js (strictly textContent, zero fabricated facts)
-   ========================================================================== */
 
 function setText(selector, text) {
   const el = document.querySelector(selector);
@@ -39,275 +42,451 @@ function setText(selector, text) {
   return el;
 }
 
-function hydrateInvitationContent() {
-  const pageTitle = state.name
+/* ==========================================================================
+   DOM Hydration from src/config.js + Incoming URL Personalization
+   (strictly textContent, zero raw HTML injection)
+   ========================================================================== */
+
+function applyPersonalizationToPage() {
+  const card = getCardModel(state, personalization);
+  document.body.dataset.template = personalization.templateId;
+
+  const pageTitle = personalization.hasExplicitRecipient
+    ? `${card.salutation} ${card.recipient} · Thiệp mời lễ tốt nghiệp của ${card.hostName}`
+    : state.name
     ? `${state.name} · Thiệp mời lễ tốt nghiệp ${state.year}`
-    : `Một chương mới · Thiệp mời lễ tốt nghiệp ${state.year}`;
+    : `Thiệp mời lễ tốt nghiệp · Khóa ${state.year}`;
   document.title = pageTitle;
 
-  setText('#brand-monogram', state.monogram);
-  setText('#brand-edition', `Khóa ${state.year}`);
-  setText('#hero-edition-tag', `Ấn phẩm kỷ niệm · Khóa ${state.year}`);
-  setText('#vitrine-year', state.year);
-  setText('#folio-tz-label', CEREMONY_TIME_ZONE_LABEL);
-  setText('#seal-monogram', state.monogram);
-  setText('#footer-title', `Một chương mới · Thiệp mời lễ tốt nghiệp ${state.year}`);
+  setText('#hero-kicker-text', card.kicker);
+  setText('#invite-salutation-prefix', card.salutation);
+  setText('#invite-recipient-name', card.recipient);
+  setText('#hero-invitation', card.bodyText);
+  setText('#note-signature-closing', card.closing);
 
-  // Academic tag (school / major)
+  const heroCard = document.querySelector('#guest-invitation-card');
+  if (heroCard) {
+    heroCard.dataset.template = personalization.templateId;
+  }
+}
+
+function hydrateInvitationContent() {
+  const displayName = state.name || `Tân cử nhân Khóa ${state.year}`;
+
+  setText('#brand-name', state.name || 'Thiệp tốt nghiệp');
+  setText('#brand-year', state.year);
+
+  const headingEl = setText('#hero-heading', state.name || 'Đang cập nhật');
+  headingEl?.classList.toggle('is-pending', !state.name);
+
   const academicParts = [state.major, state.school].filter(Boolean);
   setText(
-    '#hero-academic-tag',
-    academicParts.length ? academicParts.join(' · ') : 'Trường & chuyên ngành đang cập nhật'
+    '#hero-academic',
+    academicParts.length ? academicParts.join(' — ') : `Khóa tốt nghiệp ${state.year}`
   );
 
-  // Portrait images (letter + WebGL fallback)
-  const portraitEls = [
-    document.querySelector('#letter-portrait-img'),
-    document.querySelector('#fallback-portrait-img'),
-  ];
-  portraitEls.forEach((img) => {
-    if (!img) return;
-    img.src = state.portrait;
+  const portraitImg = document.querySelector('#hero-portrait-img');
+  if (portraitImg) {
+    portraitImg.src = state.portrait;
     if (state.name) {
-      img.alt = `Chân dung tốt nghiệp của ${state.name}`;
-    }
-  });
-  setText(
-    '#portrait-caption-title',
-    state.name ? `${state.name} · Khóa ${state.year}` : `Chân dung kỷ niệm · Khóa ${state.year}`
-  );
-
-  // Hero ledger & details: Name
-  const heroNameEl = setText('#hero-name', state.name || 'Đang cập nhật');
-  heroNameEl?.classList.toggle('is-pending', !state.name);
-
-  const detailNameEl = setText('#detail-name', state.name || 'Đang cập nhật');
-  detailNameEl?.classList.toggle('is-pending', !state.name);
-
-  setText(
-    '#detail-academic',
-    academicParts.length
-      ? `${academicParts.join(' · ')} · Khóa ${state.year}`
-      : `Trường và chuyên ngành đang cập nhật · Khóa ${state.year}`
-  );
-
-  // Letter signature
-  setText('#letter-signature-name', state.name || `Tân cử nhân Khóa ${state.year}`);
-  setText(
-    '#letter-signature-sub',
-    academicParts.length ? academicParts.join(' · ') : `Khóa tốt nghiệp ${state.year}`
-  );
-
-  // Hero ledger & details: Venue & Address & Maps
-  const heroVenueText = state.venue || state.address || 'Đang cập nhật';
-  const heroVenueEl = setText('#hero-venue', heroVenueText);
-  heroVenueEl?.classList.toggle('is-pending', !(state.venue || state.address));
-
-  const detailVenueEl = setText('#detail-venue', state.venue || 'Đang cập nhật');
-  detailVenueEl?.classList.toggle('is-pending', !state.venue);
-
-  setText(
-    '#detail-address',
-    state.address || 'Địa chỉ chi tiết sẽ được thông báo ngay khi có lịch chính thức.'
-  );
-
-  const mapLink = document.querySelector('#detail-map-link');
-  const mapPending = document.querySelector('#detail-map-pending');
-  if (mapLink && mapPending) {
-    if (state.mapsUrl) {
-      mapLink.href = state.mapsUrl;
-      mapLink.hidden = false;
-      mapPending.hidden = true;
-    } else {
-      mapLink.hidden = true;
-      mapPending.hidden = false;
+      portraitImg.alt = `Chân dung tốt nghiệp của ${state.name} trong lễ phục cử nhân ${state.school || ''}`.trim();
     }
   }
+  setText('#hero-portrait-caption', `${displayName} · Khóa ${state.year}`);
+  setText('#letter-signature-name', displayName);
+  setText(
+    '#letter-signature-sub',
+    academicParts.length
+      ? `Tân cử nhân · ${academicParts.join(' · ')}`
+      : `Tân cử nhân · Khóa ${state.year}`
+  );
+  setText(
+    '#footer-title',
+    [displayName, `Lễ tốt nghiệp ${state.year}`, state.school].filter(Boolean).join(' · ')
+  );
 
-  // Hero ledger & Details: Date & Calendar controls
+  // Date & Calendar
+  const ceremonyHeading = document.querySelector('#ceremony-heading');
   const heroDateEl = document.querySelector('#hero-date');
+  const heroDateTimeEl = document.querySelector('#hero-date-time');
+  const heroDateSubEl = document.querySelector('#hero-date-sub');
+  const heroQuickTimeEl = document.querySelector('#hero-quick-time');
   const heroCalendarBtn = document.querySelector('#hero-calendar-btn');
   const heroCalendarHint = document.querySelector('#hero-calendar-hint');
-  const dateStatusPill = document.querySelector('#date-status-pill');
-  const dateDisplay = document.querySelector('#date-folio-heading');
-  const dateSub = document.querySelector('#date-folio-sub');
   const detailsIcsBtn = document.querySelector('#details-ics-btn');
   const detailsGcalLink = document.querySelector('#details-gcal-link');
+  const calendarFootnote = document.querySelector('#calendar-footnote');
 
   if (state.hasDate && state.dateParts) {
+    const dottedDate = `${state.dateParts.day}.${state.dateParts.month}.${state.dateParts.year}`;
+    if (ceremonyHeading) {
+      ceremonyHeading.textContent = dottedDate;
+      ceremonyHeading.classList.remove('is-pending');
+    }
     if (heroDateEl) {
-      heroDateEl.textContent = `${state.dateParts.fullDate} · ${state.dateParts.startTime}`;
+      heroDateEl.textContent = state.dateParts.fullDate;
       heroDateEl.classList.remove('is-pending');
     }
-    if (dateStatusPill) {
-      dateStatusPill.textContent = 'Đã xác nhận lịch lễ';
-      dateStatusPill.classList.add('is-confirmed');
+    if (heroDateTimeEl) {
+      heroDateTimeEl.textContent = state.dateParts.startTime;
+      heroDateTimeEl.classList.remove('is-pending');
     }
-    if (dateDisplay) {
-      dateDisplay.textContent = state.dateParts.compactDate;
+    if (heroDateSubEl) {
+      heroDateSubEl.textContent = CEREMONY_TIME_ZONE_LABEL;
     }
-    if (dateSub) {
-      dateSub.textContent = `${state.dateParts.weekday} · ${state.dateParts.timeRange}`;
+    if (heroQuickTimeEl) {
+      heroQuickTimeEl.textContent = `${state.dateParts.startTime} · ${state.dateParts.fullDate}`;
     }
     if (heroCalendarBtn) {
       heroCalendarBtn.disabled = false;
       heroCalendarBtn.hidden = false;
-      heroCalendarBtn.removeAttribute('aria-describedby');
     }
-    if (heroCalendarHint) {
-      heroCalendarHint.hidden = true;
-    }
-    if (detailsIcsBtn) {
-      detailsIcsBtn.disabled = false;
-    }
+    if (heroCalendarHint) heroCalendarHint.hidden = true;
+    if (detailsIcsBtn) detailsIcsBtn.disabled = false;
     if (detailsGcalLink) {
-      const gcalUrl = buildGoogleCalendarUrl(state, window.location.href);
-      detailsGcalLink.href = gcalUrl;
+      detailsGcalLink.href = buildGoogleCalendarUrl(state, window.location.href);
       detailsGcalLink.target = '_blank';
       detailsGcalLink.rel = 'noopener noreferrer';
       detailsGcalLink.classList.remove('is-disabled');
       detailsGcalLink.removeAttribute('aria-disabled');
       detailsGcalLink.removeAttribute('tabindex');
     }
+    if (calendarFootnote) {
+      if (state.endDate) {
+        calendarFootnote.hidden = false;
+        calendarFootnote.textContent = state.officialTimeRange
+          ? `Khung lịch hẹn: ${state.dateParts.timeRange} (lễ chính thức ${state.officialTimeRange}).`
+          : `Khung lịch hẹn: ${state.dateParts.timeRange}.`;
+      } else {
+        calendarFootnote.hidden = false;
+        calendarFootnote.textContent = 'Khung tạm 2 giờ 30 phút (giờ kết thúc mở).';
+      }
+    }
   } else {
+    if (ceremonyHeading) {
+      ceremonyHeading.textContent = 'Đang cập nhật';
+      ceremonyHeading.classList.add('is-pending');
+    }
     if (heroDateEl) {
-      heroDateEl.textContent = 'Đang cập nhật';
+      heroDateEl.textContent = 'Ngày lễ đang cập nhật';
       heroDateEl.classList.add('is-pending');
     }
+    if (heroDateTimeEl) {
+      heroDateTimeEl.textContent = '--:--';
+      heroDateTimeEl.classList.add('is-pending');
+    }
+    if (heroDateSubEl) heroDateSubEl.textContent = CEREMONY_TIME_ZONE_LABEL;
+    if (heroQuickTimeEl) heroQuickTimeEl.textContent = 'Thời gian đang cập nhật';
     if (heroCalendarBtn) {
       heroCalendarBtn.disabled = true;
       heroCalendarBtn.hidden = true;
-      heroCalendarBtn.setAttribute('aria-describedby', 'hero-calendar-hint');
     }
-    if (heroCalendarHint) {
-      heroCalendarHint.hidden = false;
-    }
-    if (detailsIcsBtn) {
-      detailsIcsBtn.disabled = true;
-    }
+    if (heroCalendarHint) heroCalendarHint.hidden = false;
+    if (detailsIcsBtn) detailsIcsBtn.disabled = true;
     if (detailsGcalLink) {
-      detailsGcalLink.href = '#details';
+      detailsGcalLink.href = '#ceremony';
       detailsGcalLink.classList.add('is-disabled');
       detailsGcalLink.setAttribute('aria-disabled', 'true');
       detailsGcalLink.setAttribute('tabindex', '-1');
     }
+    if (calendarFootnote) calendarFootnote.hidden = true;
   }
 
-  // Response channel copy
-  const detailContactTitle = document.querySelector('#detail-contact-title');
-  const detailContactMeta = document.querySelector('#detail-contact-meta');
-  const rsvpChannelPill = document.querySelector('#rsvp-channel-pill');
-  const rsvpOpenBtn = document.querySelector('#rsvp-open-btn');
+  // Venue & Maps
+  setText('#hero-quick-venue', state.venue || 'Địa điểm đang cập nhật');
 
-  if (state.responseMode === 'rsvpUrl') {
-    if (detailContactTitle) detailContactTitle.textContent = 'Xác nhận tham dự trực tuyến';
-    if (detailContactMeta) {
-      detailContactMeta.textContent =
-        'Bạn có thể mở biểu mẫu xác nhận chính thức hoặc soạn lời chúc kỷ niệm trong hộp thoại phản hồi.';
+  const detailVenueEl = setText('#detail-venue', state.venue || 'Đang cập nhật');
+  detailVenueEl?.classList.toggle('is-pending', !state.venue);
+  setText('#detail-address', state.address || 'Địa chỉ chi tiết sẽ được cập nhật sớm.');
+  setText('#map-fallback-venue', state.venue || 'Địa điểm buổi lễ');
+  setText('#map-fallback-address', state.address || 'Đang cập nhật');
+  setText(
+    '#map-footer-text',
+    state.venue ? `Google Maps · ${state.venue}` : 'Bản đồ tương tác Google Maps'
+  );
+
+  const mapLinks = ['#detail-map-link', '#map-fallback-link', '#map-external-inline'];
+  mapLinks.forEach((sel) => {
+    const link = document.querySelector(sel);
+    if (!link) return;
+    if (state.mapsUrl) {
+      link.href = state.mapsUrl;
+      link.hidden = false;
+    } else {
+      link.hidden = true;
     }
-    if (rsvpChannelPill) rsvpChannelPill.textContent = 'Sẵn sàng xác nhận tham dự qua cổng trực tuyến';
-    if (rsvpOpenBtn) rsvpOpenBtn.textContent = 'Xác nhận tham dự & Gửi lời chúc';
-  } else if (state.responseMode === 'email') {
-    if (detailContactTitle) detailContactTitle.textContent = state.email;
-    if (detailContactMeta) {
-      detailContactMeta.textContent =
-        'Phản hồi của bạn sẽ được soạn sẵn để mở qua ứng dụng email hoặc tải lưu dưới dạng tệp lời chúc.';
-    }
-    if (rsvpChannelPill) rsvpChannelPill.textContent = `Gửi lời nhắn qua email: ${state.email}`;
-  } else {
-    if (detailContactTitle) detailContactTitle.textContent = 'Thiệp hồi âm cá nhân';
-    if (detailContactMeta) {
-      detailContactMeta.textContent =
-        'Soạn lời chúc, sao chép để gửi trực tiếp qua tin nhắn hoặc tải xuống tệp thiệp hồi âm (.txt).';
-    }
-    if (rsvpChannelPill) {
-      rsvpChannelPill.textContent = 'Soạn & tải thiệp hồi âm trực tiếp trên thiết bị của bạn';
-    }
+  });
+
+  const copyAddrBtn = document.querySelector('#btn-copy-address');
+  if (copyAddrBtn) {
+    copyAddrBtn.hidden = !(state.venue || state.address);
   }
+
+  applyPersonalizationToPage();
 }
 
 /* ==========================================================================
-   Countdown Timer (active only when ceremony date is valid)
+   Live Countdown Timer (Vietnam time, 1-second updates from Date.now())
    ========================================================================== */
 
 let countdownTimerId = null;
+let countdownListenersBound = false;
 
-function renderCountdown() {
+function clearCountdownTimer() {
+  if (countdownTimerId !== null) {
+    window.clearTimeout(countdownTimerId);
+    countdownTimerId = null;
+  }
+}
+
+function renderCountdown(nowMs = Date.now()) {
   const daysEl = document.querySelector('#cd-days');
   const hoursEl = document.querySelector('#cd-hours');
   const minutesEl = document.querySelector('#cd-minutes');
+  const secondsEl = document.querySelector('#cd-seconds');
   const noteEl = document.querySelector('#countdown-note');
 
   if (!state.hasDate || !state.startDate) {
     if (daysEl) daysEl.textContent = '--';
     if (hoursEl) hoursEl.textContent = '--';
     if (minutesEl) minutesEl.textContent = '--';
-    return;
+    if (secondsEl) secondsEl.textContent = '--';
+    if (noteEl) noteEl.textContent = 'Chờ cập nhật lịch lễ';
+    return { isPast: true };
   }
 
-  const parts = getCountdownParts(state.startDate);
+  const parts = getCountdownParts(state.startDate, nowMs);
   if (parts.isPast) {
     if (daysEl) daysEl.textContent = '00';
     if (hoursEl) hoursEl.textContent = '00';
     if (minutesEl) minutesEl.textContent = '00';
-    if (noteEl) noteEl.textContent = 'Ngày lễ tốt nghiệp đã đến — chúc mừng cột mốc đáng nhớ!';
-    return;
+    if (secondsEl) secondsEl.textContent = '00';
+    if (noteEl) noteEl.textContent = 'Ngày lễ tốt nghiệp đã đến!';
+    return parts;
   }
 
   if (daysEl) daysEl.textContent = String(parts.days).padStart(2, '0');
   if (hoursEl) hoursEl.textContent = String(parts.hours).padStart(2, '0');
   if (minutesEl) minutesEl.textContent = String(parts.minutes).padStart(2, '0');
-  if (noteEl) noteEl.textContent = 'Đếm ngược tới giờ khai mạc buổi lễ.';
+  if (secondsEl) secondsEl.textContent = String(parts.seconds).padStart(2, '0');
+  if (noteEl) {
+    noteEl.textContent = state.dateParts?.startTime
+      ? `Đếm ngược tới giờ hẹn ${state.dateParts.startTime}`
+      : 'Đếm ngược tới buổi lễ';
+  }
+  return parts;
 }
 
-function startCountdown() {
-  window.clearInterval(countdownTimerId);
-  renderCountdown();
-  if (!state.hasDate) return;
+function syncCountdown() {
+  clearCountdownTimer();
+  const nowMs = Date.now();
+  const parts = renderCountdown(nowMs);
+  if (!state.hasDate || !state.startDate || parts.isPast) {
+    return;
+  }
+  const delayMs = getNextCountdownDelayMs(state.startDate, nowMs);
+  if (delayMs !== null) {
+    countdownTimerId = window.setTimeout(syncCountdown, delayMs);
+  }
+}
 
-  const intervalMs = reducedMotionQuery.matches ? 60000 : 15000;
-  countdownTimerId = window.setInterval(renderCountdown, intervalMs);
+function setupCountdown() {
+  syncCountdown();
+  if (countdownListenersBound) return;
+  countdownListenersBound = true;
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      syncCountdown();
+    } else {
+      clearCountdownTimer();
+    }
+  });
+
+  window.addEventListener('pageshow', () => {
+    syncCountdown();
+  });
 }
 
 /* ==========================================================================
-   Share & Copy Link Actions
+   Embedded Google Map with Load Handling & Honest Fallback
    ========================================================================== */
 
-async function shareInvitation({ preferNativeShare = false } = {}) {
-  const pageUrl = window.location.href;
-  const summary = buildShareSummary(state, pageUrl);
+function setupVenueMap() {
+  const frame = document.querySelector('#venue-map-frame');
+  const loadingEl = document.querySelector('#venue-map-loading');
+  const fallbackEl = document.querySelector('#venue-map-fallback');
+  const fallbackNote = document.querySelector('#map-fallback-note');
 
-  if (preferNativeShare && typeof navigator.share === 'function') {
-    try {
-      await navigator.share({
-        title: summary.title,
-        text: summary.text,
-        url: pageUrl,
-      });
-      notify('Đã mở bảng chia sẻ thiệp mời.');
-      return;
-    } catch (error) {
-      if (error && error.name === 'AbortError') {
-        return;
-      }
-      // Fall through to clipboard copy if Web Share is unavailable or rejected.
-    }
+  if (!frame || !loadingEl || !fallbackEl) return;
+
+  function showMapFallback(reason) {
+    loadingEl.hidden = true;
+    frame.hidden = true;
+    fallbackEl.hidden = false;
+    if (fallbackNote && reason) fallbackNote.textContent = reason;
   }
 
-  try {
-    const copied = await copyToClipboard(pageUrl);
-    if (copied) {
-      notify('Đã sao chép liên kết thiệp mời vào bộ nhớ tạm.');
-    } else {
-      notify('Không thể tự động sao chép liên kết. Bạn có thể sao chép trực tiếp từ thanh địa chỉ.');
-    }
-  } catch {
-    notify('Không thể tự động sao chép liên kết trên trình duyệt này.');
+  if (!state.mapsEmbedUrl) {
+    showMapFallback('Chưa có địa điểm để hiển thị bản đồ nhúng.');
+    return;
   }
+
+  frame.title = state.venue
+    ? `Bản đồ vị trí ${state.venue}`
+    : 'Bản đồ địa điểm tổ chức lễ tốt nghiệp';
+
+  if (navigator.onLine === false) {
+    showMapFallback(
+      'Thiết bị đang ngoại tuyến nên không thể tải bản đồ Google Maps. Bạn vẫn có thể xem địa chỉ hoặc mở chỉ đường khi có mạng.'
+    );
+    return;
+  }
+
+  let settled = false;
+  const loadTimeout = window.setTimeout(() => {
+    if (!settled) {
+      showMapFallback(
+        'Bản đồ Google Maps phản hồi chậm hoặc bị chặn trên mạng hiện tại. Hãy mở trực tiếp bằng nút bên dưới để xem chỉ đường.'
+      );
+    }
+  }, 9000);
+
+  frame.addEventListener('load', () => {
+    settled = true;
+    window.clearTimeout(loadTimeout);
+    loadingEl.hidden = true;
+    fallbackEl.hidden = true;
+    frame.hidden = false;
+    frame.classList.add('is-loaded');
+  });
+
+  frame.addEventListener('error', () => {
+    settled = true;
+    window.clearTimeout(loadTimeout);
+    frame.classList.remove('is-loaded');
+    showMapFallback(
+      'Không thể tải bản đồ nhúng Google Maps lúc này. Bạn có thể mở trực tiếp liên kết chỉ đường bên dưới.'
+    );
+  });
+
+  frame.src = state.mapsEmbedUrl;
+
+  document.querySelector('#btn-copy-address')?.addEventListener('click', async () => {
+    const fullAddress = [state.venue, state.address].filter(Boolean).join(', ');
+    if (!fullAddress) return;
+    const copied = await copyToClipboard(fullAddress);
+    notify(
+      copied
+        ? 'Đã sao chép địa chỉ tổ chức lễ.'
+        : 'Không thể tự động sao chép địa chỉ trên trình duyệt này.'
+    );
+  });
 }
 
 /* ==========================================================================
-   Calendar Export Actions
+   Ordinary Share, Copy Link & Native <dialog> Sheet
+   ========================================================================== */
+
+async function handleDirectCopyLink() {
+  const url = window.location.href;
+  const ok = await copyToClipboard(url);
+  notify(
+    ok
+      ? 'Đã sao chép liên kết thiệp mời.'
+      : 'Không thể tự động sao chép liên kết. Bạn có thể sao chép từ thanh địa chỉ.'
+  );
+}
+
+function setupShareDialog() {
+  const shareDialogEl = document.querySelector('#share-dialog');
+  const shareUrlInput = document.querySelector('#share-url-input');
+  const shareSummaryPre = document.querySelector('#share-summary-preview');
+  const shareStatusEl = document.querySelector('#share-dialog-status');
+  const shareLocalhostHint = document.querySelector('#share-localhost-hint');
+  const shareCopyUrlBtn = document.querySelector('#share-dialog-copy-url');
+  const shareCopySummaryBtn = document.querySelector('#share-dialog-copy-summary');
+
+  function setShareStatus(text, isError = false) {
+    if (!shareStatusEl) return;
+    shareStatusEl.textContent = text;
+    shareStatusEl.hidden = !text;
+    shareStatusEl.dataset.tone = text ? (isError ? 'error' : 'ok') : '';
+  }
+
+  const shareDialog = createDialogController(shareDialogEl, {
+    initialFocusSelector: '#share-dialog-copy-url',
+    onOpen: () => {
+      const url = window.location.href;
+      const summary = buildShareSummary(state, url);
+      if (shareUrlInput) {
+        shareUrlInput.value = url;
+        shareUrlInput.scrollLeft = 0;
+      }
+      if (shareSummaryPre) shareSummaryPre.textContent = summary.text;
+      if (shareLocalhostHint) shareLocalhostHint.hidden = !isLocalhostUrl(url);
+      setShareStatus('');
+      const scrollBody = shareDialogEl?.querySelector('.dialog-scroll-body');
+      if (scrollBody) scrollBody.scrollTop = 0;
+    },
+  });
+
+  shareCopyUrlBtn?.addEventListener('click', async () => {
+    const ok = await copyToClipboard(window.location.href);
+    setShareStatus(
+      ok
+        ? 'Đã sao chép liên kết thiệp mời vào bộ nhớ tạm.'
+        : 'Không thể tự động sao chép. Hãy chọn và sao chép liên kết phía trên.',
+      !ok
+    );
+    if (ok) notify('Đã sao chép liên kết thiệp mời.');
+  });
+
+  shareCopySummaryBtn?.addEventListener('click', async () => {
+    const summary = buildShareSummary(state, window.location.href);
+    const ok = await copyToClipboard(summary.text);
+    setShareStatus(
+      ok
+        ? 'Đã sao chép đầy đủ nội dung tóm tắt lời mời.'
+        : 'Trình duyệt chặn sao chép tự động.',
+      !ok
+    );
+    if (ok) notify('Đã sao chép nội dung lời mời.');
+  });
+
+  async function handleShareInvitation(triggerBtn) {
+    const pageUrl = window.location.href;
+    const summary = buildShareSummary(state, pageUrl);
+
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: summary.title,
+          text: summary.text,
+          url: pageUrl,
+        });
+        notify('Đã chia sẻ thiệp mời.');
+        return;
+      } catch (error) {
+        if (error && error.name === 'AbortError') {
+          notify('Đã hủy chia sẻ thiệp.');
+          return;
+        }
+      }
+    }
+
+    shareDialog.open(triggerBtn);
+  }
+
+  const heroShareBtn = document.querySelector('#hero-share-btn');
+  heroShareBtn?.addEventListener('click', () => handleShareInvitation(heroShareBtn));
+  document.querySelector('#footer-copy-link-btn')?.addEventListener('click', handleDirectCopyLink);
+
+  return { shareDialog };
+}
+
+/* ==========================================================================
+   Calendar Actions & Bootstrap
    ========================================================================== */
 
 function handleIcsDownload() {
@@ -317,234 +496,25 @@ function handleIcsDownload() {
   }
   const ok = downloadCalendarFile(state, window.location.href);
   if (ok) {
-    notify('Đã tải tệp lịch (.ics) để thêm vào ứng dụng lịch của bạn.');
+    notify('Đã tải tệp lịch (.ics).');
   }
 }
-
-/* ==========================================================================
-   3D Graduate Figure Scene Integration (src/figure.js)
-   ========================================================================== */
-
-let sceneApi = null;
-let sceneMountToken = 0;
-
-function supportsWebGL() {
-  try {
-    const canvas = document.createElement('canvas');
-    return Boolean(
-      window.WebGLRenderingContext &&
-        (canvas.getContext('webgl2') || canvas.getContext('webgl'))
-    );
-  } catch {
-    return false;
-  }
-}
-
-function setStageControlsEnabled(enabled) {
-  const ids = ['#btn-figure-reset', '#btn-figure-celebrate', '#btn-figure-download'];
-  ids.forEach((id) => {
-    const btn = document.querySelector(id);
-    if (btn) btn.disabled = !enabled;
-  });
-}
-
-function showFigureFallback(reasonText) {
-  const host = document.querySelector('#graduate-canvas-host');
-  const fallback = document.querySelector('#figure-fallback');
-  const dragHint = document.querySelector('#figure-drag-hint');
-  const statusEl = document.querySelector('#figure-status');
-  const noteEl = document.querySelector('#figure-fallback-note');
-
-  if (fallback) fallback.hidden = false;
-  if (dragHint) dragHint.hidden = true;
-  if (statusEl) statusEl.textContent = 'Hiển thị ảnh kỷ niệm';
-  if (noteEl && reasonText) noteEl.textContent = reasonText;
-  if (host) host.dataset.state = 'fallback';
-  setStageControlsEnabled(false);
-  const downloadBtn = document.querySelector('#btn-figure-download');
-  if (downloadBtn) downloadBtn.disabled = false;
-}
-
-async function initGraduateFigure() {
-  const host = document.querySelector('#graduate-canvas-host');
-  const statusEl = document.querySelector('#figure-status');
-  const fallback = document.querySelector('#figure-fallback');
-  const dragHint = document.querySelector('#figure-drag-hint');
-
-  if (!host) return;
-
-  const currentToken = ++sceneMountToken;
-
-  if (sceneApi && typeof sceneApi.dispose === 'function') {
-    try {
-      sceneApi.dispose();
-    } catch {
-      // Ignore cleanup errors on remount.
-    }
-    sceneApi = null;
-  }
-  host.innerHTML = '';
-
-  if (!supportsWebGL()) {
-    showFigureFallback(
-      'Trình duyệt hiện chưa bật WebGL 3D. Bạn vẫn có thể xem ảnh chân dung và toàn bộ thông tin thiệp mời.'
-    );
-    return;
-  }
-
-  if (fallback) fallback.hidden = true;
-  if (dragHint) dragHint.hidden = false;
-  if (statusEl) statusEl.textContent = 'Đang dựng mô hình 3D…';
-  setStageControlsEnabled(false);
-
-  try {
-    const { mountGraduateScene } = await import('./figure.js');
-    const handle = await Promise.resolve(
-      mountGraduateScene(host, { reducedMotion: reducedMotionQuery.matches })
-    );
-
-    if (currentToken !== sceneMountToken) {
-      handle?.dispose?.();
-      return;
-    }
-
-    if (!handle || typeof handle.reset !== 'function') {
-      throw new Error('Invalid graduate scene handle');
-    }
-
-    if (host.dataset.state === 'fallback') {
-      sceneApi = handle;
-      showFigureFallback('Khung hình 3D chưa khả dụng. Mời bạn xem ảnh kỷ niệm của mình.');
-      return;
-    }
-
-    sceneApi = handle;
-    if (statusEl) {
-      statusEl.textContent = reducedMotionQuery.matches
-        ? 'Sẵn sàng · Giảm chuyển động'
-        : 'Sẵn sàng · Kéo để xoay';
-    }
-    setStageControlsEnabled(true);
-  } catch {
-    if (currentToken !== sceneMountToken) return;
-    showFigureFallback(
-      'Không thể khởi tạo khung hình 3D trên thiết bị này. Chuyển sang hiển thị ảnh chân dung kỷ niệm.'
-    );
-  }
-}
-
-function wireFigureControls() {
-  const host = document.querySelector('#graduate-canvas-host');
-  const dragHint = document.querySelector('#figure-drag-hint');
-  const resetBtn = document.querySelector('#btn-figure-reset');
-  const celebrateBtn = document.querySelector('#btn-figure-celebrate');
-  const downloadBtn = document.querySelector('#btn-figure-download');
-
-  if (host && dragHint) {
-    host.addEventListener('graduate-status', (event) => {
-      if (event.detail?.state === 'fallback') {
-        showFigureFallback('Khung hình 3D tạm thời không khả dụng. Mời bạn xem ảnh kỷ niệm của mình.');
-      }
-    });
-    host.addEventListener(
-      'pointerdown',
-      () => {
-        dragHint.classList.add('is-interacted');
-      },
-      { passive: true }
-    );
-  }
-
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      if (!sceneApi || typeof sceneApi.reset !== 'function') return;
-      sceneApi.reset();
-      notify('Đã đưa mô hình 3D về góc nhìn chính diện.');
-    });
-  }
-
-  if (celebrateBtn) {
-    celebrateBtn.addEventListener('click', () => {
-      if (!sceneApi || typeof sceneApi.celebrate !== 'function') return;
-      sceneApi.celebrate();
-      notify('Chúc mừng lễ tốt nghiệp!');
-    });
-  }
-
-  if (downloadBtn) {
-    downloadBtn.addEventListener('click', async () => {
-      if (!sceneApi || host?.dataset.state === 'fallback') {
-        const link = document.createElement('a');
-        link.href = '/models/graduate-figure.glb';
-        link.download = 'graduate-figure.glb';
-        document.body.append(link);
-        link.click();
-        link.remove();
-        notify('Đang tải tệp mô hình 3D (.glb).');
-        return;
-      }
-      if (typeof sceneApi.downloadModel !== 'function') return;
-      const labelSpan = downloadBtn.querySelector('span');
-      const originalLabel = labelSpan ? labelSpan.textContent : 'Tải mẫu 3D';
-      downloadBtn.disabled = true;
-      if (labelSpan) labelSpan.textContent = 'Đang xuất…';
-
-      try {
-        await Promise.resolve(sceneApi.downloadModel());
-        notify('Đã xuất tệp mô hình 3D (.glb).');
-      } catch {
-        notify('Không thể xuất tệp mô hình 3D lúc này. Vui lòng thử lại.');
-      } finally {
-        downloadBtn.disabled = !sceneApi;
-        if (labelSpan) labelSpan.textContent = originalLabel;
-      }
-    });
-  }
-}
-
-/* ==========================================================================
-   Bootstrap
-   ========================================================================== */
 
 function bootstrap() {
   hydrateInvitationContent();
-  startCountdown();
-  wireFigureControls();
-  initGraduateFigure();
-
-  const replyDialog = initReplyDialog({
-    dialog: document.querySelector('#reply-dialog'),
-    state,
-    notify,
-  });
-
-  document.querySelectorAll('[data-open-reply]').forEach((btn) => {
-    btn.addEventListener('click', () => replyDialog.open(btn));
-  });
-
-  document
-    .querySelector('#nav-share-btn')
-    ?.addEventListener('click', () => shareInvitation({ preferNativeShare: false }));
-
-  document
-    .querySelector('#rsvp-copy-link-btn')
-    ?.addEventListener('click', () => shareInvitation({ preferNativeShare: false }));
-
-  document
-    .querySelector('#hero-share-btn')
-    ?.addEventListener('click', () => shareInvitation({ preferNativeShare: true }));
+  setupCountdown();
+  setupVenueMap();
+  setupShareDialog();
 
   document.querySelector('#hero-calendar-btn')?.addEventListener('click', handleIcsDownload);
   document.querySelector('#details-ics-btn')?.addEventListener('click', handleIcsDownload);
 
   reducedMotionQuery.addEventListener('change', () => {
-    startCountdown();
-    initGraduateFigure();
+    applyPersonalizationToPage();
   });
 
   window.addEventListener('beforeunload', () => {
-    window.clearInterval(countdownTimerId);
-    sceneApi?.dispose?.();
+    clearCountdownTimer();
   });
 }
 

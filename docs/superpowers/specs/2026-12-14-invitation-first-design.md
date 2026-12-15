@@ -34,6 +34,12 @@ Không coi việc tiếp tục chỉnh vài thông số của đầu/tay procedu
 
 Asset mới xuất riêng tại `public/models/graduate-v3.glb`; giữ bản cũ trong lịch sử, không quảng bá nó thành bản mới. Trước khi tích hợp, phải dựng ảnh front/three-quarter/mobile và đối chiếu ảnh gốc. Dùng giấy phép và nguồn asset trong `public/models/ATTRIBUTION.md`. Kiểm tra mắt/kính/mũ/tua, tỷ lệ toàn thân và độ rủ vải thay vì chỉ so con số chiều cao đầu. Trường hợp thiếu quyền kết nối là một giới hạn thực tế phải được báo rõ; không tuyên bố chất lượng ảnh thật khi chưa đạt.
 
+### Quyết định sau rà soát khả thi
+
+Điều phối chọn **tượng chân dung nửa thân** từ đầu/vai có topology giải phẫu chuẩn, kèm mũ, kính, tóc và cổ áo tốt nghiệp. Đây là quyết định theo quyền chọn phương án tối ưu của người dùng: tập trung chất lượng vào khuôn mặt thay vì cố dựng tay khoanh/áo toàn thân từ một ảnh duy nhất. Không tuyên bố ảnh thật hoặc bản quét. Ưu tiên texture tham chiếu gốc qua UV, tránh chồng thêm kính 3D lệch lên kính đã có trong texture. Bản thử tách nền do AI tạo không dùng cho hero do có nguy cơ lệch nhận diện; dùng ảnh gốc trực tiếp.
+
+`src/figure-settings.js` là cấu hình nhẹ, không import Three, xuất `FIGURE_MODEL_URL = '/models/graduate-v3.glb'` và `FIGURE_MODEL_LABEL = 'Tượng chân dung 3D'`. Runtime và tải GLB dùng cùng đường dẫn này, không dùng fallback bản bị từ chối. `mountGraduateScene` tải GLB bằng GLTFLoader và trả Promise khi sẵn sàng hoặc phát trạng thái fallback thật. Trải nghiệm mở trong native dialog; ẩn các nút ăn mừng/tự xoay khỏi giao diện, giữ API nếu cần tương thích.
+
 ## Bất biến chức năng và thông tin
 
 - Trần Tuấn Kiệt; Đại học FPT Quy Nhơn; Trí tuệ nhân tạo; 09:30 Chủ Nhật 20/12/2026 GMT+7.

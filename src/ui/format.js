@@ -96,28 +96,54 @@ export function formatDatePartsVi(startDate, endDate = null) {
   };
 }
 
+export function formatTimestampVi(value) {
+  const parsed = value instanceof Date ? value : parseValidDate(value);
+  if (!parsed) return '';
+  const parts = getCeremonyDatePartsMap(parsed);
+  return `${parts.hour}:${parts.minute}, ${parts.day}/${parts.month}/${parts.year} (GMT+7)`;
+}
+
 export function getCountdownParts(targetDate, now = new Date()) {
-  const diffMs = targetDate.getTime() - now.getTime();
-  if (diffMs <= 0) {
+  const targetMs = targetDate instanceof Date ? targetDate.getTime() : Number(targetDate);
+  const nowMs = now instanceof Date ? now.getTime() : Number(now);
+  const diffMs = targetMs - nowMs;
+
+  if (!Number.isFinite(diffMs) || diffMs <= 0) {
     return {
       isPast: true,
       days: 0,
       hours: 0,
       minutes: 0,
+      seconds: 0,
     };
   }
 
-  const totalMinutes = Math.floor(diffMs / 60000);
-  const days = Math.floor(totalMinutes / (60 * 24));
-  const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
-  const minutes = totalMinutes % 60;
+  const totalSeconds = Math.ceil(diffMs / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
 
   return {
     isPast: false,
     days,
     hours,
     minutes,
+    seconds,
   };
+}
+
+export function getNextCountdownDelayMs(targetDate, now = new Date()) {
+  const targetMs = targetDate instanceof Date ? targetDate.getTime() : Number(targetDate);
+  const nowMs = now instanceof Date ? now.getTime() : Number(now);
+  const diffMs = targetMs - nowMs;
+
+  if (!Number.isFinite(diffMs) || diffMs <= 0) {
+    return null;
+  }
+
+  const remainderMs = diffMs % 1000;
+  return (remainderMs === 0 ? 1000 : remainderMs) + 20;
 }
 
 export function getMonogram(name, year) {
@@ -133,6 +159,18 @@ export function getMonogram(name, year) {
   return cleanYear ? cleanYear.slice(-2) : 'TN';
 }
 
+export function buildMapsEmbedUrl(venue, address) {
+  const query = [cleanText(venue), cleanText(address)].filter(Boolean).join(', ');
+  if (!query) return '';
+  const params = new URLSearchParams({
+    q: query,
+    hl: 'vi',
+    z: '16',
+    output: 'embed',
+  });
+  return `https://maps.google.com/maps?${params.toString()}`;
+}
+
 export function resolveInvitationState(rawConfig = {}) {
   const name = cleanText(rawConfig.name);
   const school = cleanText(rawConfig.school);
@@ -140,14 +178,32 @@ export function resolveInvitationState(rawConfig = {}) {
   const year = cleanText(rawConfig.year) || '2026';
   const venue = cleanText(rawConfig.venue);
   const address = cleanText(rawConfig.address);
-  const portrait = cleanText(rawConfig.portrait) || '/images/graduate.jpg';
+  const portrait = cleanText(rawConfig.portrait) || '/images/graduate-hero-v5-sash-layout.jpg';
 
   const startDate = parseValidDate(rawConfig.date);
   const parsedEnd = parseValidDate(rawConfig.endDate);
   const endDate =
     startDate && parsedEnd && parsedEnd.getTime() > startDate.getTime() ? parsedEnd : null;
 
+  const officialCeremonyStart = parseValidDate(rawConfig.officialCeremonyStart);
+  const parsedOfficialEnd = parseValidDate(rawConfig.officialCeremonyEnd);
+  const officialCeremonyEnd =
+    officialCeremonyStart &&
+    parsedOfficialEnd &&
+    parsedOfficialEnd.getTime() > officialCeremonyStart.getTime()
+      ? parsedOfficialEnd
+      : null;
+  const officialCheckInRange = cleanText(rawConfig.officialCheckInRange);
+  const officialTimeRange =
+    officialCeremonyStart && officialCeremonyEnd
+      ? `${formatTimeVi(officialCeremonyStart)} – ${formatTimeVi(officialCeremonyEnd)}`
+      : '';
+
   const mapsUrl = isSafeHttpUrl(rawConfig.mapsUrl) ? cleanText(rawConfig.mapsUrl) : '';
+  const configuredEmbed = isSafeHttpUrl(rawConfig.mapsEmbedUrl)
+    ? cleanText(rawConfig.mapsEmbedUrl)
+    : '';
+  const mapsEmbedUrl = configuredEmbed || buildMapsEmbedUrl(venue, address);
   const rsvpUrl = isSafeHttpUrl(rawConfig.rsvpUrl) ? cleanText(rawConfig.rsvpUrl) : '';
   const email = isValidEmail(rawConfig.email) ? cleanText(rawConfig.email) : '';
 
@@ -170,8 +226,13 @@ export function resolveInvitationState(rawConfig = {}) {
     portrait,
     startDate,
     endDate,
+    officialCeremonyStart,
+    officialCeremonyEnd,
+    officialCheckInRange,
+    officialTimeRange,
     dateParts,
     mapsUrl,
+    mapsEmbedUrl,
     rsvpUrl,
     email,
     responseMode,
@@ -185,14 +246,23 @@ export function buildShareSummary(state, pageUrl) {
     ? `Thiệp mời lễ tốt nghiệp của ${state.name} (${state.year})`
     : `Thiệp mời lễ tốt nghiệp · Khóa ${state.year}`;
 
-  const lines = [
-    title,
-    'Một chương mới. Có bạn, trọn vẹn hơn.',
-    '',
-  ];
+  const lines = [title];
+  const academic = [state.major, state.school].filter(Boolean).join(' — ');
+  if (academic) {
+    lines.push(`Tân cử nhân · ${academic}`);
+  }
+  lines.push('');
 
   if (state.dateParts) {
-    lines.push(`Thời gian: ${state.dateParts.fullDate} (${state.dateParts.timeRange})`);
+    lines.push(
+      `Giờ hẹn khách: ${state.dateParts.fullDate} (${state.dateParts.timeRange} · ${state.dateParts.timeZoneLabel})`
+    );
+    if (state.officialTimeRange) {
+      const checkInPart = state.officialCheckInRange
+        ? ` · Check-in ${state.officialCheckInRange}`
+        : '';
+      lines.push(`Chương trình lễ chính thức: ${state.officialTimeRange}${checkInPart}`);
+    }
   } else {
     lines.push('Thời gian: Đang cập nhật');
   }

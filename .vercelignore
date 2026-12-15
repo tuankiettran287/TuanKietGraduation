@@ -1,0 +1,35 @@
+# Exclude local runtime data, exports, QA artifacts, tests, docs, and source/design archives from Vercel uploads.
+# Original user files remain untouched on disk.
+
+.git/
+.github/
+.openai/
+.qa/
+.qa-orca-schema.json
+.vercel/
+.data/
+exports/
+outputs/
+dist/
+node_modules/
+tests/
+docs/
+supabase/
+
+.env
+.env.*
+*.log
+PLAN.md
+README.md
+
+# Local RSVP exports
+rsvps-export.*
+responses-export.*
+*.rsvps.csv
+*.rsvps.json
+
+# Original design/source archives and reference images (kept intact locally, excluded from deployment bundle)
+Thiep-Ngang-Tuan-Kiet-Mau-7.zip
+*.zip
+reference-preview.jpg
+tot nghiep FPT9425.jpg

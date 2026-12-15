@@ -32,9 +32,9 @@
 
 **Interfaces:** Consumes spec and existing `mountGraduateScene(container,{reducedMotion})` contract; produces concise feasibility questions/rulings and implementable asset recommendation.
 
-- [ ] Check whether the spec requires an unavailable service or changes an existing working interface.
-- [ ] Identify only material design/asset ambiguities; settle minor implementation choices without asking the user again.
-- [ ] Return findings before product changes are dispatched.
+- [x] Check whether the spec requires an unavailable service or changes an existing working interface.
+- [x] Identify only material design/asset ambiguities; settle minor implementation choices without asking the user again.
+- [x] Return findings before final product integration; UI hierarchy work proceeded independently under coordinator ruling.
 
 ### Task 2: Invitation-first layout and guest flow
 
@@ -42,24 +42,26 @@
 
 **Interfaces:** Consumes `invitation` config and existing template/RSVP helpers. Preserves DOM IDs needed by current handlers, or updates all references together. Produces a secondary collapsed viewer trigger and container compatible with existing `mountGraduateScene`.
 
-- [ ] Record a screenshot baseline, then replace hero composition with portrait + addressed invitation + date band.
-- [ ] Give hero portrait a real image source `/images/graduate.jpg`, or a verified copied cutout asset produced by image generation; retain original fallback and descriptive alt text.
-- [ ] Move the 3D container and controls to an explicitly opened secondary experience, with viewport-aware fit and accessible close/focus restoration.
-- [ ] Keep Maps, personal composer, PNG/SVG/ICS downloads and RSVP behavior; remove redundant content/controls and update all component spacing and type rules.
-- [ ] Add focused checks asserting no 3D initialization before open, portrait/recipient visible on mobile, long-name wrapping, and fallback behavior.
-- [ ] Run existing tests and production build. Render desktop/laptop/mobile and inspect the personal composer and recipient view before reporting ready.
+- [x] Record a screenshot baseline, then replace hero composition with portrait + addressed invitation + date band.
+- [x] Give hero portrait the original `/images/graduate.jpg`, with descriptive alt text. Generated cutout rejected by final identity ruling.
+- [x] Move the 3D container and controls to an explicitly opened secondary experience, with viewport-aware fit and accessible close/focus restoration.
+- [x] Keep Maps, personal composer, PNG/SVG/ICS downloads and RSVP behavior; remove redundant content/controls and update all component spacing and type rules.
+- [x] Add focused checks asserting no 3D initialization before open, portrait/recipient visible on mobile, long-name wrapping, and fallback behavior.
+- [x] Run existing tests and production build. Render desktop/laptop/mobile and inspect the personal composer and recipient view before reporting ready.
 
 ### Task 3: Replace the rejected character asset
+
+**Final feasibility ruling:** Build an anatomical photo-textured portrait bust (head/shoulders, cap and hood), not a forced crossed-arm full body. Preserve the original hero portrait. This explicit ruling supersedes earlier full-body references in the candidate checklist below. Add lightweight `src/figure-settings.js` with `FIGURE_MODEL_URL` and `FIGURE_MODEL_LABEL` as specified in the design; no Three imports there. Load the same GLB in runtime and download paths, asynchronously.
 
 **Files:** Own `src/figure.js`, `src/figure/*`, model scripts, new `public/models/graduate-v3.glb`, model attribution and model-only tests/artifacts. No UI shell/server edits.
 
 **Interfaces:** Preserve `mountGraduateScene(container,{reducedMotion}) => {reset,celebrate,downloadModel,dispose,setView?,toggleRotate?}` and ready/fallback events. UI must not need a specific asset internals layout.
 
-- [ ] Establish a genuinely different source pipeline. Inspect primary-source MakeHuman CC0 mesh/texture assets or use a confirmed connected image-to-3D service; never assume credentials or spend credits without authorization.
-- [ ] Render a candidate using anatomical topology and reference-photo texture/projection where helpful. Do not repeat the rejected parametrically sculpted face or use an image billboard as a full model.
-- [ ] Inspect front and three-quarter closeups/full body against the source photo. Correct face, glasses, hair, neck, hand pose, cloth and lighting as observed, not by arbitrary repeated numeric tweaks.
-- [ ] Export the candidate to the new GLB path; verify glTF structure and loader round trip with materials/textures, actual rotation, fit and disposal.
-- [ ] Deliver artifact screenshots and provenance for coordinator visual review before UI acceptance; report a real blocker if source generation cannot meet the request.
+- [x] Establish a genuinely different source pipeline using verified MakeHuman CC0 mesh/texture assets; no paid service or credentials used.
+- [x] Render a candidate using anatomical topology and direct original-photo UV projection; no image billboard or raster inpainting.
+- [x] Inspect front and three-quarter bust closeups against the source photo; correct observed face, hair/cap, chin UV, neck and hood defects.
+- [x] Export `/models/graduate-v3.glb`; verify structure, embedded textures, loader round trip, rotation, fit, disposal and matching runtime/download bytes.
+- [x] Deliver screenshots/provenance and pass coordinator plus independent visual review before runtime acceptance. Clearly label the artistic half-body approximation.
 
 ### Task 4: Independent acceptance and localhost delivery
 
@@ -67,8 +69,8 @@
 
 **Interfaces:** Uses current dist with `createProductionServer({dataDir:temporaryDir,distDir})` on an isolated port for real writes; leaves live5173 and `.data` untouched.
 
-- [ ] Wait for Tasks 2 and 3 ready and a current build.
-- [ ] Verify first-screen visual hierarchy at 1440/1024/390, long recipient names, map, API success/update/fail-retry, guest isolation, template PNG and personalized links.
-- [ ] Verify 3D opens only on request, is visually acceptable and materially different, rotates and downloads a valid textured GLB; verify no-WebGL/reduced-motion fallbacks.
-- [ ] Inspect all exported/rendered artifacts visually, report exact defects or pass evidence, then stop owned temporary servers/browsers.
-- [ ] Coordinator opens http://localhost:5173, confirms page200 and APIhealth, leaves the local server running and provides concise feature/limitation notes.
+- [x] Run UI acceptance independently, then model acceptance after candidate/runtime readiness and a current build.
+- [x] Verify first-screen visual hierarchy at 1440/1024/390, long recipient names, visible map/pin, API success/update/fail-retry, guest isolation, template PNG and personalized links.
+- [x] Verify lazy 3D, improved artistic bust, rotation, identical valid textured GLB download, no-WebGL/reduced-motion/fetch-failure fallbacks and delayed-load cancellation.
+- [x] Inspect exported/rendered artifacts visually; 35 unique acceptance checks pass. Coordinator reconfirms affected Escape/reopen cases on the final rebuilt chunks. Temporary servers/browsers stopped; worker deliveries settled and terminals released.
+- [x] Coordinator opens http://localhost:5173, confirms page200 and APIhealth, and leaves the local server running. See progress ledger for exact evidence and honest scope.
