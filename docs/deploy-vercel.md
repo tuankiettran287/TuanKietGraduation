@@ -4,7 +4,7 @@ Tài liệu này mô tả cấu trúc triển khai trên **Vercel** cho thiệp 
 
 > **Trạng thái giao diện hiện tại:** Giao diện thiệp mời hiển thị hiện là **trang web tĩnh hoàn toàn** (không còn trình *Tạo thiệp riêng* và không còn biểu mẫu *RSVP / gửi lời chúc*). Bạn có thể triển khai trực tiếp bản build Vite lên Vercel **mà không cần cấu hình Supabase hay bất kỳ biến môi trường backend nào**.
 >
-> **Lưu ý về phạm vi kiểm chứng:** Kho mã nguồn hiện chưa thực hiện triển khai công khai hay kết nối trực tiếp tới tài khoản Vercel/Supabase nào. Các tệp `api/`, `server/` và `supabase/` cũ được giữ nguyên dưới dạng tùy chọn (giao diện hiện tại không gọi `/api/health` hay `/api/rsvp`).
+> Repository GitHub `tuankiettran287/TuanKietGraduation` đã kết nối Vercel; push lên nhánh `main` sẽ kích hoạt cập nhật website tại https://tuankietgraduation.vercel.app/. Có thể kiểm tra trạng thái triển khai qua trạng thái commit `Vercel` trên GitHub. Các tệp `api/`, `server/` và `supabase/` cũ được giữ nguyên dưới dạng tùy chọn; giao diện hiện tại không gọi các endpoint này và chưa kết nối Supabase.
 
 ---
 

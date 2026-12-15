@@ -153,10 +153,8 @@ function hydrateInvitationContent() {
     }
     if (calendarFootnote) {
       if (state.endDate) {
-        calendarFootnote.hidden = false;
-        calendarFootnote.textContent = state.officialTimeRange
-          ? `Khung lịch hẹn: ${state.dateParts.timeRange} (lễ chính thức ${state.officialTimeRange}).`
-          : `Khung lịch hẹn: ${state.dateParts.timeRange}.`;
+        calendarFootnote.hidden = true;
+        calendarFootnote.textContent = '';
       } else {
         calendarFootnote.hidden = false;
         calendarFootnote.textContent = 'Khung tạm 2 giờ 30 phút (giờ kết thúc mở).';
@@ -189,7 +187,10 @@ function hydrateInvitationContent() {
       detailsGcalLink.setAttribute('aria-disabled', 'true');
       detailsGcalLink.setAttribute('tabindex', '-1');
     }
-    if (calendarFootnote) calendarFootnote.hidden = true;
+    if (calendarFootnote) {
+      calendarFootnote.hidden = true;
+      calendarFootnote.textContent = '';
+    }
   }
 
   // Venue & Maps
@@ -313,64 +314,56 @@ function setupCountdown() {
    ========================================================================== */
 
 function setupVenueMap() {
+  const shell = document.querySelector('#venue-map-shell');
   const frame = document.querySelector('#venue-map-frame');
   const loadingEl = document.querySelector('#venue-map-loading');
   const fallbackEl = document.querySelector('#venue-map-fallback');
   const fallbackNote = document.querySelector('#map-fallback-note');
 
-  if (!frame || !loadingEl || !fallbackEl) return;
+  if (!shell || !frame || !loadingEl || !fallbackEl) return;
 
+  let loadStarted = false;
+  let settled = false;
+  let loadTimeout = null;
+  let mapObserver = null;
+  let dimensionWaitFrame = null;
+
+  function clearLoadTimeout() {
+    if (loadTimeout !== null) {
+      window.clearTimeout(loadTimeout);
+      loadTimeout = null;
+    }
+  }
+
+  function clearDimensionWait() {
+    if (dimensionWaitFrame !== null) {
+      window.cancelAnimationFrame(dimensionWaitFrame);
+      dimensionWaitFrame = null;
+    }
+  }
+
+  // Keep the iframe in layout (never display:none) so Google Maps never initializes
+  // into a collapsed 0x0 viewport; visually mask via overlay + opacity when in fallback.
   function showMapFallback(reason) {
+    clearLoadTimeout();
     loadingEl.hidden = true;
-    frame.hidden = true;
     fallbackEl.hidden = false;
+    shell.classList.add('is-fallback');
+    frame.setAttribute('aria-hidden', 'true');
+    frame.tabIndex = -1;
     if (fallbackNote && reason) fallbackNote.textContent = reason;
   }
 
-  if (!state.mapsEmbedUrl) {
-    showMapFallback('Chưa có địa điểm để hiển thị bản đồ nhúng.');
-    return;
-  }
-
-  frame.title = state.venue
-    ? `Bản đồ vị trí ${state.venue}`
-    : 'Bản đồ địa điểm tổ chức lễ tốt nghiệp';
-
-  if (navigator.onLine === false) {
-    showMapFallback(
-      'Thiết bị đang ngoại tuyến nên không thể tải bản đồ Google Maps. Bạn vẫn có thể xem địa chỉ hoặc mở chỉ đường khi có mạng.'
-    );
-    return;
-  }
-
-  let settled = false;
-  const loadTimeout = window.setTimeout(() => {
-    if (!settled) {
-      showMapFallback(
-        'Bản đồ Google Maps phản hồi chậm hoặc bị chặn trên mạng hiện tại. Hãy mở trực tiếp bằng nút bên dưới để xem chỉ đường.'
-      );
-    }
-  }, 9000);
-
-  frame.addEventListener('load', () => {
+  function revealLoadedMap() {
     settled = true;
-    window.clearTimeout(loadTimeout);
+    clearLoadTimeout();
     loadingEl.hidden = true;
     fallbackEl.hidden = true;
-    frame.hidden = false;
+    shell.classList.remove('is-fallback');
+    frame.removeAttribute('aria-hidden');
+    frame.removeAttribute('tabindex');
     frame.classList.add('is-loaded');
-  });
-
-  frame.addEventListener('error', () => {
-    settled = true;
-    window.clearTimeout(loadTimeout);
-    frame.classList.remove('is-loaded');
-    showMapFallback(
-      'Không thể tải bản đồ nhúng Google Maps lúc này. Bạn có thể mở trực tiếp liên kết chỉ đường bên dưới.'
-    );
-  });
-
-  frame.src = state.mapsEmbedUrl;
+  }
 
   document.querySelector('#btn-copy-address')?.addEventListener('click', async () => {
     const fullAddress = [state.venue, state.address].filter(Boolean).join(', ');
@@ -381,6 +374,122 @@ function setupVenueMap() {
         ? 'Đã sao chép địa chỉ tổ chức lễ.'
         : 'Không thể tự động sao chép địa chỉ trên trình duyệt này.'
     );
+  });
+
+  if (!state.mapsEmbedUrl) {
+    showMapFallback('Chưa có địa điểm để hiển thị bản đồ nhúng.');
+    return;
+  }
+
+  frame.title = state.venue
+    ? `Bản đồ vị trí ${state.venue}`
+    : 'Bản đồ địa điểm tổ chức lễ tốt nghiệp';
+
+  frame.addEventListener('load', () => {
+    if (!loadStarted) return;
+    revealLoadedMap();
+  });
+
+  frame.addEventListener('error', () => {
+    if (!loadStarted) return;
+    settled = true;
+    frame.classList.remove('is-loaded');
+    showMapFallback(
+      'Không thể tải bản đồ nhúng Google Maps lúc này. Bạn có thể mở trực tiếp liên kết chỉ đường bên dưới.'
+    );
+  });
+
+  function startMapLoadWithStableBox() {
+    if (loadStarted) return;
+
+    if (navigator.onLine === false) {
+      showMapFallback(
+        'Thiết bị đang ngoại tuyến nên không thể tải bản đồ Google Maps. Bạn vẫn có thể xem địa chỉ hoặc mở chỉ đường khi có mạng.'
+      );
+      return;
+    }
+
+    clearDimensionWait();
+    let attempts = 0;
+
+    const assignWhenReady = () => {
+      dimensionWaitFrame = null;
+      if (loadStarted) return;
+
+      const rect = frame.getBoundingClientRect();
+      if ((rect.width < 120 || rect.height < 120) && attempts < 20) {
+        attempts += 1;
+        dimensionWaitFrame = window.requestAnimationFrame(assignWhenReady);
+        return;
+      }
+
+      loadStarted = true;
+      settled = false;
+      fallbackEl.hidden = true;
+      loadingEl.hidden = false;
+      shell.classList.remove('is-fallback');
+      frame.removeAttribute('aria-hidden');
+      frame.removeAttribute('tabindex');
+      frame.loading = 'eager';
+
+      clearLoadTimeout();
+      loadTimeout = window.setTimeout(() => {
+        if (!settled) {
+          showMapFallback(
+            'Bản đồ Google Maps phản hồi chậm hoặc bị chặn trên mạng hiện tại. Hãy mở trực tiếp bằng nút bên dưới để xem chỉ đường.'
+          );
+        }
+      }, 9000);
+
+      frame.src = state.mapsEmbedUrl;
+    };
+
+    dimensionWaitFrame = window.requestAnimationFrame(assignWhenReady);
+  }
+
+  function disconnectObserver() {
+    if (mapObserver) {
+      mapObserver.disconnect();
+      mapObserver = null;
+    }
+  }
+
+  if (navigator.onLine === false) {
+    showMapFallback(
+      'Thiết bị đang ngoại tuyến nên không thể tải bản đồ Google Maps. Bạn vẫn có thể xem địa chỉ hoặc mở chỉ đường khi có mạng.'
+    );
+  } else if (typeof IntersectionObserver === 'function') {
+    mapObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          disconnectObserver();
+          startMapLoadWithStableBox();
+        }
+      },
+      { rootMargin: '480px 0px', threshold: 0 }
+    );
+    mapObserver.observe(shell);
+
+    if (window.location.hash === '#venue') {
+      disconnectObserver();
+      startMapLoadWithStableBox();
+    }
+  } else {
+    startMapLoadWithStableBox();
+  }
+
+  document.querySelectorAll('a[href="#venue"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      disconnectObserver();
+      startMapLoadWithStableBox();
+    });
+  });
+
+  window.addEventListener('online', () => {
+    if (!loadStarted && !settled) {
+      disconnectObserver();
+      startMapLoadWithStableBox();
+    }
   });
 }
 

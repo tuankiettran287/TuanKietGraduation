@@ -256,15 +256,54 @@ test('live countdown derives seconds from fixed GMT+7 target and handles subseco
   assert.equal(getNextCountdownDelayMs(target, target.getTime() + 5000), null);
 });
 
-test('visible invitation markup never contains Học vị, aligns with official FPT programme, and removes old forest/wedding styling', async () => {
-  const [html, css] = await Promise.all([
+test('visible invitation markup enforces editorial refresh, removes Lưu ý khung giờ notice and tech-stage remnants, hides redundant calendar footnote when endDate is known, and aligns with official FPT programme', async () => {
+  const [html, css, mainSource] = await Promise.all([
     fs.readFile(new URL('../index.html', import.meta.url), 'utf8'),
     fs.readFile(new URL('../src/style.css', import.meta.url), 'utf8'),
+    fs.readFile(new URL('../src/main.js', import.meta.url), 'utf8'),
   ]);
   assert.ok(!/học\s*vị/i.test(html), 'index.html must not contain Học vị');
   assert.ok(!/khai mạc/i.test(html), '09:30 must not be mislabeled as Khai mạc');
-  assert.ok(!/#102c28/i.test(html) && !/#102c28/i.test(css), 'Forest green #102C28 must be fully superseded');
-  assert.ok(!/Playfair Display/i.test(html) && !/Playfair Display/i.test(css), 'Wedding serif Playfair Display must be replaced');
+  assert.ok(!/#102c28/i.test(html) && !/#102c28/i.test(css), 'Forest green #102C28 must stay superseded');
+  assert.ok(/--font-serif\s*:/i.test(css) && /--font-sans\s*:/i.test(css), 'Editorial serif and sans typography tokens should remain defined');
+
+  // Requested removal of highlighted Lưu ý khung giờ notice and orphan CSS
+  assert.ok(!/Lưu ý khung giờ/i.test(html), 'Highlighted Lưu ý khung giờ notice must be removed');
+  assert.ok(
+    !/ticket-official-note|official-ceremony-note|official-note-badge/i.test(html) &&
+      !/ticket-official-note|official-ceremony-note|official-note-badge/i.test(css),
+    'Notice markup and orphan CSS for official-ceremony-note / ticket-official-note must be removed'
+  );
+  assert.ok(
+    !/stage-grid-backdrop|stage-light-trails|hero-ceremony-lockup/i.test(html) &&
+      !/stage-grid-backdrop|stage-light-trails|hero-ceremony-lockup/i.test(css),
+    'Old neon tech-stage backdrop and lockup must be removed'
+  );
+
+  // Known endDate hides redundant calendar footnote while retaining provisional fallback copy for unknown endDate
+  assert.match(
+    html,
+    /<p[^>]*id="calendar-footnote"[^>]*\bhidden\b[^>]*><\/p>/,
+    'Calendar footnote should stay hidden by default when endDate is confirmed'
+  );
+  assert.ok(
+    mainSource.includes('if (state.endDate)') &&
+      mainSource.includes('calendarFootnote.hidden = true;') &&
+      mainSource.includes('Khung tạm 2 giờ 30 phút (giờ kết thúc mở).'),
+    'src/main.js must hide calendar footnote when endDate is known and retain provisional fallback copy when unknown'
+  );
+
+  // Single non-duplicated quick-meta strip and non-display:none map fallback handling
+  assert.equal(
+    (html.match(/id="hero-quick-meta"/g) || []).length,
+    1,
+    'Hero quick-meta strip must appear once without duplicated content'
+  );
+  assert.ok(
+    !/frame\.hidden\s*=\s*true/.test(mainSource),
+    'setupVenueMap must not collapse the map iframe with display:none (frame.hidden = true)'
+  );
+
   assert.ok(html.includes('Tân cử nhân'));
   assert.ok(html.includes('Trần Tuấn Kiệt'));
   assert.ok(html.includes('NỘI DUNG CHƯƠNG TRÌNH'));

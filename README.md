@@ -1,6 +1,6 @@
 # Thiệp mời lễ tốt nghiệp 2026 — Trần Tuấn Kiệt
 
-Thiệp mời lễ tốt nghiệp cá nhân tiếng Việt dành cho **Trần Tuấn Kiệt** (Tân cử nhân Trí tuệ nhân tạo — Đại học FPT Quy Nhơn), theo chủ đề đồng bộ thiệp mời chính thức Đại học FPT: **cam cháy / hổ phách / vàng sáng sân khấu công nghệ** (`#E0530A` · `#A63005` · `#FFBE3B`) cùng nền kem ấm (`#FFF7EE`), kiểu chữ tiếng Việt hiện đại (`Be Vietnam Pro`) kết hợp chữ số kỹ thuật (`Orbitron`), bố cục hai khung bo tròn viền hổ phách gồm lời mời + ảnh chân dung tốt nghiệp (`/images/graduate-hero-v5-sash-layout.jpg`), khung **Nội dung chương trình** chính thức song song **Lịch hẹn cá nhân & đồng hồ đếm ngược 4 đơn vị theo từng giây**, bản đồ Google Maps nhúng, tải lịch `.ics` / Google Calendar, chia sẻ liên kết thông thường và lời nhắn cá nhân.
+Thiệp mời lễ tốt nghiệp cá nhân tiếng Việt dành cho **Trần Tuấn Kiệt** (Tân cử nhân Trí tuệ nhân tạo — Đại học FPT Quy Nhơn), thiết kế theo phong cách **thiệp giấy màu kem, điểm cam FPT và viền vàng nhẹ**. Kiểu chữ `Cormorant Garamond` kết hợp `Be Vietnam Pro`, ảnh chân dung tốt nghiệp (`/images/graduate-hero-v5-sash-layout.jpg`) có khung ảnh đơn giản, bố cục thoáng trên máy tính và điện thoại. Trang có chương trình chính thức, lịch hẹn cá nhân, đếm ngược cập nhật từng giây, Google Maps nhúng, lịch `.ics` / Google Calendar, chia sẻ liên kết và lời nhắn cá nhân. Khung “Lưu ý khung giờ” đã được gỡ; ngày giờ và địa điểm xuất hiện trước ảnh trên điện thoại.
 
 > **Trạng thái giao diện hiện tại:** Giao diện thiệp mời hiện là **trang web tĩnh tinh gọn** — không còn trình *Tạo thiệp riêng* (xuất ảnh PNG/SVG) và không còn biểu mẫu *RSVP / gửi lời chúc* phía giao diện. Trang hiển thị không gọi API backend và không yêu cầu Supabase khi chạy hay triển khai. Các tệp API/lưu trữ cũ (`api/`, `server/`, `supabase/`), dữ liệu `.data/` (nếu có) và tệp gốc của người dùng vẫn được giữ nguyên vẹn dưới dạng tùy chọn.
 
@@ -49,7 +49,7 @@ Xem chi tiết tại [docs/deploy-vercel.md](docs/deploy-vercel.md).
 
 ## Cấu trúc tệp chính
 
-- `index.html`, `src/main.js`, `src/style.css`: giao diện thiệp mời tĩnh chủ đề cam – hổ phách FPT (không dùng 3D, không còn trình tạo thiệp hay biểu mẫu RSVP), chân dung `/images/graduate-hero-v5-sash-layout.jpg`, khung **Nội dung chương trình** chính thức song song vé lịch hẹn & đồng hồ đếm ngược 4 đơn vị theo từng giây, bản đồ Google Maps nhúng, lời nhắn cá nhân và hộp thoại chia sẻ `<dialog>`.
+- `index.html`, `src/main.js`, `src/style.css`: giao diện thiệp giấy màu kem – cam FPT, chân dung `/images/graduate-hero-v5-sash-layout.jpg`, chương trình và lịch hẹn, đếm ngược 4 đơn vị theo từng giây, Google Maps tải khi tới gần phần địa điểm với trạng thái dự phòng, lời nhắn cá nhân và hộp thoại chia sẻ `<dialog>`.
 - `src/config.js`: thông tin buổi lễ, đường dẫn chân dung `/images/graduate-hero-v5-sash-layout.jpg`, giờ hẹn khách (`09:30–11:30`) và khung chương trình chính thức (`08:00–11:30`, check-in `06:30–07:30`).
 - `src/ui/format.js`, `src/ui/calendar.js`, `src/ui/reply.js`, `src/ui/templates.js`: định dạng giờ Việt Nam, xuất lịch `.ics`/Google Calendar, tiện ích sao chép/hộp thoại `<dialog>` và phân tích tham số URL cá nhân hóa.
 - `api/`, `server/`, `supabase/`: mã API/lưu trữ RSVP cũ được giữ lại dưới dạng tùy chọn (giao diện hiện tại không gọi các endpoint này).
