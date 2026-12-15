@@ -265,7 +265,7 @@ test('visible invitation markup enforces editorial refresh, removes Lưu ý khun
   assert.ok(!/học\s*vị/i.test(html), 'index.html must not contain Học vị');
   assert.ok(!/khai mạc/i.test(html), '09:30 must not be mislabeled as Khai mạc');
   assert.ok(!/#102c28/i.test(html) && !/#102c28/i.test(css), 'Forest green #102C28 must stay superseded');
-  assert.ok(/--font-serif\s*:/i.test(css) && /--font-sans\s*:/i.test(css), 'Editorial serif and sans typography tokens should remain defined');
+  assert.ok(/--font-display\s*:/i.test(css) && /--font-sans\s*:/i.test(css), 'Bold Vietnamese display and sans typography tokens should remain defined');
 
   // Requested removal of highlighted Lưu ý khung giờ notice and orphan CSS
   assert.ok(!/Lưu ý khung giờ/i.test(html), 'Highlighted Lưu ý khung giờ notice must be removed');

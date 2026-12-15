@@ -14,6 +14,7 @@ import {
   isLocalhostUrl,
   parseInvitationPersonalization,
 } from './ui/templates.js';
+import { setupEnvelope } from './ui/envelope.js';
 
 const state = resolveInvitationState(invitation);
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -47,6 +48,8 @@ function setText(selector, text) {
    (strictly textContent, zero raw HTML injection)
    ========================================================================== */
 
+let envelopeController = null;
+
 function applyPersonalizationToPage() {
   const card = getCardModel(state, personalization);
   document.body.dataset.template = personalization.templateId;
@@ -68,6 +71,13 @@ function applyPersonalizationToPage() {
   if (heroCard) {
     heroCard.dataset.template = personalization.templateId;
   }
+
+  envelopeController?.updatePersonalization({
+    recipient: card.recipient,
+    salutation: card.salutation,
+  });
+
+  return card;
 }
 
 function hydrateInvitationContent() {
@@ -223,7 +233,7 @@ function hydrateInvitationContent() {
     copyAddrBtn.hidden = !(state.venue || state.address);
   }
 
-  applyPersonalizationToPage();
+  return applyPersonalizationToPage();
 }
 
 /* ==========================================================================
@@ -610,7 +620,15 @@ function handleIcsDownload() {
 }
 
 function bootstrap() {
-  hydrateInvitationContent();
+  const card = hydrateInvitationContent();
+  envelopeController = setupEnvelope({
+    recipient: card.recipient,
+    salutation: card.salutation,
+  });
+  document.querySelector('#envelope-scene')?.addEventListener('click', () => {
+    document.querySelector('#envelope-open-btn')?.click();
+  });
+
   setupCountdown();
   setupVenueMap();
   setupShareDialog();
