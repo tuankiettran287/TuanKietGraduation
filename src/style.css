@@ -1,64 +1,74 @@
 /* ==========================================================================
-   Embossed Academic Stationery — Trần Tuấn Kiệt · Lễ Tốt Nghiệp 2026
-   Tactile Ivory Cotton Paper · Warm Stone-Linen Desk · Deep Academic Navy Ink
-   Restrained Antique Gold · Subtle FPT Terracotta Accents · Lora & Be Vietnam Pro
+   Embossed Academic Invitation & Gratitude Letter — Trần Tuấn Kiệt · 2026
+   Warm Ivory Cotton Paper · Deep Muted Wine / Mulberry Ink · Antique Gold
+   Cormorant Garamond · Lora · Be Vietnam Pro (Vietnamese-Safe Editorial Trio)
    ========================================================================== */
 
 :root {
-  /* Light Neutral Stone-Paper Desk & Ivory Cotton Stationery Surfaces */
-  --canvas: #e5ddd0;
-  --canvas-warm: #ddd3c2;
-  --paper: #faf7f0;
-  --paper-soft: #f3ede2;
-  --paper-deep: #eae1d2;
-  --paper-mat: #f5efe4;
-  --backdrop-scrim: rgba(27, 35, 48, 0.46);
+  /* Warm Alabaster-Linen Desk & Ivory Cotton Stationery Surfaces */
+  --canvas: #eae2d6;
+  --canvas-warm: #e2d8c9;
+  --paper: #fcf9f3;
+  --paper-soft: #f5efe4;
+  --paper-deep: #ece3d4;
+  --backdrop-scrim: rgba(34, 15, 21, 0.48);
 
-  /* Deep Scholarly Navy & Archival Graphite Ink (WCAG AA/AAA on Ivory) */
-  --ink: #1b2330;
-  --ink-2: #3b4453;
-  --ink-muted: #5d574e;
-  --ink-faint: #7b7368;
+  /* Deep Espresso-Plum Body Ink (WCAG AAA on Ivory) */
+  --ink: #24191d;
+  --ink-2: #44363b;
+  --ink-muted: #645459;
+  --ink-faint: #756469;
+
+  /* Principal Accent: Deep Muted Wine / Mulberry Ink */
+  --wine: #5c1f2e;
+  --wine-hover: #712739;
+  --wine-deep: #3d1420;
+  --wine-surface-top: #471a26;
+  --wine-surface-mid: #3c1420;
+  --wine-surface-bottom: #300f19;
+  --wine-soft: rgba(92, 31, 46, 0.07);
+  --wine-border: rgba(92, 31, 46, 0.26);
+  --wine-ink-primary: #fcf7ef;
+  --wine-ink-body: #f3e9dc;
+  --wine-ink-gold: #e6c893;
+  --wine-rule: rgba(230, 200, 147, 0.28);
+  --wine-rule-soft: rgba(230, 200, 147, 0.18);
 
   /* Restrained Antique Gold (Harmonized with Photoreal Gold Wax Seal) */
-  --gold-ink: #7a5c30;
-  --gold-accent: #9e7b47;
-  --gold-line: rgba(158, 123, 71, 0.34);
-  --gold-line-soft: rgba(158, 123, 71, 0.18);
-  --gold-tint: rgba(158, 123, 71, 0.08);
-
-  /* Subtle FPT Academic Terracotta (Echoing Graduate Stole, Never Loud Slabs) */
-  --terracotta: #b05528;
-  --terracotta-soft: rgba(176, 85, 40, 0.14);
+  --gold-ink: #7a5b2c;
+  --gold-accent: #a6824b;
+  --gold-line: rgba(166, 130, 75, 0.36);
+  --gold-line-soft: rgba(166, 130, 75, 0.2);
+  --gold-tint: rgba(166, 130, 75, 0.08);
 
   /* Primary Button Ink & Surface */
-  --btn-ink-bg: #1e2736;
-  --btn-ink-bg-hover: #2a3548;
-  --btn-ink-fg: #faf7f1;
+  --btn-ink-bg: #5c1f2e;
+  --btn-ink-bg-hover: #712739;
+  --btn-ink-fg: #fcf8f2;
 
   /* Hairline Rules */
-  --rule: rgba(27, 35, 48, 0.11);
-  --rule-strong: rgba(27, 35, 48, 0.22);
-  --rule-faint: rgba(27, 35, 48, 0.06);
+  --rule: rgba(46, 26, 33, 0.11);
+  --rule-strong: rgba(46, 26, 33, 0.22);
+  --rule-faint: rgba(46, 26, 33, 0.065);
 
-  /* Envelope Tactile 450gsm Cotton Paper & Academic Navy-Gold Liner Tokens */
-  --env-stage-bg: #e3dacb;
-  --env-liner-top: #1d2635;
-  --env-liner-bottom: #141b26;
-  --env-paper-left-start: #f1e9db;
-  --env-paper-left-end: #e4d9c6;
-  --env-paper-right-start: #f6efe3;
-  --env-paper-right-end: #e9decb;
-  --env-paper-bottom-top: #f8f2e7;
-  --env-paper-bottom-mid: #efe6d7;
-  --env-paper-bottom-end: #e5dac7;
-  --env-ink: #1b2330;
-  --env-ink-muted: #5a5248;
+  /* Envelope Tactile 450gsm Cotton Paper & Muted Wine-Gold Liner Tokens */
+  --env-stage-bg: #e7dfd2;
+  --env-liner-top: #461926;
+  --env-liner-bottom: #2c0e17;
+  --env-paper-left-start: #f3ecdf;
+  --env-paper-left-end: #e6dccb;
+  --env-paper-right-start: #f8f2e7;
+  --env-paper-right-end: #ece1d0;
+  --env-paper-bottom-top: #faf5ec;
+  --env-paper-bottom-mid: #f1e9db;
+  --env-paper-bottom-end: #e7ddcc;
+  --env-ink: #24191d;
+  --env-ink-muted: #5d5054;
 
-  /* Authentic Organic Cotton Paper Grain & Subtle Stone-Paper Desk Texture (Zero Grid Lines) */
-  --cotton-grain-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='0.068'/%3E%3C/svg%3E");
-  --desk-grain-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.62' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23d)' opacity='0.052'/%3E%3C/svg%3E");
-  --liner-stripe-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M-5 5L5 -5M0 20L20 0M15 25L25 15' stroke='%23c5a267' stroke-opacity='0.15' stroke-width='0.75'/%3E%3C/svg%3E");
+  /* Organic Cotton Paper Grain & Subtle Linen Desk Texture */
+  --cotton-grain-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='0.062'/%3E%3C/svg%3E");
+  --desk-grain-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.62' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23d)' opacity='0.048'/%3E%3C/svg%3E");
+  --liner-stripe-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M-5 5L5 -5M0 20L20 0M15 25L25 15' stroke='%23e2c086' stroke-opacity='0.18' stroke-width='0.75'/%3E%3C/svg%3E");
 
   /* Semantic Feedback on Ivory Paper (WCAG AA+) */
   --ok-ink: #166534;
@@ -68,7 +78,8 @@
   --err-bg: rgba(153, 27, 27, 0.08);
   --err-border: rgba(153, 27, 27, 0.24);
 
-  /* Refined Vietnamese Editorial Typography */
+  /* Vietnamese-Safe Editorial Typography Trio */
+  --font-editorial: 'Cormorant Garamond', 'Lora', Georgia, 'Times New Roman', serif;
   --font-display: 'Lora', Georgia, 'Times New Roman', serif;
   --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
@@ -77,38 +88,44 @@
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-soft-fade: cubic-bezier(0.32, 0, 0.2, 1);
 
-  /* Crisp Stationery Geometry */
+  /* Refined Stationery Geometry */
   --radius-xs: 3px;
-  --radius-sm: 5px;
+  --radius-sm: 6px;
   --radius-md: 8px;
-  --radius-lg: 10px;
+  --radius-pill: 999px;
 
   /* Natural Daylight Paper Shadows */
   --shadow-sheet:
-    0 1px 2px rgba(42, 34, 24, 0.06),
-    0 18px 42px -20px rgba(42, 34, 24, 0.16),
-    0 4px 12px -4px rgba(42, 34, 24, 0.08);
+    0 1px 2px rgba(46, 28, 30, 0.05),
+    0 20px 46px -22px rgba(46, 28, 30, 0.16),
+    0 4px 12px -4px rgba(46, 28, 30, 0.07);
+  --shadow-wine-sheet:
+    0 2px 4px rgba(34, 12, 19, 0.14),
+    0 24px 52px -20px rgba(34, 12, 19, 0.34),
+    0 6px 16px -6px rgba(34, 12, 19, 0.18);
   --shadow-envelope:
     0 2px 4px rgba(42, 34, 24, 0.08),
     0 26px 54px -18px rgba(42, 34, 24, 0.28),
     0 8px 18px -6px rgba(42, 34, 24, 0.12);
   --shadow-card:
-    0 12px 28px -12px rgba(27, 35, 48, 0.24);
+    0 12px 28px -12px rgba(36, 20, 25, 0.24);
   --shadow-dialog:
-    0 28px 64px -18px rgba(27, 35, 48, 0.36);
+    0 28px 64px -18px rgba(36, 20, 25, 0.38);
 
-  --container: 1020px;
+  --container: 1040px;
   --gutter: clamp(16px, 3.8vw, 40px);
 }
 
 /* Subtle Tone Calibration by Incoming Invitation Template */
 body[data-template='formal'] {
-  --gold-ink: #6e5229;
-  --gold-accent: #95723e;
+  --wine: #521b29;
+  --wine-hover: #672334;
+  --gold-ink: #6f5228;
 }
 
 body[data-template='family'] {
-  --terracotta: #ba5c2e;
+  --wine: #662332;
+  --wine-hover: #7b2c3e;
 }
 
 *,
@@ -127,8 +144,8 @@ body {
   margin: 0;
   background-color: var(--canvas);
   background-image:
-    radial-gradient(ellipse 84% 62% at 16% 6%, rgba(255, 252, 244, 0.58) 0%, transparent 60%),
-    radial-gradient(ellipse 72% 58% at 88% 92%, rgba(176, 158, 134, 0.32) 0%, transparent 58%),
+    radial-gradient(ellipse 86% 62% at 14% 6%, rgba(255, 252, 246, 0.66) 0%, transparent 60%),
+    radial-gradient(ellipse 72% 58% at 88% 92%, rgba(176, 152, 134, 0.26) 0%, transparent 58%),
     var(--desk-grain-svg);
   color: var(--ink);
   font-family: var(--font-sans);
@@ -215,7 +232,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 1.5px solid var(--gold-accent);
+  outline: 2px solid var(--gold-accent);
   outline-offset: 3px;
 }
 
@@ -246,7 +263,7 @@ textarea {
 }
 
 section[id] {
-  scroll-margin-top: 68px;
+  scroll-margin-top: 28px;
 }
 
 .container {
@@ -276,7 +293,7 @@ section[id] {
   background-color: var(--env-stage-bg);
   background-image:
     radial-gradient(ellipse 78% 66% at 22% 14%, rgba(255, 252, 244, 0.72) 0%, transparent 60%),
-    radial-gradient(ellipse 70% 60% at 82% 88%, rgba(164, 146, 122, 0.38) 0%, transparent 58%),
+    radial-gradient(ellipse 70% 60% at 82% 88%, rgba(164, 146, 122, 0.34) 0%, transparent 58%),
     var(--desk-grain-svg);
   overflow-y: auto;
 }
@@ -352,7 +369,7 @@ section[id] {
   transform: translate3d(0, -3px, 0);
 }
 
-/* Deep scholarly navy & fine antique-gold diagonal pinstripe interior liner */
+/* Deep muted wine & fine antique-gold diagonal pinstripe interior liner */
 .envelope-back {
   position: absolute;
   inset: 0;
@@ -377,7 +394,7 @@ section[id] {
   border-radius: 5px;
   background-color: var(--paper);
   background-image: var(--cotton-grain-svg);
-  border: 1px solid rgba(158, 123, 71, 0.32);
+  border: 1px solid rgba(166, 130, 75, 0.34);
   box-shadow: var(--shadow-card);
   padding: 10px;
   display: flex;
@@ -415,7 +432,7 @@ section[id] {
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--gold-ink);
+  color: var(--wine);
 }
 
 .letter-peek-name {
@@ -513,7 +530,7 @@ section[id] {
   opacity: 1;
 }
 
-/* Top Curved Euro-Flap with Interior Navy-Gold Liner Back Face */
+/* Top Curved Euro-Flap with Interior Wine-Gold Liner Back Face */
 .envelope-flap-wrap {
   position: absolute;
   top: 0;
@@ -536,7 +553,7 @@ section[id] {
   background-color: var(--env-liner-top);
   background-image:
     var(--liner-stripe-svg),
-    linear-gradient(180deg, #253145 0%, var(--env-liner-top) 100%);
+    linear-gradient(180deg, #561f2f 0%, var(--env-liner-top) 100%);
   transform: rotateY(180deg);
   backface-visibility: hidden;
 }
@@ -694,10 +711,10 @@ section[id] {
   justify-content: center;
   gap: 9px;
   min-height: 44px;
-  padding: 10px 28px;
-  border-radius: var(--radius-xs);
+  padding: 10px 30px;
+  border-radius: var(--radius-pill);
   border: 1px solid rgba(140, 108, 64, 0.44);
-  background: rgba(251, 248, 242, 0.92);
+  background: rgba(252, 249, 243, 0.94);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 0.82rem;
@@ -716,20 +733,20 @@ section[id] {
 }
 
 .envelope-open-btn:hover:not(:disabled) {
-  background: var(--btn-ink-bg);
+  background: var(--wine);
   color: var(--btn-ink-fg);
-  border-color: var(--btn-ink-bg);
+  border-color: var(--wine);
   transform: translate3d(0, -1px, 0);
 }
 
 .envelope-open-btn:focus-visible {
-  outline: 1.5px solid rgba(158, 123, 71, 0.78);
+  outline: 2px solid var(--gold-accent);
   outline-offset: 4px;
 }
 
 .envelope-hint {
   margin: 0;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 400;
   color: var(--ink-muted);
   letter-spacing: 0.02em;
@@ -928,22 +945,23 @@ section[id] {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 5px 12px;
-  border-radius: var(--radius-xs);
-  border: 1px solid rgba(158, 123, 71, 0.28);
-  background: rgba(250, 247, 240, 0.72);
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(166, 130, 75, 0.34);
+  background: rgba(252, 249, 243, 0.82);
   color: var(--ink-muted);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   cursor: pointer;
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
 .envelope-return-btn:hover {
   background: var(--paper);
-  border-color: var(--gold-accent);
-  color: var(--ink);
+  border-color: var(--wine-border);
+  color: var(--wine);
 }
 
 /* ==========================================================================
@@ -954,23 +972,24 @@ section[id] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  min-height: 42px;
-  padding: 9px 20px;
-  border-radius: var(--radius-xs);
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 24px;
+  border-radius: var(--radius-pill);
   border: 1px solid transparent;
   font-family: var(--font-sans);
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   font-weight: 500;
   letter-spacing: 0.02em;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
   transition:
-    background-color 160ms ease,
-    border-color 160ms ease,
-    color 160ms ease,
-    transform 160ms var(--ease-out-quint);
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms var(--ease-out-quint);
 }
 
 .btn:disabled,
@@ -980,34 +999,29 @@ section[id] {
   pointer-events: none;
 }
 
-.btn-sm {
-  min-height: 34px;
-  padding: 6px 13px;
-  font-size: 0.8rem;
-}
-
-.btn-ink {
-  background: var(--btn-ink-bg);
+.btn-wine {
+  background: var(--wine);
   color: var(--btn-ink-fg);
-  border-color: var(--btn-ink-bg);
+  border-color: var(--wine);
+  box-shadow: 0 8px 18px -12px rgba(72, 20, 34, 0.55);
 }
 
-.btn-ink:hover:not(:disabled) {
-  background: var(--btn-ink-bg-hover);
-  border-color: var(--btn-ink-bg-hover);
+.btn-wine:hover:not(:disabled) {
+  background: var(--wine-hover);
+  border-color: var(--wine-hover);
   transform: translate3d(0, -1px, 0);
 }
 
 .btn-hairline {
-  background: rgba(250, 247, 241, 0.72);
-  color: var(--ink);
-  border-color: var(--rule-strong);
+  background: rgba(252, 249, 243, 0.85);
+  color: var(--wine);
+  border-color: var(--wine-border);
 }
 
 .btn-hairline:hover:not(:disabled) {
-  background: var(--paper);
-  border-color: var(--gold-accent);
-  color: var(--ink);
+  background: var(--wine-soft);
+  border-color: var(--wine);
+  color: var(--wine-deep);
 }
 
 .btn-ghost {
@@ -1018,20 +1032,20 @@ section[id] {
 
 .btn-ghost:hover:not(:disabled) {
   color: var(--ink);
-  background: rgba(27, 35, 48, 0.04);
-}
-
-.label-short {
-  display: none;
+  background: rgba(46, 26, 33, 0.05);
 }
 
 .stationery-sheet {
   position: relative;
   background-color: var(--paper);
   background-image: var(--cotton-grain-svg);
-  border: 1px solid rgba(158, 123, 71, 0.24);
+  border: 1px solid rgba(166, 130, 75, 0.24);
   border-radius: var(--radius-xs);
   box-shadow: var(--shadow-sheet);
+}
+
+.section {
+  padding: 0 0 clamp(18px, 2.4vw, 26px);
 }
 
 .section-eyebrow {
@@ -1044,131 +1058,162 @@ section[id] {
 }
 
 /* ==========================================================================
-   SECTION 1: PRINTED PERSONAL INVITATION SPREAD
+   SURFACE 1: PRINTED INVITATION FOLIO SPREAD
+   Desktop: Portrait Left · Classical Printed Invitation Right
+   Mobile: Compact Heading/Salutation & Date/Time -> Portrait -> Copy & Actions
    ========================================================================== */
 
 .hero {
-  padding: clamp(14px, 2vw, 22px) 0 clamp(14px, 1.8vw, 20px);
+  padding: clamp(14px, 2vw, 20px) 0 clamp(18px, 2.4vw, 26px);
 }
 
 .hero-poster {
   position: relative;
   background-color: var(--paper);
-  background-image: var(--cotton-grain-svg);
-  border: 1px solid rgba(158, 123, 71, 0.28);
+  background-image:
+    radial-gradient(ellipse 64% 52% at 80% 14%, rgba(235, 222, 200, 0.34) 0%, transparent 65%),
+    var(--cotton-grain-svg);
+  border: 1px solid rgba(166, 130, 75, 0.3);
   border-radius: var(--radius-xs);
   box-shadow: var(--shadow-sheet);
-  padding: clamp(28px, 4.2vw, 52px) clamp(24px, 4.4vw, 54px);
+  padding: clamp(26px, 3.8vw, 44px) clamp(24px, 4.2vw, 52px);
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-columns: minmax(310px, 0.9fr) minmax(0, 1.1fr);
   grid-template-areas:
-    'top visual'
-    'meta visual'
-    'bottom visual';
-  column-gap: clamp(28px, 4.6vw, 54px);
-  row-gap: clamp(18px, 2.2vw, 24px);
-  align-items: start;
+    'visual top'
+    'visual meta'
+    'visual note-cue'
+    'visual bottom';
+  column-gap: clamp(32px, 4.8vw, 58px);
+  row-gap: clamp(13px, 1.6vw, 18px);
+  align-items: center;
 }
 
-/* Fine engraved double-hairline inner frame on printed invitation card */
+/* Fine engraved hairline inner frame around the printed folio */
 .hero-poster::before {
   content: '';
   position: absolute;
-  inset: 11px;
+  inset: 10px;
   border: 1px solid var(--gold-line-soft);
   pointer-events: none;
 }
 
+/* Substantial Clean Portrait on Desktop Left (No double mat, no duplicate caption) */
+.hero-visual {
+  grid-area: visual;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-self: center;
+}
+
+.portrait-frame {
+  position: relative;
+  width: 100%;
+  max-width: 416px;
+  overflow: hidden;
+  border-radius: 2px;
+  border: 1px solid rgba(166, 130, 75, 0.34);
+  background: #d8cfc3;
+  aspect-ratio: 2 / 3;
+  box-shadow:
+    0 18px 38px -22px rgba(42, 22, 20, 0.36),
+    0 4px 12px -6px rgba(42, 22, 20, 0.16);
+}
+
+.hero-portrait-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+}
+
+/* Right Column: Printed Invitation Header & Salutation */
 .hero-top {
   grid-area: top;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
 }
 
-.hero-greeting {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
+.hero-crest-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold-accent);
+  margin-bottom: 2px;
+}
+
+.crest-line {
+  width: 28px;
+  height: 1px;
+  background: var(--gold-line);
+}
+
+.hero-crest-icon {
+  display: block;
+  flex-shrink: 0;
 }
 
 .eyebrow {
   margin: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.17em;
   text-transform: uppercase;
   color: var(--gold-ink);
 }
 
-.eyebrow-rule {
-  width: 22px;
-  height: 1px;
-  background: var(--gold-accent);
-  flex-shrink: 0;
-}
-
-.invite-salutation {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.35em;
-  line-height: 1.35;
-}
-
-.salutation-prefix {
-  font-family: var(--font-display);
+.hero-occasion {
+  margin: 2px 0 0;
+  font-family: var(--font-editorial);
   font-style: italic;
-  font-size: 1rem;
-  font-weight: 400;
-  color: var(--ink-muted);
-}
-
-.salutation-recipient {
-  font-family: var(--font-display);
-  font-size: clamp(1.14rem, 1.9vw, 1.34rem);
+  font-size: clamp(2.25rem, 3.8vw, 3.15rem);
   font-weight: 500;
-  color: var(--ink);
-  overflow-wrap: anywhere;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--wine);
 }
 
 .hero-identity {
-  padding-top: 16px;
-  border-top: 1px solid var(--gold-line-soft);
+  margin-top: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
 }
 
 .hero-name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 4.2vw, 3.35rem);
-  font-weight: 500;
-  line-height: 1.1;
+  font-size: clamp(1.85rem, 3.1vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.15;
   letter-spacing: -0.015em;
   color: var(--ink);
 }
 
 .hero-academic-line {
-  margin: 10px 0 0;
-  display: flex;
+  margin: 0;
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 9px;
-  font-size: 0.9rem;
-  font-weight: 400;
+  justify-content: center;
+  gap: 4px 8px;
+  font-size: 0.88rem;
   color: var(--ink-2);
   line-height: 1.48;
 }
 
 .hero-role-tag {
   font-size: 0.74rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--terracotta);
+  color: var(--wine);
 }
 
 .hero-role-dot {
@@ -1184,63 +1229,151 @@ section[id] {
   color: var(--ink-2);
 }
 
-/* Engraved Date/Time & Venue Detail Strip */
-.hero-quick-meta {
-  grid-area: meta;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
-  gap: 16px 20px;
-  padding: 16px 0;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-}
-
-.quick-meta-divider {
-  background: var(--rule);
-  align-self: stretch;
-}
-
-.quick-meta-item {
+.invite-salutation {
+  margin: 8px 0 0;
+  max-width: 44ch;
   display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-
-.quick-meta-label {
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold-ink);
-}
-
-.quick-meta-value {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.38;
-}
-
-.quick-meta-tz {
-  font-size: 0.8rem;
-  font-weight: 400;
-  color: var(--ink-muted);
-}
-
-.quick-meta-sub {
-  font-size: 0.8rem;
-  font-weight: 400;
-  color: var(--ink-muted);
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.34em;
   line-height: 1.4;
 }
 
-/* Personal Invitation Copy & Restrained Controls */
+.salutation-prefix {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.salutation-recipient {
+  font-family: var(--font-display);
+  font-size: clamp(1.08rem, 1.7vw, 1.26rem);
+  font-weight: 500;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* Engraved Invitation Date/Time & Venue Centerpiece (Zero 2-column dashboard boxes) */
+.hero-quick-meta {
+  grid-area: meta;
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 16px 8px;
+  border-top: 1px solid var(--gold-line);
+  border-bottom: 1px solid var(--gold-line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 11px;
+}
+
+.quick-meta-schedule,
+.quick-meta-place {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.quick-meta-primary {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.06rem, 1.5vw, 1.2rem);
+  font-weight: 600;
+  color: var(--wine);
+  line-height: 1.35;
+}
+
+.quick-meta-tz {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+  margin-left: 3px;
+}
+
+.quick-meta-sub {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.quick-meta-ornament {
+  width: 36px;
+  height: 1px;
+  background: var(--gold-line);
+}
+
+.quick-meta-venue {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.quick-meta-address {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+/* Early Visible Gratitude Anchor (near greeting/date, strictly before portrait on mobile) */
+.hero-note-cue-wrap {
+  grid-area: note-cue;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-note-cue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 7px 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--wine-border);
+  background: rgba(92, 31, 46, 0.075);
+  color: var(--wine);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms var(--ease-out-quint);
+}
+
+.hero-note-cue:hover {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: var(--btn-ink-fg);
+  transform: translate3d(0, -1px, 0);
+}
+
+/* Warm Invitation Copy & Refined Actions */
 .hero-bottom {
   grid-area: bottom;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
 }
 
 .hero-invitation {
@@ -1249,33 +1382,40 @@ section[id] {
   font-weight: 400;
   line-height: 1.72;
   color: var(--ink-2);
-  max-width: 50ch;
+  max-width: 44ch;
+  text-wrap: balance;
 }
 
 .hero-actions-wrap {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 12px;
+  width: 100%;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
   gap: 10px;
 }
 
 .hero-utility-strip {
-  display: inline-flex;
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+  gap: 6px 18px;
 }
 
 .utility-control {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 0;
+  min-height: 36px;
+  padding: 5px 2px;
   border: 0;
   background: transparent;
   font-size: 0.84rem;
@@ -1288,7 +1428,7 @@ section[id] {
 }
 
 .utility-control:hover {
-  color: var(--ink);
+  color: var(--wine);
   border-bottom-color: var(--gold-accent);
 }
 
@@ -1310,77 +1450,146 @@ section[id] {
   color: var(--ink-muted);
 }
 
-/* Single Substantial Archival-Matted Portrait */
-.hero-visual {
-  grid-area: visual;
-  margin: 0;
+/* ==========================================================================
+   SURFACE 2: PERSONAL GRATITUDE LETTER (DEEP MUTED WINE · IVORY INK · GOLD)
+   Always visible in normal flow (never hidden, never opacity-zero, works no-JS)
+   ========================================================================== */
+
+.gratitude-letter {
+  position: relative;
+  background-color: var(--wine-surface-mid);
+  background-image:
+    radial-gradient(ellipse 76% 64% at 18% 0%, rgba(134, 52, 76, 0.34) 0%, transparent 62%),
+    radial-gradient(ellipse 68% 58% at 86% 100%, rgba(26, 6, 13, 0.44) 0%, transparent 60%),
+    linear-gradient(160deg, var(--wine-surface-top) 0%, var(--wine-surface-mid) 48%, var(--wine-surface-bottom) 100%),
+    var(--cotton-grain-svg);
+  border: 1px solid rgba(230, 200, 147, 0.24);
+  border-radius: var(--radius-xs);
+  box-shadow: var(--shadow-wine-sheet);
+  padding: clamp(36px, 5.2vw, 62px) clamp(24px, 5.4vw, 68px);
+  color: var(--wine-ink-body);
+}
+
+/* Single fine antique-gold hairline border (zero gratuitous nested panels) */
+.gratitude-letter::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid var(--wine-rule-soft);
+  pointer-events: none;
+}
+
+.gratitude-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 58ch;
+  margin: 0 auto;
+}
+
+.gratitude-header {
   display: flex;
   flex-direction: column;
   align-items: center;
-  align-self: center;
+  text-align: center;
+  gap: 8px;
+  margin-bottom: clamp(24px, 3.2vw, 32px);
 }
 
-.portrait-mat {
-  width: 100%;
-  max-width: 396px;
-  padding: 13px;
-  background: var(--paper-mat);
-  border: 1px solid rgba(158, 123, 71, 0.28);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 14px 30px -18px rgba(42, 34, 24, 0.22);
+.gratitude-ornament {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--wine-ink-gold);
+  margin-bottom: 2px;
 }
 
-.portrait-frame {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(42, 34, 24, 0.14);
-  background: #d8cfc3;
-  aspect-ratio: 2 / 3;
+.ornament-line {
+  width: 34px;
+  height: 1px;
+  background: var(--wine-rule);
 }
 
-.hero-portrait-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 18%;
-}
-
-.portrait-caption {
-  width: 100%;
-  max-width: 396px;
-  margin-top: 12px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 4px 12px;
-  font-size: 0.78rem;
-  color: var(--ink-muted);
-}
-
-.portrait-caption strong {
-  font-family: var(--font-display);
+.note-title {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
   font-weight: 500;
-  color: var(--ink);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--wine-ink-primary);
 }
 
-.portrait-caption-sub {
-  font-size: 0.75rem;
-  color: var(--ink-faint);
+.note-subtitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.98rem, 1.45vw, 1.12rem);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--wine-ink-gold);
+  text-wrap: balance;
+}
+
+.note-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.note-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(0.98rem, 1.08vw, 1.04rem);
+  font-weight: 400;
+  line-height: 1.86;
+  letter-spacing: 0.004em;
+  color: var(--wine-ink-body);
+  text-align: left;
+}
+
+.note-signature {
+  margin-top: clamp(26px, 3.6vw, 34px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 4px;
+}
+
+.signature-rule {
+  width: 52px;
+  height: 1px;
+  background: var(--wine-rule);
+  margin-bottom: 8px;
+}
+
+.signature-closing {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.96rem;
+  color: var(--wine-ink-gold);
+}
+
+.signature-name {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.45rem, 2.2vw, 1.72rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--wine-ink-primary);
+}
+
+.signature-meta {
+  font-size: 0.78rem;
+  color: rgba(243, 233, 220, 0.8);
+  letter-spacing: 0.03em;
 }
 
 /* ==========================================================================
-   SURFACE 2: COMBINED QUIET COUNTDOWN & COMPACT 4-ROW PROGRAMME INSERT
+   SURFACE 3: QUIET COUNTDOWN & COMPACT 4-ROW PROGRAMME INSERT
    ========================================================================== */
 
-.section {
-  padding: 0 0 clamp(14px, 2vw, 20px);
-}
-
 .ceremony-insert {
-  padding: clamp(22px, 3.2vw, 36px) clamp(24px, 4.2vw, 52px);
+  padding: clamp(24px, 3.4vw, 38px) clamp(24px, 4.2vw, 52px);
 }
 
 .countdown-band {
@@ -1401,7 +1610,7 @@ section[id] {
 
 .countdown-kicker {
   margin: 0;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1414,20 +1623,20 @@ section[id] {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 7px;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   color: var(--ink-muted);
 }
 
 #ceremony-heading {
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 1.02rem;
   font-weight: 500;
   color: var(--ink);
 }
 
 #hero-date-time {
-  font-weight: 500;
-  color: var(--terracotta);
+  font-weight: 600;
+  color: var(--wine);
 }
 
 .countdown-dot {
@@ -1444,12 +1653,13 @@ section[id] {
 .strip-action-link {
   display: inline-flex;
   align-items: center;
-  padding: 1px 0;
+  min-height: 32px;
+  padding: 2px 0;
   border: 0;
   border-bottom: 1px solid var(--gold-line);
   background: transparent;
   color: var(--ink-2);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
@@ -1457,8 +1667,8 @@ section[id] {
 }
 
 .strip-action-link:hover:not(:disabled) {
-  color: var(--terracotta);
-  border-bottom-color: var(--terracotta);
+  color: var(--wine);
+  border-bottom-color: var(--wine);
 }
 
 .strip-action-link.is-disabled,
@@ -1469,7 +1679,7 @@ section[id] {
 
 .appointment-footnote {
   margin: 4px 0 0;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   color: var(--ink-faint);
 }
 
@@ -1480,7 +1690,7 @@ section[id] {
 }
 
 .countdown-unit {
-  min-width: 48px;
+  min-width: 50px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1490,19 +1700,20 @@ section[id] {
 
 .countdown-num {
   font-family: var(--font-display);
-  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  font-size: clamp(1.45rem, 2.3vw, 1.85rem);
   font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.05;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.25;
+  padding-block: 2px;
   color: var(--ink);
 }
 
 .countdown-num-seconds {
-  color: var(--gold-ink);
+  color: var(--wine);
 }
 
 .countdown-label {
-  font-size: 0.66rem;
+  font-size: 0.68rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1511,12 +1722,12 @@ section[id] {
 
 .countdown-divider {
   width: 1px;
-  height: 26px;
+  height: 28px;
   background: var(--gold-line-soft);
 }
 
 .programme-body {
-  padding-top: clamp(18px, 2.6vw, 24px);
+  padding-top: clamp(20px, 2.8vw, 26px);
 }
 
 .programme-header {
@@ -1525,13 +1736,13 @@ section[id] {
   align-items: baseline;
   justify-content: space-between;
   gap: 6px 20px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .programme-heading {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 1.9vw, 1.44rem);
+  font-size: clamp(1.24rem, 1.95vw, 1.48rem);
   font-weight: 500;
   color: var(--ink);
   line-height: 1.25;
@@ -1543,7 +1754,7 @@ section[id] {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 10px;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--ink-muted);
 }
 
@@ -1552,7 +1763,7 @@ section[id] {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--terracotta);
+  background: var(--wine);
   margin-right: 6px;
   vertical-align: middle;
 }
@@ -1566,10 +1777,10 @@ section[id] {
 
 .programme-slot {
   display: grid;
-  grid-template-columns: 126px minmax(0, 1fr);
+  grid-template-columns: 128px minmax(0, 1fr);
   gap: 4px 24px;
   align-items: baseline;
-  padding: 12px 0;
+  padding: 13px 0;
   border-bottom: 1px solid var(--rule-faint);
 }
 
@@ -1578,10 +1789,10 @@ section[id] {
 }
 
 .programme-time {
-  font-size: 0.86rem;
-  font-weight: 500;
+  font-size: 0.88rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--gold-ink);
+  color: var(--wine);
   white-space: nowrap;
 }
 
@@ -1592,14 +1803,14 @@ section[id] {
 .programme-slot-title {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   font-weight: 500;
   color: var(--ink);
-  line-height: 1.45;
+  line-height: 1.48;
 }
 
 .programme-details {
-  margin-top: 4px;
+  margin-top: 5px;
 }
 
 .programme-summary-toggle {
@@ -1608,10 +1819,10 @@ section[id] {
   gap: 5px;
   list-style: none;
   cursor: pointer;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 500;
   color: var(--ink-muted);
-  padding: 1px 0;
+  padding: 3px 0;
   border-bottom: 1px solid var(--gold-line-soft);
   transition: color 160ms ease, border-color 160ms ease;
 }
@@ -1621,8 +1832,8 @@ section[id] {
 }
 
 .programme-summary-toggle:hover {
-  color: var(--ink);
-  border-bottom-color: var(--gold-accent);
+  color: var(--wine);
+  border-bottom-color: var(--wine-border);
 }
 
 .toggle-chevron {
@@ -1637,10 +1848,10 @@ section[id] {
   margin: 8px 0 2px;
   padding-left: 18px;
   display: grid;
-  gap: 4px;
-  font-size: 0.83rem;
+  gap: 5px;
+  font-size: 0.85rem;
   color: var(--ink-2);
-  line-height: 1.5;
+  line-height: 1.54;
 }
 
 .programme-sublist li::marker {
@@ -1648,17 +1859,17 @@ section[id] {
 }
 
 .programme-source-note {
-  margin: 12px 0 0;
-  font-size: 0.76rem;
+  margin: 14px 0 0;
+  font-size: 0.78rem;
   color: var(--ink-faint);
 }
 
 /* ==========================================================================
-   SURFACE 3: ONE COMPACT VENUE, MAP & ACTIONS BLOCK
+   SURFACE 4: QUIET VENUE, EMBEDDED MAP & ACTIONS BLOCK
    ========================================================================== */
 
 .venue-sheet {
-  padding: clamp(22px, 3.2vw, 36px) clamp(24px, 4.2vw, 52px);
+  padding: clamp(24px, 3.4vw, 38px) clamp(24px, 4.2vw, 52px);
 }
 
 .venue-stage {
@@ -1676,7 +1887,7 @@ section[id] {
 .venue-name {
   margin: 0 0 6px;
   font-family: var(--font-display);
-  font-size: clamp(1.26rem, 2.1vw, 1.62rem);
+  font-size: clamp(1.28rem, 2.1vw, 1.64rem);
   font-weight: 500;
   color: var(--ink);
   line-height: 1.24;
@@ -1684,7 +1895,7 @@ section[id] {
 
 .venue-address {
   margin: 0 0 12px;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 500;
   color: var(--ink-2);
   line-height: 1.5;
@@ -1692,9 +1903,9 @@ section[id] {
 
 .venue-guidance {
   margin: 0 0 20px;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   color: var(--ink-muted);
-  line-height: 1.62;
+  line-height: 1.64;
 }
 
 .venue-actions {
@@ -1712,10 +1923,10 @@ section[id] {
 .map-shell {
   position: relative;
   width: 100%;
-  height: 272px;
+  height: 276px;
   border-radius: var(--radius-xs);
   overflow: hidden;
-  border: 1px solid var(--rule-strong);
+  border: 1px solid rgba(166, 130, 75, 0.3);
   background: var(--paper-soft);
 }
 
@@ -1756,14 +1967,14 @@ section[id] {
 }
 
 .map-loading svg {
-  color: var(--gold-ink);
+  color: var(--wine);
   margin-bottom: 2px;
 }
 
 .map-loading-title,
 .map-fallback-title {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--ink);
 }
@@ -1772,7 +1983,7 @@ section[id] {
 .map-fallback-address,
 .map-fallback-note {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--ink-muted);
   max-width: 36ch;
 }
@@ -1787,15 +1998,15 @@ section[id] {
   align-items: center;
   justify-content: space-between;
   gap: 6px 14px;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   color: var(--ink-faint);
 }
 
 .inline-link {
-  color: var(--gold-ink);
+  color: var(--wine);
   font-weight: 500;
   text-decoration: none;
-  border-bottom: 1px solid var(--gold-line);
+  border-bottom: 1px solid var(--wine-border);
   transition: color 160ms ease, border-color 160ms ease;
 }
 
@@ -1805,66 +2016,12 @@ section[id] {
 }
 
 /* ==========================================================================
-   UN-BOXED WARM PERSONAL CLOSING & FOOTER
+   COLOPHON FOOTER
    ========================================================================== */
-
-.section-note {
-  padding: clamp(24px, 3.6vw, 40px) 0 clamp(22px, 3vw, 34px);
-}
-
-.note-inner {
-  max-width: 56ch;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.note-title {
-  margin: 0 0 10px;
-  font-family: var(--font-display);
-  font-size: clamp(1.22rem, 2vw, 1.52rem);
-  font-weight: 500;
-  line-height: 1.3;
-  color: var(--ink);
-}
-
-.note-text {
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.72;
-  color: var(--ink-2);
-}
-
-.note-signature {
-  margin-top: 18px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-}
-
-.signature-closing {
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 0.92rem;
-  color: var(--ink-muted);
-}
-
-.signature-name {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.signature-meta {
-  font-size: 0.76rem;
-  color: var(--gold-ink);
-  letter-spacing: 0.03em;
-}
 
 .site-footer {
   border-top: 1px solid var(--rule);
-  padding: 16px 0 28px;
+  padding: 18px 0 32px;
 }
 
 .footer-inner {
@@ -1877,7 +2034,7 @@ section[id] {
 
 .footer-colophon {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: var(--ink-muted);
 }
 
@@ -1885,15 +2042,15 @@ section[id] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
 }
 
 .footer-link,
 .footer-link-btn {
-  padding: 2px 0;
+  padding: 4px 0;
   border: 0;
   background: transparent;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 500;
   color: var(--ink-muted);
   text-decoration: none;
@@ -1904,7 +2061,7 @@ section[id] {
 
 .footer-link:hover,
 .footer-link-btn:hover {
-  color: var(--ink);
+  color: var(--wine);
   border-bottom-color: var(--gold-accent);
 }
 
@@ -1930,7 +2087,7 @@ section[id] {
 .dialog-surface {
   background-color: var(--paper);
   background-image: var(--cotton-grain-svg);
-  border: 1px solid rgba(158, 123, 71, 0.32);
+  border: 1px solid rgba(166, 130, 75, 0.34);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-dialog);
   display: flex;
@@ -1950,7 +2107,7 @@ section[id] {
 
 .dialog-kicker {
   margin: 0 0 3px;
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1966,9 +2123,9 @@ section[id] {
 }
 
 .dialog-close {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-xs);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--rule);
   background: transparent;
   color: var(--ink-muted);
@@ -1981,8 +2138,8 @@ section[id] {
 }
 
 .dialog-close:hover {
-  color: var(--ink);
-  border-color: var(--gold-accent);
+  color: var(--wine);
+  border-color: var(--wine-border);
 }
 
 .dialog-scroll-body {
@@ -1998,7 +2155,7 @@ section[id] {
 
 .dialog-field-label {
   margin: 4px 0 0;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 500;
   color: var(--ink-muted);
 }
@@ -2011,8 +2168,8 @@ section[id] {
 .share-url-row input {
   flex: 1 1 auto;
   min-width: 0;
-  padding: 9px 12px;
-  border-radius: var(--radius-xs);
+  padding: 9px 14px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--rule-strong);
   background: var(--paper-soft);
   color: var(--ink);
@@ -2037,7 +2194,7 @@ section[id] {
   background: var(--paper-soft);
   color: var(--ink-2);
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.83rem;
   line-height: 1.58;
   white-space: pre-wrap;
   word-break: break-word;
@@ -2061,7 +2218,7 @@ section[id] {
   margin: 0;
   padding: 8px 12px;
   border-radius: var(--radius-xs);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 500;
 }
 
@@ -2090,15 +2247,15 @@ section[id] {
 }
 
 .toast {
-  background: var(--btn-ink-bg);
-  color: var(--btn-ink-fg);
-  border: 1px solid rgba(158, 123, 71, 0.4);
-  padding: 10px 18px;
-  border-radius: var(--radius-xs);
+  background: var(--wine-deep);
+  color: var(--wine-ink-primary);
+  border: 1px solid var(--wine-rule);
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
   font-size: 0.84rem;
   font-weight: 500;
   text-align: center;
-  box-shadow: 0 14px 32px -12px rgba(27, 35, 48, 0.45);
+  box-shadow: 0 14px 32px -12px rgba(34, 12, 19, 0.52);
 }
 
 /* ==========================================================================
@@ -2111,9 +2268,10 @@ section[id] {
     grid-template-areas:
       'top'
       'meta'
+      'note-cue'
       'visual'
       'bottom';
-    gap: 18px;
+    gap: 14px;
     padding: 24px 20px 26px;
   }
 
@@ -2122,24 +2280,19 @@ section[id] {
   }
 
   .hero-top {
-    gap: 12px;
+    gap: 6px;
   }
 
   .hero-visual {
     width: 100%;
   }
 
-  .portrait-mat,
-  .portrait-caption {
-    max-width: 340px;
+  .portrait-frame {
+    max-width: 344px;
   }
 
-  .countdown-units-wrap {
-    align-items: flex-start;
-  }
-
-  .countdown-actions {
-    justify-content: flex-start;
+  .gratitude-letter::before {
+    inset: 8px;
   }
 
   .venue-stage {
@@ -2171,19 +2324,55 @@ section[id] {
     bottom: 4px;
   }
 
-  .hero-quick-meta {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-    padding: 14px 0;
+  .hero-academic-line {
+    flex-direction: column;
+    gap: 2px;
   }
 
-  .quick-meta-divider {
+  .hero-role-dot {
     display: none;
+  }
+
+  .hero-quick-meta {
+    padding: 12px 4px;
+    gap: 8px;
+  }
+
+  .hero-note-cue {
+    min-height: 44px;
+    padding: 8px 22px;
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 auto;
+    min-width: 140px;
+  }
+
+  .hero-utility-strip {
+    gap: 4px 14px;
+  }
+
+  .utility-control {
+    min-height: 44px;
+    padding: 6px 4px;
+  }
+
+  .gratitude-letter {
+    padding: 32px 20px 34px;
+  }
+
+  .note-signature {
+    align-items: flex-start;
+    text-align: left;
   }
 
   .ceremony-insert,
   .venue-sheet {
-    padding: 20px 18px 22px;
+    padding: 22px 18px 24px;
   }
 
   .programme-slot {
@@ -2221,6 +2410,10 @@ section[id] {
 
   .envelope-top-bar {
     width: 14px;
+  }
+
+  .hero-poster {
+    padding: 22px 16px 24px;
   }
 
   .countdown-grid {
