@@ -4,7 +4,8 @@
  * Progressive enhancement: if required DOM nodes are absent, setupEnvelope()
  * is a safe no-op and the underlying invitation remains fully usable.
  * Visual presentation and fold/card animations are owned by CSS via
- * body.envelope-active, body.invitation-open, and #envelope-cover.is-opening.
+ * body.envelope-active, body.envelope-opening, body.invitation-open, and
+ * #envelope-cover.is-opening / [data-envelope-phase].
  */
 
 export const ENVELOPE_OPEN_DURATION_MS = 1000;
@@ -177,6 +178,10 @@ export function setupEnvelope(options = {}) {
   // Snapshot non-owned DOM/ARIA state so restoration never clobbers prior state.
   const priorState = {
     coverHidden: Boolean(cover.hidden),
+    coverHadPhaseAttr: cover.hasAttribute('data-envelope-phase'),
+    coverPhaseAttr: cover.getAttribute('data-envelope-phase'),
+    coverDurationVar: cover.style?.getPropertyValue('--env-open-duration') || '',
+    bodyDurationVar: body.style?.getPropertyValue('--env-open-duration') || '',
     openBtnDisabled: Boolean(openBtn.disabled),
     shellHadAriaHidden: shell.hasAttribute('aria-hidden'),
     shellAriaHidden: shell.getAttribute('aria-hidden'),
@@ -187,8 +192,16 @@ export function setupEnvelope(options = {}) {
     addressingHadLengthAttr: addressingEl ? addressingEl.hasAttribute('data-recipient-length') : false,
     addressingLengthAttr: addressingEl ? addressingEl.getAttribute('data-recipient-length') : null,
     bodyHadEnvelopeActive: body.classList.contains('envelope-active'),
+    bodyHadEnvelopeOpening: body.classList.contains('envelope-opening'),
     bodyHadInvitationOpen: body.classList.contains('invitation-open'),
   };
+
+  if (cover.style) {
+    cover.style.setProperty('--env-open-duration', `${openDurationMs}ms`);
+  }
+  if (body.style) {
+    body.style.setProperty('--env-open-duration', `${openDurationMs}ms`);
+  }
 
   let state = 'closed';
   let openTimerId = null;
@@ -383,10 +396,11 @@ export function setupEnvelope(options = {}) {
     state = 'open';
 
     cover.classList.remove('is-opening');
+    cover.setAttribute('data-envelope-phase', 'open');
     cover.hidden = true;
     openBtn.disabled = priorState.openBtnDisabled;
 
-    body.classList.remove('envelope-active');
+    body.classList.remove('envelope-active', 'envelope-opening');
     body.classList.add('invitation-open');
     restoreShell();
 
@@ -408,12 +422,13 @@ export function setupEnvelope(options = {}) {
     state = 'closed';
 
     cover.classList.remove('is-opening');
+    cover.setAttribute('data-envelope-phase', 'closed');
     cover.hidden = false;
     openBtn.disabled = priorState.openBtnDisabled;
 
     restoreHeadingTabindex();
 
-    body.classList.remove('invitation-open');
+    body.classList.remove('invitation-open', 'envelope-opening');
     if (scroll) {
       body.classList.remove('envelope-active');
       scrollToTopSafely();
@@ -444,7 +459,11 @@ export function setupEnvelope(options = {}) {
     }
 
     openBtn.disabled = true;
+    // Keep #invitation-shell inert & aria-hidden while CSS coordinates the
+    // underlay reveal with the envelope cover crossfade.
+    cover.setAttribute('data-envelope-phase', 'opening');
     cover.classList.add('is-opening');
+    body.classList.add('envelope-opening');
     openTimerId = setTimeout(() => {
       finishOpen(false);
     }, openDurationMs);
@@ -491,6 +510,25 @@ export function setupEnvelope(options = {}) {
     }
 
     cover.classList.remove('is-opening');
+    if (priorState.coverHadPhaseAttr && priorState.coverPhaseAttr !== null) {
+      cover.setAttribute('data-envelope-phase', priorState.coverPhaseAttr);
+    } else {
+      cover.removeAttribute('data-envelope-phase');
+    }
+    if (cover.style) {
+      if (priorState.coverDurationVar) {
+        cover.style.setProperty('--env-open-duration', priorState.coverDurationVar);
+      } else {
+        cover.style.removeProperty('--env-open-duration');
+      }
+    }
+    if (body.style) {
+      if (priorState.bodyDurationVar) {
+        body.style.setProperty('--env-open-duration', priorState.bodyDurationVar);
+      } else {
+        body.style.removeProperty('--env-open-duration');
+      }
+    }
     cover.hidden = priorState.coverHidden;
     openBtn.disabled = priorState.openBtnDisabled;
     if (addressingEl) {
@@ -504,6 +542,7 @@ export function setupEnvelope(options = {}) {
     restoreShell();
 
     body.classList.toggle('envelope-active', priorState.bodyHadEnvelopeActive);
+    body.classList.toggle('envelope-opening', priorState.bodyHadEnvelopeOpening);
     body.classList.toggle('invitation-open', priorState.bodyHadInvitationOpen);
 
     if (activeControllers.get(cover) === controller) {

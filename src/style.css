@@ -1,39 +1,85 @@
 /* ==========================================================================
-   Bold FPT Graduation Invitation + Animated Envelope — Trần Tuấn Kiệt · 2026
-   Interactive Orange/Gold Folded Envelope · Near-Black Charcoal Canvas
-   Rich FPT Orange Focal Blocks · Warm-White Ink · Be Vietnam Pro Typography
+   Warm Copper & Champagne Graduation Invitation — Trần Tuấn Kiệt · 2026
+   Satin Paper Folded Envelope · Warm Cocoa Ink Canvas · Restrained Copper
+   Warm Ivory Ink · Champagne Hairline Accents · Be Vietnam Pro Typography
    ========================================================================== */
 
 :root {
-  /* Charcoal & Obsidian Surfaces */
-  --canvas: #0b0b0d;
-  --surface: #121216;
-  --surface-raised: #18181e;
-  --surface-deep: #070709;
+  /* Warm Cocoa & Ink Surfaces */
+  --canvas: #191514;
+  --surface: #211b19;
+  --surface-raised: #2a2320;
+  --surface-deep: #13100f;
+  --masthead-bg: rgba(25, 21, 20, 0.88);
+  --backdrop-scrim: rgba(14, 11, 10, 0.78);
 
-  /* Warm-White Ink Hierarchy (WCAG AAA on Charcoal) */
-  --ink: #faf6f0;
-  --ink-2: #d7d1c8;
-  --ink-muted: #a6a097;
+  /* Warm Ivory Ink Hierarchy (WCAG AAA on Warm Ink) */
+  --ink: #f5eee5;
+  --ink-2: #ddd2c5;
+  --ink-muted: #b2a396;
 
-  /* Authentic FPT Orange System */
-  --fpt-orange: #f36523;
-  --fpt-orange-bright: #ff7936;
-  --fpt-orange-deep: #d44d10;
-  --fpt-orange-glow: rgba(243, 101, 35, 0.24);
-  --fpt-orange-tint: rgba(243, 101, 35, 0.12);
-  --on-orange: #0b0b0d;
+  /* Restrained Warm Copper System (FPT Cue, Contrast-Safe) */
+  --copper: #cf7e44;
+  --copper-bright: #df9660;
+  --copper-deep: #ad6232;
+  --copper-band-start: #d88d56;
+  --copper-band-end: #c2733d;
+  --copper-tint: rgba(207, 126, 68, 0.14);
+  --copper-border: rgba(207, 126, 68, 0.42);
+  --copper-line: rgba(223, 150, 96, 0.45);
+  --on-copper: #191514;
+  --on-copper-muted: rgba(25, 21, 20, 0.84);
+  --on-copper-soft: rgba(25, 21, 20, 0.6);
+  --on-copper-surface: rgba(25, 21, 20, 0.11);
+  --on-copper-border: rgba(25, 21, 20, 0.18);
+  --on-copper-border-strong: rgba(25, 21, 20, 0.46);
 
-  /* Restrained Gold Accent */
-  --gold: #e5bc6e;
-  --gold-bright: #fce3a1;
-  --gold-line: rgba(229, 188, 110, 0.4);
-  --gold-faint: rgba(229, 188, 110, 0.14);
+  /* Champagne Gold Accent */
+  --champagne: #e7c898;
+  --champagne-bright: #f4dfbc;
+  --champagne-deep: #b8915a;
+  --champagne-line: rgba(231, 200, 152, 0.36);
+  --champagne-faint: rgba(231, 200, 152, 0.12);
+
+  /* Warm Satin Paper Envelope Tokens */
+  --env-stage-bg: #151110;
+  --env-interior-top: #37251d;
+  --env-interior-bottom: #211714;
+  --env-card-top: #26201d;
+  --env-card-bottom: #191514;
+  --env-paper-left-start: #eadbc7;
+  --env-paper-left-end: #d9c4aa;
+  --env-paper-right-start: #efe2cf;
+  --env-paper-right-end: #ddc8af;
+  --env-paper-bottom-top: #f7efe2;
+  --env-paper-bottom-mid: #ede0ce;
+  --env-paper-bottom-end: #e2d1bc;
+  --env-paper-flap-top: #f8f1e6;
+  --env-paper-flap-mid: #eee1cf;
+  --env-paper-flap-edge: #dfccb4;
+  --env-paper-flap-back-top: #cdb79d;
+  --env-paper-flap-back-end: #e2d1bc;
+  --env-trim-pocket: rgba(173, 123, 76, 0.4);
+  --env-trim-flap: rgba(173, 123, 76, 0.48);
+  --env-ink: #1e1816;
+  --env-ink-2: #3a302b;
+  --env-ink-muted: #584a42;
+  --env-rule: rgba(30, 24, 22, 0.16);
+  --env-seal-ring-1: #f3ddba;
+  --env-seal-ring-2: #d3a66c;
+  --env-seal-ring-3: #9e703f;
+  --env-seal-core-1: #342924;
+  --env-seal-core-2: #1c1614;
+
+  /* Motion Timing & Easing */
+  --env-open-duration: 1000ms;
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft-fade: cubic-bezier(0.32, 0, 0.2, 1);
 
   /* Crisp Architectural Hairlines */
-  --rule: rgba(250, 246, 240, 0.12);
-  --rule-strong: rgba(250, 246, 240, 0.24);
-  --rule-faint: rgba(250, 246, 240, 0.06);
+  --rule: rgba(245, 238, 229, 0.12);
+  --rule-strong: rgba(245, 238, 229, 0.24);
+  --rule-faint: rgba(245, 238, 229, 0.06);
 
   /* Semantic Feedback on Dark Surfaces (WCAG AA+) */
   --ok-ink: #86efac;
@@ -42,9 +88,9 @@
   --err-ink: #fca5a5;
   --err-bg: rgba(153, 27, 27, 0.3);
   --err-border: rgba(252, 165, 165, 0.36);
-  --warn-ink: #f7d58b;
-  --warn-bg: rgba(229, 188, 110, 0.12);
-  --warn-border: rgba(229, 188, 110, 0.36);
+  --warn-ink: #f3d7a4;
+  --warn-bg: rgba(231, 200, 152, 0.12);
+  --warn-border: rgba(231, 200, 152, 0.34);
 
   /* Strong Vietnamese Sans Typography */
   --font-display: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -56,8 +102,12 @@
   --radius-md: 12px;
   --radius-lg: 16px;
 
-  --shadow-poster: 0 28px 64px -24px rgba(0, 0, 0, 0.78);
-  --shadow-dialog: 0 36px 84px -18px rgba(0, 0, 0, 0.85);
+  /* Restrained Grounding Shadows */
+  --shadow-poster: 0 24px 52px -24px rgba(10, 7, 6, 0.62);
+  --shadow-dialog: 0 32px 72px -20px rgba(10, 7, 6, 0.72);
+  --shadow-envelope: 0 28px 60px -22px rgba(10, 7, 6, 0.68);
+  --shadow-card: 0 18px 38px -16px rgba(10, 7, 6, 0.56);
+  --shadow-btn: 0 10px 22px -12px rgba(10, 7, 6, 0.52);
 
   --container: 1180px;
   --gutter: clamp(18px, 4vw, 48px);
@@ -65,12 +115,18 @@
 
 /* Subtle Accent Calibration by Incoming Invitation Template */
 body[data-template='formal'] {
-  --fpt-orange: #e85c1b;
-  --gold: #ebd094;
+  --copper: #c47642;
+  --copper-bright: #d9915d;
+  --copper-band-start: #cf844e;
+  --copper-band-end: #be703b;
+  --champagne: #ebd3a6;
 }
 
 body[data-template='family'] {
-  --fpt-orange: #f56c2a;
+  --copper: #d48349;
+  --copper-bright: #e39a65;
+  --copper-band-start: #dc925b;
+  --copper-band-end: #c6763f;
 }
 
 *,
@@ -104,22 +160,50 @@ body.envelope-active {
 
 body.envelope-active .invitation-shell {
   visibility: hidden;
+  opacity: 0;
   pointer-events: none;
+}
+
+/* Reveal the underlying invitation visually during the final crossfade while
+   #invitation-shell stays inert & aria-hidden until completion. */
+body.envelope-active.envelope-opening .invitation-shell {
+  visibility: visible;
+  pointer-events: none;
+  animation: invitationUnderlayOpacity
+    calc(var(--env-open-duration, 1000ms) * 0.48)
+    var(--ease-out-quint)
+    calc(var(--env-open-duration, 1000ms) * 0.48)
+    both;
+}
+
+body.envelope-active.envelope-opening .invitation-shell > main {
+  animation: invitationUnderlayGlide
+    calc(var(--env-open-duration, 1000ms) * 0.5)
+    var(--ease-out-quint)
+    calc(var(--env-open-duration, 1000ms) * 0.48)
+    both;
 }
 
 body.invitation-open .invitation-shell {
   visibility: visible;
-  animation: invitationReveal 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  opacity: 1;
 }
 
-@keyframes invitationReveal {
+@keyframes invitationUnderlayOpacity {
   from {
     opacity: 0;
-    transform: translateY(10px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+  }
+}
+
+@keyframes invitationUnderlayGlide {
+  from {
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -142,7 +226,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2.5px solid var(--fpt-orange-bright);
+  outline: 2.5px solid var(--champagne-bright);
   outline-offset: 3px;
 }
 
@@ -160,8 +244,8 @@ textarea {
   top: 0;
   z-index: 200;
   padding: 12px 18px;
-  background: var(--fpt-orange);
-  color: var(--on-orange);
+  background: var(--copper);
+  color: var(--on-copper);
   font-weight: 700;
   text-decoration: none;
   border-radius: var(--radius-xs);
@@ -189,7 +273,7 @@ section[id] {
 }
 
 /* ==========================================================================
-   INTERACTIVE ANIMATED FPT ORANGE/GOLD ENVELOPE COVER
+   INTERACTIVE WARM SATIN PAPER ENVELOPE COVER
    ========================================================================== */
 
 .envelope-cover {
@@ -201,19 +285,17 @@ section[id] {
   justify-content: center;
   padding: clamp(20px, 4vw, 40px) clamp(16px, 4vw, 32px);
   background:
-    radial-gradient(ellipse 72% 62% at 50% 42%, rgba(243, 101, 35, 0.24) 0%, rgba(229, 188, 110, 0.07) 36%, rgba(11, 11, 13, 0) 72%),
-    radial-gradient(circle at 18% 85%, rgba(243, 101, 35, 0.1) 0%, transparent 45%),
-    #08080a;
+    radial-gradient(ellipse 68% 58% at 50% 42%, rgba(207, 126, 68, 0.13) 0%, rgba(231, 200, 152, 0.05) 38%, rgba(21, 17, 16, 0) 72%),
+    radial-gradient(circle at 18% 86%, rgba(207, 126, 68, 0.06) 0%, transparent 45%),
+    var(--env-stage-bg);
   overflow-y: auto;
-  transition: opacity 380ms ease;
 }
 
 .envelope-backdrop-glow {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 48%, rgba(255, 131, 59, 0.16) 0%, transparent 48%);
-  transition: opacity 420ms ease, transform 600ms ease;
+  background: radial-gradient(circle at 50% 48%, rgba(231, 200, 152, 0.08) 0%, transparent 50%);
 }
 
 .envelope-stage {
@@ -235,20 +317,19 @@ section[id] {
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--champagne);
   text-align: center;
-  transition: opacity 260ms ease, transform 320ms ease;
 }
 
 .envelope-top-bar {
   width: 24px;
   height: 1.5px;
-  background: linear-gradient(90deg, transparent, var(--gold));
+  background: linear-gradient(90deg, transparent, var(--champagne));
   flex-shrink: 0;
 }
 
 .envelope-top-mark .envelope-top-bar:last-child {
-  background: linear-gradient(90deg, var(--gold), transparent);
+  background: linear-gradient(90deg, var(--champagne), transparent);
 }
 
 .envelope-scene {
@@ -273,29 +354,26 @@ section[id] {
   justify-content: flex-end;
   align-items: center;
   padding: calc(var(--env-seal-top) + var(--env-seal-size) * 0.5 + var(--env-seal-clearance)) 22px 18px;
-  transition:
-    transform 620ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 360ms ease;
+  transition: transform 280ms var(--ease-out-quint);
 }
 
-.envelope-scene:hover .envelope-body {
-  transform: translateY(-4px);
+/* Hover lift only while idle/closed so hover never conflicts with open motion */
+.envelope-cover:not(.is-opening):not([data-envelope-phase='opening']) .envelope-scene:hover .envelope-body {
+  transform: translate3d(0, -3px, 0);
 }
 
-/* Deep interior lining */
+/* Deep warm espresso interior lining */
 .envelope-back {
   position: absolute;
   inset: 0;
   border-radius: 14px;
-  background: linear-gradient(180deg, #561f09 0%, #2a0e05 100%);
-  border: 1px solid rgba(229, 188, 110, 0.36);
-  box-shadow:
-    0 34px 76px -18px rgba(0, 0, 0, 0.86),
-    0 14px 36px -14px rgba(243, 101, 35, 0.38);
+  background: linear-gradient(180deg, var(--env-interior-top) 0%, var(--env-interior-bottom) 100%);
+  border: 1px solid var(--champagne-line);
+  box-shadow: var(--shadow-envelope);
   z-index: 1;
 }
 
-/* Inner invitation card peeking out & gliding up on open */
+/* Inner dark ink invitation card rising from satin pocket */
 .envelope-letter-peek {
   position: absolute;
   left: 6%;
@@ -304,19 +382,16 @@ section[id] {
   bottom: 10%;
   z-index: 2;
   border-radius: 10px;
-  background: linear-gradient(180deg, #17171d 0%, #0e0e12 100%);
-  border: 1px solid rgba(229, 188, 110, 0.45);
-  border-top: 4px solid var(--fpt-orange);
-  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.72);
+  background: linear-gradient(180deg, var(--env-card-top) 0%, var(--env-card-bottom) 100%);
+  border: 1px solid var(--champagne-line);
+  border-top: 3px solid var(--copper);
+  box-shadow: var(--shadow-card);
   display: flex;
   align-items: flex-start;
   justify-content: center;
   padding: 20px 22px;
-  transform: translateY(10%);
-  opacity: 0.96;
-  transition:
-    transform 600ms cubic-bezier(0.22, 1, 0.36, 1) 180ms,
-    opacity 360ms ease;
+  transform: translate3d(0, 8%, 0);
+  opacity: 0.98;
 }
 
 .letter-peek-inner {
@@ -332,7 +407,7 @@ section[id] {
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--fpt-orange-bright);
+  color: var(--copper-bright);
 }
 
 .letter-peek-name {
@@ -347,10 +422,10 @@ section[id] {
 .letter-peek-meta {
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--gold);
+  color: var(--champagne);
 }
 
-/* Folded front paper pocket */
+/* Folded warm satin paper pocket */
 .envelope-pocket {
   position: absolute;
   inset: 0;
@@ -358,6 +433,20 @@ section[id] {
   border-radius: 14px;
   overflow: hidden;
   pointer-events: none;
+}
+
+/* Soft paper crease shadow cast beneath the closed top flap (fades via opacity, zero filter animation) */
+.envelope-pocket::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--env-flap-h) + 5px);
+  z-index: 4;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(180deg, rgba(25, 21, 20, 0.02) 0%, rgba(25, 21, 20, 0.13) 100%);
+  opacity: 1;
 }
 
 .envelope-fold-left,
@@ -369,18 +458,22 @@ section[id] {
 
 .envelope-fold-left {
   clip-path: polygon(0 0, 52% var(--env-fold-mid), 0 100%);
-  background: linear-gradient(135deg, #ee601d 0%, #c9450b 100%);
+  background: linear-gradient(135deg, var(--env-paper-left-start) 0%, var(--env-paper-left-end) 100%);
 }
 
 .envelope-fold-right {
   clip-path: polygon(100% 0, 48% var(--env-fold-mid), 100% 100%);
-  background: linear-gradient(225deg, #f76d29 0%, #ce480c 100%);
+  background: linear-gradient(225deg, var(--env-paper-right-start) 0%, var(--env-paper-right-end) 100%);
 }
 
 .envelope-fold-bottom {
   clip-path: polygon(0 100%, 50% var(--env-fold-apex), 100% 100%);
-  background: linear-gradient(180deg, #ff7e3a 0%, #eb5917 58%, #cb450b 100%);
-  filter: drop-shadow(0 -8px 16px rgba(11, 11, 13, 0.36));
+  background: linear-gradient(
+    180deg,
+    var(--env-paper-bottom-top) 0%,
+    var(--env-paper-bottom-mid) 60%,
+    var(--env-paper-bottom-end) 100%
+  );
 }
 
 .envelope-pocket-trim {
@@ -393,7 +486,11 @@ section[id] {
   display: block;
 }
 
-/* Top triangular flap */
+.envelope-trim-path {
+  stroke: var(--env-trim-pocket);
+}
+
+/* Top triangular satin flap with interior back face */
 .envelope-flap-wrap {
   position: absolute;
   top: 0;
@@ -403,10 +500,22 @@ section[id] {
   z-index: 5;
   transform-origin: top center;
   transform-style: preserve-3d;
-  filter: drop-shadow(0 14px 20px rgba(11, 11, 13, 0.44));
-  transition:
-    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 420ms ease;
+}
+
+.envelope-flap-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(
+    180deg,
+    var(--env-paper-flap-back-end) 0%,
+    var(--env-paper-flap-back-top) 100%
+  );
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
 }
 
 .envelope-flap {
@@ -416,7 +525,13 @@ section[id] {
   border-top-left-radius: 14px;
   border-top-right-radius: 14px;
   clip-path: polygon(0 0, 100% 0, 50% 100%);
-  background: linear-gradient(175deg, #ff8942 0%, #f36523 54%, #d64b0d 100%);
+  background: linear-gradient(
+    176deg,
+    var(--env-paper-flap-top) 0%,
+    var(--env-paper-flap-mid) 56%,
+    var(--env-paper-flap-edge) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 252, 246, 0.72);
   backface-visibility: hidden;
 }
 
@@ -428,17 +543,18 @@ section[id] {
   display: block;
 }
 
-/* Raised Embossed Gold & Charcoal Seal */
+.envelope-flap-trim-path {
+  stroke: var(--env-trim-flap);
+}
+
+/* Embossed Champagne & Warm Ink Graduation Seal */
 .envelope-seal {
   position: absolute;
   top: var(--env-seal-top);
   left: 50%;
   z-index: 6;
-  transform: translate(-50%, -50%);
+  transform: translate3d(-50%, -50%, 0);
   pointer-events: none;
-  transition:
-    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 260ms ease;
 }
 
 .seal-ring {
@@ -449,10 +565,13 @@ section[id] {
   height: var(--env-seal-size);
   border-radius: 50%;
   padding: 4px;
-  background: linear-gradient(145deg, #fce3a1 0%, #dca64b 52%, #9a691c 100%);
-  box-shadow:
-    0 12px 26px -6px rgba(0, 0, 0, 0.7),
-    0 0 0 3px rgba(243, 101, 35, 0.34);
+  background: linear-gradient(
+    145deg,
+    var(--env-seal-ring-1) 0%,
+    var(--env-seal-ring-2) 52%,
+    var(--env-seal-ring-3) 100%
+  );
+  box-shadow: 0 10px 22px -6px rgba(20, 15, 13, 0.36);
 }
 
 .seal-core {
@@ -463,20 +582,32 @@ section[id] {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #25252e 0%, #0d0d11 76%);
-  border: 1px solid rgba(252, 227, 161, 0.42);
+  background: radial-gradient(circle at 34% 30%, var(--env-seal-core-1) 0%, var(--env-seal-core-2) 78%);
+  border: 1px solid rgba(231, 200, 152, 0.42);
   gap: 1px;
+}
+
+.seal-cap-top {
+  fill: var(--copper-bright);
+}
+
+.seal-cap-base {
+  fill: var(--ink);
+}
+
+.seal-cap-tassel {
+  stroke: var(--champagne);
 }
 
 .seal-year {
   font-size: 0.62rem;
   font-weight: 900;
   letter-spacing: 0.14em;
-  color: var(--gold-bright);
+  color: var(--champagne-bright);
   line-height: 1;
 }
 
-/* Direct Enveloped Addressing Typography (Stationery Text Directly on Orange Fold) */
+/* Direct Stationery Addressing Typography (Dark Warm Ink on Light Satin Paper) */
 .envelope-addressing {
   position: relative;
   z-index: 4;
@@ -484,8 +615,7 @@ section[id] {
   max-width: 472px;
   padding: 10px 10px 4px;
   text-align: center;
-  border-top: 1px solid rgba(11, 11, 13, 0.22);
-  transition: opacity 280ms ease, transform 340ms ease;
+  border-top: 1px solid var(--env-rule);
 }
 
 .envelope-to-line {
@@ -501,14 +631,14 @@ section[id] {
 .envelope-salutation {
   font-size: 0.88rem;
   font-weight: 500;
-  color: rgba(11, 11, 13, 0.78);
+  color: var(--env-ink-muted);
 }
 
 .envelope-recipient {
   font-size: clamp(1.16rem, 2.5vw, 1.42rem);
   font-weight: 900;
   letter-spacing: -0.02em;
-  color: #0b0b0d;
+  color: var(--env-ink);
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
@@ -542,7 +672,7 @@ section[id] {
   font-family: var(--font-display);
   font-size: clamp(0.82rem, 1.45vw, 0.9rem);
   font-weight: 600;
-  color: rgba(11, 11, 13, 0.88);
+  color: var(--env-ink-2);
   line-height: 1.35;
 }
 
@@ -550,17 +680,16 @@ section[id] {
   margin: 3px 0 0;
   font-size: 0.75rem;
   font-weight: 500;
-  color: rgba(11, 11, 13, 0.74);
+  color: var(--env-ink-muted);
   letter-spacing: 0.015em;
 }
 
-/* Primary Accessible Native Open Button */
+/* Primary Accessible Native Open Button (Clean Warm Copper, Restrained Shadow) */
 .envelope-cta-wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  transition: opacity 260ms ease, transform 300ms ease;
 }
 
 .envelope-open-btn {
@@ -571,32 +700,27 @@ section[id] {
   min-height: 52px;
   padding: 13px 32px;
   border-radius: 999px;
-  border: 1.5px solid var(--gold-bright);
-  background: linear-gradient(135deg, #ff7e38 0%, var(--fpt-orange) 100%);
-  color: var(--on-orange);
+  border: 1px solid transparent;
+  background: var(--copper);
+  color: var(--on-copper);
   font-family: var(--font-display);
   font-size: 0.98rem;
   font-weight: 800;
   letter-spacing: 0.02em;
   cursor: pointer;
-  box-shadow:
-    0 16px 36px -12px rgba(243, 101, 35, 0.72),
-    0 0 0 1px rgba(11, 11, 13, 0.28) inset;
+  box-shadow: var(--shadow-btn);
   transition:
-    transform 160ms ease,
-    box-shadow 180ms ease,
-    background-color 160ms ease;
+    transform 180ms var(--ease-out-quint),
+    background-color 180ms ease;
 }
 
-.envelope-open-btn:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 20px 42px -10px rgba(255, 126, 56, 0.85),
-    0 0 0 1px rgba(11, 11, 13, 0.2) inset;
+.envelope-open-btn:hover:not(:disabled) {
+  background: var(--copper-bright);
+  transform: translate3d(0, -1px, 0);
 }
 
 .envelope-open-btn:focus-visible {
-  outline: 2px solid var(--gold-bright);
+  outline: 2.5px solid var(--champagne-bright);
   outline-offset: 4px;
 }
 
@@ -609,53 +733,169 @@ section[id] {
 }
 
 /* ==========================================================================
-   ENVELOPE OPENING ANIMATION SEQUENCE (~1000ms GPU Transforms + Opacity)
+   COORDINATED ENVELOPE OPENING SEQUENCE (~1000ms, Transform + Opacity Only)
    Triggered by #envelope-cover.is-opening or [data-envelope-phase='opening']
+   Synced with body.envelope-opening underlay reveal and JS ENVELOPE_OPEN_DURATION_MS
    ========================================================================== */
 
 .envelope-cover.is-opening,
 .envelope-cover[data-envelope-phase='opening'] {
   pointer-events: none;
-  animation: envelopeCoverFadeOut 360ms ease 640ms forwards;
+  animation: envelopeCoverFadeOut
+    calc(var(--env-open-duration, 1000ms) * 0.46)
+    var(--ease-soft-fade)
+    calc(var(--env-open-duration, 1000ms) * 0.52)
+    forwards;
+}
+
+.envelope-cover.is-opening .envelope-pocket::before,
+.envelope-cover[data-envelope-phase='opening'] .envelope-pocket::before {
+  animation: envelopeShadowFade
+    calc(var(--env-open-duration, 1000ms) * 0.22)
+    ease-out
+    forwards;
 }
 
 .envelope-cover.is-opening .envelope-flap-wrap,
 .envelope-cover[data-envelope-phase='opening'] .envelope-flap-wrap {
-  z-index: 1;
-  transform: rotateX(-176deg);
-  filter: drop-shadow(0 2px 6px rgba(11, 11, 13, 0.2));
+  animation: envelopeFlapLift
+    calc(var(--env-open-duration, 1000ms) * 0.44)
+    forwards;
 }
 
 .envelope-cover.is-opening .envelope-seal,
 .envelope-cover[data-envelope-phase='opening'] .envelope-seal {
-  transform: translate(-50%, -130%) scale(0.76);
-  opacity: 0;
+  animation: envelopeSealRelease
+    calc(var(--env-open-duration, 1000ms) * 0.26)
+    var(--ease-out-quint)
+    forwards;
 }
 
 .envelope-cover.is-opening .envelope-letter-peek,
 .envelope-cover[data-envelope-phase='opening'] .envelope-letter-peek {
-  z-index: 2;
-  transform: translateY(-58%) scale(1.02);
-  box-shadow: 0 28px 60px -14px rgba(0, 0, 0, 0.85);
+  animation: envelopeCardEmerge
+    calc(var(--env-open-duration, 1000ms) * 0.52)
+    var(--ease-out-quint)
+    calc(var(--env-open-duration, 1000ms) * 0.17)
+    both;
 }
 
 .envelope-cover.is-opening .envelope-addressing,
 .envelope-cover[data-envelope-phase='opening'] .envelope-addressing {
-  opacity: 0;
-  transform: translateY(10px);
+  animation: envelopeTextSettle
+    calc(var(--env-open-duration, 1000ms) * 0.24)
+    var(--ease-out-quint)
+    calc(var(--env-open-duration, 1000ms) * 0.04)
+    forwards;
 }
 
 .envelope-cover.is-opening .envelope-top-mark,
-.envelope-cover[data-envelope-phase='opening'] .envelope-top-mark,
+.envelope-cover[data-envelope-phase='opening'] .envelope-top-mark {
+  animation: envelopeTopMarkExit
+    calc(var(--env-open-duration, 1000ms) * 0.24)
+    var(--ease-out-quint)
+    forwards;
+}
+
 .envelope-cover.is-opening .envelope-cta-wrap,
 .envelope-cover[data-envelope-phase='opening'] .envelope-cta-wrap {
-  opacity: 0;
-  transform: translateY(8px);
+  animation: envelopeTextSettle
+    calc(var(--env-open-duration, 1000ms) * 0.24)
+    var(--ease-out-quint)
+    forwards;
 }
 
 .envelope-cover.is-opening .envelope-body,
 .envelope-cover[data-envelope-phase='opening'] .envelope-body {
-  transform: translateY(22px) scale(1.03);
+  transition: none;
+  animation: envelopeBodySettle
+    calc(var(--env-open-duration, 1000ms) * 0.52)
+    var(--ease-out-quint)
+    calc(var(--env-open-duration, 1000ms) * 0.24)
+    forwards;
+}
+
+/* Smooth continuous flap lift; z-index transitions only when flap is edge-on (-90deg) */
+@keyframes envelopeFlapLift {
+  0% {
+    transform: rotateX(0deg);
+    z-index: 5;
+    animation-timing-function: cubic-bezier(0.38, 0, 0.82, 0.55);
+  }
+  46% {
+    transform: rotateX(-90deg);
+    z-index: 5;
+    animation-timing-function: linear;
+  }
+  47% {
+    transform: rotateX(-92deg);
+    z-index: 1;
+    animation-timing-function: cubic-bezier(0.18, 0.45, 0.28, 1);
+  }
+  100% {
+    transform: rotateX(-174deg);
+    z-index: 1;
+  }
+}
+
+@keyframes envelopeShadowFade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes envelopeSealRelease {
+  from {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(-50%, -84%, 0) scale(0.86);
+  }
+}
+
+@keyframes envelopeCardEmerge {
+  from {
+    transform: translate3d(0, 8%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(0, -44%, 0) scale(1.015);
+  }
+}
+
+@keyframes envelopeTopMarkExit {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes envelopeTextSettle {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+}
+
+@keyframes envelopeBodySettle {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(0, 14px, 0) scale(1.015);
+  }
 }
 
 @keyframes envelopeCoverFadeOut {
@@ -691,7 +931,6 @@ section[id] {
     background-color 160ms ease,
     border-color 160ms ease,
     color 160ms ease,
-    box-shadow 160ms ease,
     transform 120ms ease;
 }
 
@@ -706,30 +945,29 @@ section[id] {
   pointer-events: none;
 }
 
-/* Primary FPT Orange Button — Near-Black Ink (>6.2:1 WCAG AA+) */
+/* Primary Warm Copper Button — Warm Ink Label (>5.8:1 WCAG AA+) */
 .btn-primary {
-  background: var(--fpt-orange);
-  color: var(--on-orange);
-  border-color: var(--fpt-orange);
-  box-shadow: 0 12px 28px -14px rgba(243, 101, 35, 0.72);
+  background: var(--copper);
+  color: var(--on-copper);
+  border-color: var(--copper);
+  box-shadow: var(--shadow-btn);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--fpt-orange-bright);
-  border-color: var(--fpt-orange-bright);
-  box-shadow: 0 14px 32px -12px rgba(255, 121, 54, 0.78);
+  background: var(--copper-bright);
+  border-color: var(--copper-bright);
 }
 
 /* Secondary High-Contrast Outline Button on Dark Canvas */
 .btn-outline {
-  background: rgba(250, 246, 240, 0.04);
+  background: rgba(245, 238, 229, 0.04);
   color: var(--ink);
   border-color: var(--rule-strong);
 }
 
 .btn-outline:hover:not(:disabled) {
-  background: rgba(250, 246, 240, 0.1);
-  border-color: var(--fpt-orange-bright);
+  background: rgba(245, 238, 229, 0.09);
+  border-color: var(--copper-bright);
   color: var(--ink);
 }
 
@@ -741,7 +979,7 @@ section[id] {
 }
 
 .btn-ghost:hover:not(:disabled) {
-  background: rgba(250, 246, 240, 0.08);
+  background: rgba(245, 238, 229, 0.08);
   color: var(--ink);
 }
 
@@ -759,18 +997,18 @@ section[id] {
   padding: 6px 2px;
   border: none;
   background: none;
-  color: var(--fpt-orange-bright);
+  color: var(--copper-bright);
   font-size: 0.89rem;
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: rgba(255, 121, 54, 0.45);
+  text-decoration-color: var(--copper-line);
   text-underline-offset: 4px;
   cursor: pointer;
   transition: color 150ms ease, text-decoration-color 150ms ease;
 }
 
 .inline-link:hover {
-  color: var(--gold);
+  color: var(--champagne);
   text-decoration-color: currentColor;
 }
 
@@ -787,14 +1025,14 @@ section[id] {
 }
 
 /* ==========================================================================
-   Minimal Dark Navigation Masthead
+   Minimal Warm Ink Navigation Masthead
    ========================================================================== */
 
 .masthead {
   position: sticky;
   top: 0;
   z-index: 60;
-  background: rgba(11, 11, 13, 0.88);
+  background: var(--masthead-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--rule);
@@ -822,7 +1060,7 @@ section[id] {
   width: 10px;
   height: 20px;
   border-radius: 2px;
-  background: var(--fpt-orange);
+  background: var(--copper);
   flex-shrink: 0;
 }
 
@@ -836,7 +1074,7 @@ section[id] {
 }
 
 .brand-sep {
-  color: var(--gold);
+  color: var(--champagne);
   font-weight: 700;
   opacity: 0.72;
 }
@@ -845,7 +1083,7 @@ section[id] {
   font-size: 0.84rem;
   font-weight: 800;
   letter-spacing: 0.12em;
-  color: var(--fpt-orange-bright);
+  color: var(--copper-bright);
 }
 
 .masthead-nav {
@@ -874,7 +1112,7 @@ section[id] {
   right: 0;
   bottom: 10px;
   height: 2px;
-  background: var(--fpt-orange);
+  background: var(--copper);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 180ms ease;
@@ -905,19 +1143,19 @@ section[id] {
 }
 
 .envelope-return-btn svg {
-  color: var(--fpt-orange-bright);
+  color: var(--copper-bright);
   flex-shrink: 0;
 }
 
 /* ==========================================================================
-   SECTION 1: ASYMMETRIC BOLD FPT GRADUATION POSTER HERO
+   SECTION 1: ASYMMETRIC WARM COPPER GRADUATION POSTER HERO
    ========================================================================== */
 
 .hero {
   position: relative;
   background:
-    radial-gradient(ellipse 52% 62% at 84% 46%, rgba(243, 101, 35, 0.2) 0%, transparent 68%),
-    radial-gradient(ellipse 36% 40% at 14% 16%, rgba(229, 188, 110, 0.06) 0%, transparent 62%),
+    radial-gradient(ellipse 50% 60% at 84% 46%, rgba(207, 126, 68, 0.14) 0%, transparent 68%),
+    radial-gradient(ellipse 36% 40% at 14% 16%, rgba(231, 200, 152, 0.05) 0%, transparent 62%),
     var(--canvas);
   padding-block: clamp(36px, 4.8vw, 64px) clamp(48px, 6vw, 84px);
 }
@@ -948,14 +1186,14 @@ section[id] {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--fpt-orange-bright);
+  color: var(--copper-bright);
 }
 
 .eyebrow-bar {
   width: 26px;
   height: 3px;
   border-radius: 1px;
-  background: var(--fpt-orange);
+  background: var(--copper);
   flex-shrink: 0;
 }
 
@@ -977,7 +1215,7 @@ section[id] {
 .salutation-recipient {
   font-size: clamp(1.12rem, 1.7vw, 1.36rem);
   font-weight: 700;
-  color: var(--gold);
+  color: var(--champagne);
   overflow-wrap: anywhere;
 }
 
@@ -1001,7 +1239,7 @@ section[id] {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--fpt-orange);
+  background: var(--copper);
 }
 
 .hero-name {
@@ -1022,7 +1260,7 @@ section[id] {
   gap: 10px;
   font-size: clamp(0.98rem, 1.28vw, 1.1rem);
   font-weight: 600;
-  color: var(--fpt-orange-bright);
+  color: var(--copper-bright);
   letter-spacing: -0.005em;
 }
 
@@ -1071,7 +1309,7 @@ section[id] {
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--fpt-orange-bright);
+  color: var(--copper-bright);
 }
 
 .quick-meta-value {
@@ -1083,7 +1321,7 @@ section[id] {
 
 .quick-meta-tz {
   font-weight: 600;
-  color: var(--gold);
+  color: var(--champagne);
   font-size: 0.84rem;
   white-space: nowrap;
 }
@@ -1140,15 +1378,15 @@ section[id] {
 }
 
 .utility-control:hover {
-  color: var(--fpt-orange-bright);
+  color: var(--copper-bright);
 }
 
 .utility-control:hover span {
-  text-decoration-color: var(--fpt-orange-bright);
+  text-decoration-color: var(--copper-bright);
 }
 
 .utility-icon {
-  color: var(--fpt-orange-bright);
+  color: var(--copper-bright);
   flex-shrink: 0;
 }
 
@@ -1156,10 +1394,10 @@ section[id] {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: var(--gold-line);
+  background: var(--champagne-line);
 }
 
-/* Substantial Portrait Integrated with Orange Poster Art Direction (Zero CSS Filters/Transforms) */
+/* Substantial Portrait Integrated with Warm Copper Poster Art Direction (Zero CSS Filters/Transforms) */
 .hero-visual {
   margin: 0;
   min-width: 0;
@@ -1182,7 +1420,7 @@ section[id] {
   bottom: 0;
   left: 26px;
   border-radius: var(--radius-md);
-  background: linear-gradient(155deg, var(--fpt-orange) 0%, #c9460c 100%);
+  background: linear-gradient(155deg, var(--copper) 0%, var(--copper-deep) 100%);
   overflow: hidden;
   pointer-events: none;
 }
@@ -1196,7 +1434,7 @@ section[id] {
   font-weight: 900;
   letter-spacing: 0.08em;
   line-height: 1;
-  color: rgba(11, 11, 13, 0.34);
+  color: rgba(25, 21, 20, 0.3);
   writing-mode: vertical-rl;
   user-select: none;
 }
@@ -1207,8 +1445,8 @@ section[id] {
   left: 10px;
   width: 44px;
   height: 44px;
-  border-top: 2px solid var(--gold);
-  border-left: 2px solid var(--gold);
+  border-top: 2px solid var(--champagne);
+  border-left: 2px solid var(--champagne);
   border-top-left-radius: 4px;
   pointer-events: none;
   z-index: 3;
@@ -1221,7 +1459,7 @@ section[id] {
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: var(--radius-md);
-  background: #2c170f;
+  background: var(--surface-raised);
   box-shadow: var(--shadow-poster);
 }
 
@@ -1258,16 +1496,21 @@ section[id] {
 }
 
 /* ==========================================================================
-   SECTION 2: CELEBRATORY ORANGE LIVE COUNTDOWN STRIP
+   SECTION 2: WARM COPPER LIVE COUNTDOWN STRIP
    ========================================================================== */
 
 .countdown-strip {
   position: relative;
-  background: linear-gradient(108deg, #ff7129 0%, var(--fpt-orange) 52%, #df500f 100%);
-  color: var(--on-orange);
+  background: linear-gradient(
+    108deg,
+    var(--copper-band-start) 0%,
+    var(--copper) 52%,
+    var(--copper-band-end) 100%
+  );
+  color: var(--on-copper);
   padding-block: clamp(28px, 3.8vw, 44px);
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
-  border-bottom: 1px solid rgba(11, 11, 13, 0.35);
+  border-top: 1px solid rgba(245, 238, 229, 0.2);
+  border-bottom: 1px solid rgba(25, 21, 20, 0.28);
 }
 
 .countdown-strip-grid {
@@ -1289,7 +1532,7 @@ section[id] {
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(11, 11, 13, 0.84);
+  color: var(--on-copper-muted);
 }
 
 .countdown-date-lockup {
@@ -1306,7 +1549,7 @@ section[id] {
   font-weight: 900;
   line-height: 1;
   letter-spacing: -0.03em;
-  color: var(--on-orange);
+  color: var(--on-copper);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1316,7 +1559,7 @@ section[id] {
   padding: 6px 12px;
   border-radius: var(--radius-xs);
   background: var(--canvas);
-  color: var(--fpt-orange-bright);
+  color: var(--champagne);
   font-size: 1.05rem;
   font-weight: 800;
   letter-spacing: 0.02em;
@@ -1332,7 +1575,7 @@ section[id] {
   gap: 6px;
   font-size: 0.9rem;
   font-weight: 600;
-  color: rgba(11, 11, 13, 0.88);
+  color: var(--on-copper-muted);
 }
 
 .countdown-dot {
@@ -1356,8 +1599,8 @@ section[id] {
   min-width: clamp(68px, 7.6vw, 98px);
   padding: 12px 10px 10px;
   border-radius: var(--radius-sm);
-  background: rgba(11, 11, 13, 0.12);
-  border: 1px solid rgba(11, 11, 13, 0.16);
+  background: var(--on-copper-surface);
+  border: 1px solid var(--on-copper-border);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1367,7 +1610,7 @@ section[id] {
 .countdown-unit-seconds {
   background: var(--canvas);
   border-color: var(--canvas);
-  box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 10px 22px -14px rgba(10, 7, 6, 0.45);
 }
 
 .countdown-num {
@@ -1377,11 +1620,11 @@ section[id] {
   line-height: 1;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
-  color: var(--on-orange);
+  color: var(--on-copper);
 }
 
 .countdown-num-seconds {
-  color: var(--fpt-orange-bright);
+  color: var(--copper-bright);
 }
 
 .countdown-label {
@@ -1389,18 +1632,18 @@ section[id] {
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(11, 11, 13, 0.82);
+  color: var(--on-copper-muted);
 }
 
 .countdown-unit-seconds .countdown-label {
-  color: var(--gold);
+  color: var(--champagne);
 }
 
 .countdown-colon {
   font-family: var(--font-display);
   font-size: clamp(1.4rem, 2.4vw, 2rem);
   font-weight: 900;
-  color: rgba(11, 11, 13, 0.58);
+  color: var(--on-copper-soft);
   line-height: 1;
   transform: translateY(-8px);
 }
@@ -1416,7 +1659,7 @@ section[id] {
 .countdown-cal-label {
   font-size: 0.84rem;
   font-weight: 700;
-  color: rgba(11, 11, 13, 0.88);
+  color: var(--on-copper-muted);
 }
 
 .countdown-cal-buttons {
@@ -1444,19 +1687,19 @@ section[id] {
 }
 
 .strip-action-btn:hover:not(:disabled) {
-  background: #1f1f27;
-  color: var(--fpt-orange-bright);
+  background: var(--surface-raised);
+  color: var(--champagne-bright);
 }
 
 .strip-action-btn-ghost {
   background: transparent;
-  color: var(--on-orange);
-  border-color: rgba(11, 11, 13, 0.55);
+  color: var(--on-copper);
+  border-color: var(--on-copper-border-strong);
 }
 
 .strip-action-btn-ghost:hover:not(:disabled) {
-  background: rgba(11, 11, 13, 0.14);
-  color: var(--on-orange);
+  background: var(--on-copper-surface);
+  color: var(--on-copper);
   border-color: var(--canvas);
 }
 
@@ -1472,7 +1715,7 @@ section[id] {
   margin: 4px 0 0;
   font-size: 0.82rem;
   font-weight: 600;
-  color: rgba(11, 11, 13, 0.82);
+  color: var(--on-copper-muted);
   text-align: right;
 }
 
@@ -1490,7 +1733,7 @@ section[id] {
   font-weight: 800;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--fpt-orange-bright);
+  color: var(--copper-bright);
 }
 
 /* ==========================================================================
@@ -1514,7 +1757,7 @@ section[id] {
   justify-content: space-between;
   gap: 16px 24px;
   padding-bottom: 24px;
-  border-bottom: 2px solid var(--fpt-orange);
+  border-bottom: 2px solid var(--copper);
 }
 
 .programme-heading {
@@ -1548,9 +1791,9 @@ section[id] {
 }
 
 .meta-chip-orange {
-  border-color: rgba(243, 101, 35, 0.45);
-  background: var(--fpt-orange-tint);
-  color: var(--fpt-orange-bright);
+  border-color: var(--copper-border);
+  background: var(--copper-tint);
+  color: var(--copper-bright);
 }
 
 .programme-timeline {
@@ -1578,14 +1821,14 @@ section[id] {
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.1em;
-  color: var(--gold);
+  color: var(--champagne);
   font-variant-numeric: tabular-nums;
 }
 
 .programme-time {
   font-size: 0.96rem;
   font-weight: 800;
-  color: var(--fpt-orange-bright);
+  color: var(--copper-bright);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -1637,13 +1880,13 @@ section[id] {
 }
 
 .programme-summary-toggle:hover {
-  border-color: var(--fpt-orange);
+  border-color: var(--copper);
   color: var(--ink);
   background: var(--surface-raised);
 }
 
 .toggle-chevron {
-  color: var(--fpt-orange-bright);
+  color: var(--copper-bright);
   transition: transform 180ms ease;
 }
 
@@ -1652,8 +1895,8 @@ section[id] {
 }
 
 .programme-details[open] .programme-summary-toggle {
-  border-color: rgba(243, 101, 35, 0.45);
-  color: var(--fpt-orange-bright);
+  border-color: var(--copper-border);
+  color: var(--copper-bright);
 }
 
 .programme-sublist {
@@ -1671,7 +1914,7 @@ section[id] {
 }
 
 .programme-sublist li::marker {
-  color: var(--fpt-orange-bright);
+  color: var(--copper-bright);
 }
 
 .programme-source-note {
@@ -1772,7 +2015,7 @@ section[id] {
 }
 
 .map-loading svg {
-  color: var(--fpt-orange-bright);
+  color: var(--copper-bright);
   margin-bottom: 10px;
 }
 
@@ -1823,7 +2066,7 @@ section[id] {
   border-radius: var(--radius-md);
   background: var(--canvas);
   border: 1px solid var(--rule);
-  border-top: 3px solid var(--fpt-orange);
+  border-top: 3px solid var(--copper);
 }
 
 .dossier-kicker {
@@ -1832,7 +2075,7 @@ section[id] {
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--champagne);
 }
 
 .dossier-title {
@@ -1872,7 +2115,7 @@ section[id] {
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--fpt-orange-bright);
+  color: var(--copper-bright);
 }
 
 .dossier-meta-row dd {
@@ -1911,7 +2154,7 @@ section[id] {
 }
 
 .note-accent-bar {
-  background: linear-gradient(180deg, var(--fpt-orange) 0%, var(--gold) 100%);
+  background: linear-gradient(180deg, var(--copper) 0%, var(--champagne) 100%);
   border-radius: 2px;
 }
 
@@ -1969,7 +2212,7 @@ section[id] {
 .signature-meta {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--fpt-orange-bright);
+  color: var(--copper-bright);
 }
 
 /* Minimal Dark Footer */
@@ -2019,11 +2262,11 @@ section[id] {
 
 .footer-link:hover,
 .footer-link-btn:hover {
-  color: var(--fpt-orange-bright);
+  color: var(--copper-bright);
 }
 
 /* ==========================================================================
-   Native Share Dialog (Dark Charcoal & FPT Orange System)
+   Native Share Dialog (Warm Ink & Copper System)
    ========================================================================== */
 
 .modal-dialog {
@@ -2032,7 +2275,7 @@ section[id] {
   margin: auto;
   padding: 0;
   border: 1px solid var(--rule-strong);
-  border-top: 4px solid var(--fpt-orange);
+  border-top: 4px solid var(--copper);
   border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--ink);
@@ -2041,7 +2284,7 @@ section[id] {
 }
 
 .modal-dialog::backdrop {
-  background: rgba(5, 5, 7, 0.78);
+  background: var(--backdrop-scrim);
   backdrop-filter: blur(6px);
 }
 
@@ -2067,7 +2310,7 @@ section[id] {
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--fpt-orange-bright);
+  color: var(--copper-bright);
 }
 
 .dialog-title {
@@ -2096,9 +2339,9 @@ section[id] {
 }
 
 .dialog-close:hover {
-  background: var(--fpt-orange-tint);
-  border-color: var(--fpt-orange);
-  color: var(--fpt-orange-bright);
+  background: var(--copper-tint);
+  border-color: var(--copper);
+  color: var(--copper-bright);
 }
 
 .dialog-scroll-body {
@@ -2227,8 +2470,8 @@ section[id] {
   border-radius: var(--radius-sm);
   background: var(--surface-raised);
   color: var(--ink);
-  border: 1px solid var(--fpt-orange);
-  box-shadow: 0 18px 38px -12px rgba(0, 0, 0, 0.72);
+  border: 1px solid var(--copper-border);
+  box-shadow: var(--shadow-card);
   font-size: 0.88rem;
   font-weight: 600;
   text-align: center;
@@ -2584,7 +2827,7 @@ section[id] {
 }
 
 /* ==========================================================================
-   Reduced Motion Respect (Immediate / Short Opacity Fade for Envelope)
+   Reduced Motion Respect (Immediate Reveal, Zero Transform Motion)
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -2605,9 +2848,16 @@ section[id] {
     transition-duration: 0s !important;
   }
 
+  body.envelope-active.envelope-opening .invitation-shell,
+  body.envelope-active.envelope-opening .invitation-shell > main {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   .envelope-cover.is-opening,
   .envelope-cover[data-envelope-phase='opening'] {
-    animation: envelopeCoverFadeOut 140ms ease 0ms forwards !important;
+    animation: none !important;
   }
 
   .envelope-cover.is-opening .envelope-flap-wrap,
@@ -2615,7 +2865,10 @@ section[id] {
   .envelope-cover.is-opening .envelope-letter-peek,
   .envelope-cover[data-envelope-phase='opening'] .envelope-letter-peek,
   .envelope-cover.is-opening .envelope-body,
-  .envelope-cover[data-envelope-phase='opening'] .envelope-body {
+  .envelope-cover[data-envelope-phase='opening'] .envelope-body,
+  .envelope-cover.is-opening .envelope-seal,
+  .envelope-cover[data-envelope-phase='opening'] .envelope-seal {
+    animation: none !important;
     transform: none !important;
   }
 }
