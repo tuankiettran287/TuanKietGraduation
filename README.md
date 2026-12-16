@@ -1,6 +1,6 @@
 # Thiệp mời lễ tốt nghiệp 2026 — Trần Tuấn Kiệt
 
-Thiệp mời lễ tốt nghiệp cá nhân tiếng Việt dành cho **Trần Tuấn Kiệt** (Tân cử nhân Trí tuệ nhân tạo — Đại học FPT Quy Nhơn). Khách được chào bằng **phong bì champagne có tên người nhận**; chạm hoặc dùng bàn phím để mở nắp, kéo thiệp ra và xem lời mời bên trong. Bảng màu cam đồng–vàng champagne trên nền tối ấm đi cùng ảnh tốt nghiệp lớn và dải đếm ngược cập nhật từng giây. Chuyển động mở phong bì và phần thiệp hiện ra được phối hợp trong cùng một nhịp. Trang giữ chương trình chính thức, bản đồ Google Maps, lịch `.ics` / Google Calendar, chia sẻ và lời nhắn cá nhân; hỗ trợ giảm chuyển động và đọc nội dung khi tắt JavaScript. Khung “Lưu ý khung giờ” đã được gỡ; ngày giờ và địa điểm xuất hiện trước ảnh trên điện thoại.
+Thiệp mời lễ tốt nghiệp cá nhân tiếng Việt dành cho **Trần Tuấn Kiệt** (Tân cử nhân Trí tuệ nhân tạo — Đại học FPT Quy Nhơn). Khách được chào bằng **phong bì giấy ngà có tên người nhận và dấu sáp vàng hình mũ cử nhân**; chạm hoặc dùng bàn phím để mở nắp, kéo thiệp ra và xem lời mời bên trong. Thiệp dùng chữ xanh mực, điểm vàng cổ, nền giấy sáng và chân dung trong khung ảnh giấy. Chuyển động mở phong bì và phần thiệp hiện ra được phối hợp trong cùng một nhịp. Trang giữ chương trình chính thức, bản đồ Google Maps, lịch `.ics` / Google Calendar, đếm ngược từng giây, chia sẻ và lời nhắn cá nhân; hỗ trợ giảm chuyển động và đọc nội dung khi tắt JavaScript. Ngày giờ và địa điểm xuất hiện trước ảnh trên điện thoại.
 
 > **Trạng thái giao diện hiện tại:** Giao diện thiệp mời hiện là **trang web tĩnh tinh gọn** — không còn trình *Tạo thiệp riêng* (xuất ảnh PNG/SVG) và không còn biểu mẫu *RSVP / gửi lời chúc* phía giao diện. Trang hiển thị không gọi API backend và không yêu cầu Supabase khi chạy hay triển khai. Các tệp API/lưu trữ cũ (`api/`, `server/`, `supabase/`), dữ liệu `.data/` (nếu có) và tệp gốc của người dùng vẫn được giữ nguyên vẹn dưới dạng tùy chọn.
 
@@ -49,7 +49,8 @@ Xem chi tiết tại [docs/deploy-vercel.md](docs/deploy-vercel.md).
 
 ## Cấu trúc tệp chính
 
-- `index.html`, `src/main.js`, `src/style.css`: phong bì champagne và thiệp bên trong với điểm cam đồng, chuyển cảnh mở liền mạch, chân dung `/images/graduate-hero-v5-sash-layout.jpg`, chương trình có phần chi tiết thu gọn, lịch hẹn, đếm ngược 4 đơn vị theo từng giây, Google Maps, lời nhắn và chia sẻ.
+- `index.html`, `src/main.js`, `src/style.css`: phong bì giấy ngà và thiệp chân dung, chuyển cảnh mở liền mạch, chân dung `/images/graduate-hero-v5-sash-layout.jpg`, chương trình có phần chi tiết thu gọn, lịch hẹn, đếm ngược 4 đơn vị theo từng giây, Google Maps, lời nhắn và chia sẻ.
+- `public/assets/invitation-v14/graduation-gold-wax-seal.webp`: dấu sáp tốt nghiệp được tạo riêng cho dự án, nền trong suốt; bản PNG gốc được lưu cục bộ trong `outputs/imagegen/v14-originals/`.
 - `src/ui/envelope.js`: điều khiển mở/đóng phong bì, tên khách, trạng thái tương tác, bàn phím, chuyển focus và giảm chuyển động; không thêm thư viện ngoài.
 - `src/config.js`: thông tin buổi lễ, đường dẫn chân dung `/images/graduate-hero-v5-sash-layout.jpg`, giờ hẹn khách (`09:30–11:30`) và khung chương trình chính thức (`08:00–11:30`, check-in `06:30–07:30`).
 - `src/ui/format.js`, `src/ui/calendar.js`, `src/ui/reply.js`, `src/ui/templates.js`: định dạng giờ Việt Nam, xuất lịch `.ics`/Google Calendar, tiện ích sao chép/hộp thoại `<dialog>` và phân tích tham số URL cá nhân hóa.

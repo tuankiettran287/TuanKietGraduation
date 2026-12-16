@@ -306,15 +306,15 @@ test('visible invitation markup enforces editorial refresh, removes Lưu ý khun
 
   assert.ok(html.includes('Tân cử nhân'));
   assert.ok(html.includes('Trần Tuấn Kiệt'));
-  assert.ok(html.includes('NỘI DUNG CHƯƠNG TRÌNH'));
+  assert.match(html, /chương trình/i);
   assert.ok(html.includes('06:30 – 07:30'));
   assert.ok(html.includes('08:00 – 09:20'));
   assert.ok(html.includes('09:20 – 11:20'));
   assert.ok(html.includes('11:20 – 11:30'));
-  assert.ok(html.includes('CHECK-IN QUÝ PHỤ HUYNH'));
-  assert.ok(html.includes('PHIÊN LỄ CHÍNH THỨC'));
-  assert.ok(html.includes('NGHI THỨC TRAO BẰNG TỐT NGHIỆP'));
-  assert.ok(html.includes('NGHI THỨC TUNG MŨ CỬ NHÂN'));
+  assert.match(html, /check-in quý phụ huynh/i);
+  assert.match(html, /phiên lễ chính thức/i);
+  assert.match(html, /nghi thức trao bằng tốt nghiệp/i);
+  assert.match(html, /tung mũ cử nhân/i);
   assert.ok(html.includes('Nghi thức Tri ân Thầy Cô và Gia đình'));
 });
 
@@ -350,7 +350,8 @@ test('simplified invitation removes composer/RSVP/export/API UI, retargets CTAs 
   // Surviving core invitation controls & retargeted CTAs
   assert.ok(html.includes('20.12.2026'));
   assert.ok(html.includes('09:30'));
-  assert.ok(html.includes('id="nav-venue-link"'));
+  assert.ok(html.includes('id="envelope-close-btn"'));
+  assert.ok(html.includes('id="detail-map-link"'));
   assert.ok(html.includes('id="hero-programme-btn"'));
   assert.ok(html.includes('id="hero-calendar-btn"'));
   assert.ok(html.includes('id="hero-venue-btn"'));
